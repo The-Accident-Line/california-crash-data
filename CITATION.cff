@@ -11,8 +11,8 @@ type: dataset
 version: 2.1.1
 doi: 10.5281/zenodo.22669152
 license: CC-BY-4.0
-url: "https://github.com/Slick-Nick-Law/california-crash-data"
-repository-code: "https://github.com/Slick-Nick-Law/california-crash-data"
+url: "https://github.com/The-Accident-Line/california-crash-data"
+repository-code: "https://github.com/The-Accident-Line/california-crash-data"
 authors:
   - name: "The Accident Line"
     city: "San Francisco"
