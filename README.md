@@ -4,8 +4,9 @@ Two public-domain-derived tables compiled from the California Crash Reporting
 System (CCRS): surface-street junctions ranked by reported crashes, and
 statewide totals by county and year.
 
-Compiled and published by **The Accident Line**, San Francisco, California
-(formerly Slick Nick Law; the firm was renamed on 2026-12-03).
+Compiled and published by **The Accident Line**, San Francisco, California.
+The firm was renamed on 2026-12-03; [CHANGELOG.md](CHANGELOG.md) records the
+earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
@@ -75,7 +76,7 @@ county-code mapping, the verification and the assembled tables — not to the
 State's raw records.
 
 **Earlier copies carry different terms, deliberately.** Versions of these CSVs
-published on slicknicklaw.com before v1.0.0 carry the header *"Public domain
+published on the firm's earlier website before v1.0.0 carry the header *"Public domain
 source data. Citation requested, not required"*. CC BY 4.0 is granted **at
 v1.0.0 as an initial grant**, not as a change of terms; anything published
 before it stays under the terms it was published with. See
