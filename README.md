@@ -10,8 +10,10 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 7,416 | CCRS retrieved 2026-11-10 | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
+| `data/california-junctions.csv` | 7,547 | CCRS retrieved 2026-11-10 | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
 | `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement. |
+
+**v2.4.0 checks the near misses again.** Of the pairings with 10 or more crashes that v2.2.0 and v2.3.0 rejected, the 973 with a coordinate on the crash records that were rejected because Census found no location, or because the address it echoed did not match, were checked again under the same rule, with more written forms in the matching table. 131 passed and are added (7,547 rows). Seven more passed but are each the same corner as a junction already in the table under another name, so they are not listed twice: five are another spelling of a published junction, and two are corners where one road changes its name, so the crash reports name them two ways. No v2.3.0 row changed. The county table is byte-identical to v2.3.0. See [CHANGELOG.md](CHANGELOG.md).
 
 **v2.3.0 covers every city and the unincorporated areas.** Up to v2.2.0, the junction table read only the 193 cities with at least ten junctions of ten or more crashes. v2.3.0 reads every other city and the unincorporated part of each county under the same floor, and adds the 1,611 that passed (1,369 outside any city, where `city` is `Unincorporated`). For an unincorporated junction the county check stands in for the city. No v2.2.0 row changed. The county table is byte-identical to v2.2.0. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -31,6 +33,10 @@ the version number.
 Years covered: 2023, 2024 and 2025. Field-by-field definitions are in
 [DATA-DICTIONARY.md](DATA-DICTIONARY.md). How the tables were built, and what
 they do and do not support, is in [METHODOLOGY.md](METHODOLOGY.md).
+
+## What is included and what is not
+
+The junction table lists surface-street junctions with at least 10 reported crashes in 2023-2025, each at a location confirmed by two independent sources. It leaves out freeways and ramps (by design), junctions with fewer than 10 crashes (too few to rank), and junctions whose location could not be confirmed. Of the 11,376 pairings checked, 7,547 are published; 1,436 had no location from Census, 829 had an echoed address that did not match, 630 had two sources more than 50 metres apart, 891 had no coordinate on the crash records, 36 were matched in another county, and 7 are the same corner as a junction already in the table under another name. These are counts of road pairings, not of crashes. A pairing is two road names as the crash reports write them. Where the reports name one corner two ways, by a second spelling or because a road changes its name there, the table counts the corner under one pairing only, and the crashes filed under the other name are not in that row.
 
 ## Nothing here is modelled
 

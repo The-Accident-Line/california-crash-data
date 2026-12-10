@@ -1,11 +1,73 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.3.0 is current: the junction table gains 1,611 rows (7,416 in all), from
-every city and the unincorporated area of each county, and no earlier row
-changed. The 174-row county table is as v2.0.0 built it. Both
+v2.4.0 is current: the junction table gains 131 rows (7,547 in all), the
+pairings v2.2.0 and v2.3.0 rejected that pass the same check when it is run
+again, and no earlier row changed. The 174-row county table is as v2.0.0 built it. Both
 come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.4.0 — 2026-12-10: the near misses checked again, 131 junctions added
+
+**No row published in v2.3.0 changed.** All 7,416 rows are in v2.4.0 with
+identical values in all eleven columns, and in the same order relative to each
+other. 131 rows are added, so `data/california-junctions.csv` has 7,547. The
+county table is byte-identical to v2.3.0, and its header still says v2.0.0, the
+version that last built it.
+
+**What was checked again.** Of the pairings with 10 or more crashes that
+v2.2.0 and v2.3.0 rejected, 973 had a coordinate on the crash records and were
+rejected because the US Census geocoder found no location or because the
+address it echoed did not name the city (or, outside any city, the county) and
+both roads. Nothing else was checked again: a pairing with no coordinate on the
+crash records has no second source, and one whose two sources are more than 50
+metres apart is a disagreement. Both stay out.
+
+**The rule did not change; two inputs did.** The table of written forms the
+echoed address is matched with gained more forms of the same kind as Vista and
+Vis: written-out ordinals (Seventh and 7th), numbered routes (Rt 46, State Rte
+46, US Hwy 395), county roads (County Road 27 and Co Rd 27), names written
+joined or split (Baseline and Base Line, Mc Henry and McHenry), Paseo and Pso, a
+road named only East or North, and six misspellings checked by hand. A
+neighborhood or postal name in place of the city still does not match. Where
+Census had found no location, it was asked once more, with the roads in the
+other order and in the other spellings the crash records use, and its first
+answer was the one checked. Google's geocoder was not called.
+
+| | In the 193 cities | Unincorporated | Other cities |
+|---|---|---|---|
+| Checked again | 366 | 483 | 124 |
+| Published | 73 | 46 | 12 |
+| Passed, but the same corner as a junction already in the table | 3 | 4 | 0 |
+| Census found no location | 145 | 326 | 71 |
+| The echoed address did not match | 134 | 88 | 38 |
+| Census's match was in another county | 0 | 1 | 0 |
+| The two sources more than 50 metres apart | 11 | 18 | 3 |
+
+**Seven held back.** Seven pairings passed but are each the same corner as a
+junction already in the table under another name. Five are another spelling of
+a published junction (for example "Gerhart Ave & Whittier Blvd (5700 Block)"
+beside the published "Gerhart Ave & Whittier Blvd", and "Dewolf Avenue &
+Jensen Avenue" beside "De Wolf Avenue & Jensen Avenue"). Two are corners where
+a road changes its name, so the crash reports name the corner two ways and
+both pairings passed: Ayala Dr becomes Cedar Ave at Baseline Rd in Rialto, and
+Sylvan Ave becomes Standiford Ave at Mc Henry Ave in Modesto. There the pairing
+with more crashes is published and the other is held back. A pairing is held
+back when its road names reduce to the same names as another row in the same
+place, or when its point is within 10 metres of another row's point in the same
+place. Adding these would list one corner twice, and folding them into a
+published row would change that row, so they are not in v2.4.0. Where a corner
+is named two ways, its row counts the crashes filed under its own pairing only.
+
+**What the table includes and what it leaves out.** Surface-street junctions
+with 10 or more reported crashes in 2023-2025, each at a location that passed
+the check. It leaves out freeways and ramps, junctions with fewer than 10
+crashes, and junctions whose location could not be confirmed: of the 11,376
+pairings checked, 7,547 are published, 1,436 had no location from Census, 829
+had an echoed address that did not match, 630 had two sources more than 50
+metres apart, 891 had no coordinate on the crash records, 36 were matched in
+another county, and 7 are the same corner as a junction already in the table.
+These are counts of road pairings, not of crashes.
 
 ## 2.3.0 — 2026-12-10: every city and the unincorporated areas, 1,611 junctions added
 

@@ -18,7 +18,7 @@ needs no account, no key and no form.
   Patrol Information Technology Section
 - Retrieved: 2026-09-02 for v1.0.0; 2026-11-10 for the county table from v1.1.0
   and for both tables from v2.0.0, including the three columns v2.1.0 adds and
-  the rows v2.2.0 and v2.3.0 add (the November files and their hashes are in
+  the rows v2.2.0, v2.3.0 and v2.4.0 add (the November files and their hashes are in
   SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
@@ -115,6 +115,21 @@ county as the crash records, and still had to sit within 50 metres of the
 crash records' coordinate. CCRS gives such a crash the City Name
 "Unincorporated" and a County Code, so the row says `Unincorporated` with its
 county, and reproduces by those two fields.
+
+v2.4.0 checked again, under the same rule, the pairings with 10 or more
+crashes that v2.2.0 and v2.3.0 rejected because Census found no location or
+because the address it echoed did not match, where the crash records carry a
+coordinate. The rule did not change; the table of written forms the echoed
+address is matched with gained more forms of the same kind (written-out
+ordinals, route and county-road numbers, names written joined or split, and six
+misspellings checked by hand), and where Census had found no location it was
+asked once more, its first answer counting. 131 were published. Seven more
+passed but are the same corner as a junction already in the table under another
+name, so they are not listed twice.
+
+Where the crash reports name one corner two ways, by a second spelling or
+because a road changes its name there, the table counts the corner under one
+pairing only, and the crashes filed under the other name are not in that row.
 
 Some crash records carry mistyped coordinates, such as a point moved by exactly
 a tenth of a degree, so a junction's count follows the road names on the

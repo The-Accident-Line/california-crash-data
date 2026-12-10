@@ -8,7 +8,7 @@ abstract: >-
   published by the California Highway Patrol. No figure is modelled or
   estimated.
 type: dataset
-version: 2.3.0
+version: 2.4.0
 doi: 10.5281/zenodo.22669152
 license: CC-BY-4.0
 url: "https://github.com/The-Accident-Line/california-crash-data"
@@ -26,6 +26,7 @@ keywords:
   - open data
   - CCRS
 date-released: "2026-12-10"
+# v2.4.0's version DOI is added here once Zenodo mints it.
 # doi above is the CONCEPT DOI — it always resolves to the newest version.
 # Version DOIs: v2.3.0 is 10.5281/zenodo.25031380; v2.2.0 is 10.5281/zenodo.25029596; v2.1.1 is 10.5281/zenodo.24859159; v2.1.0 is 10.5281/zenodo.24852827; v2.0.0 is 10.5281/zenodo.24840669; v1.1.1 is 10.5281/zenodo.24797887; v1.1.0 is 10.5281/zenodo.24145891; v1.0.0 is 10.5281/zenodo.22669154.
 identifiers:

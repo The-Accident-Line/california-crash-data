@@ -5,11 +5,11 @@
 # Freeway and ramp pairings are excluded from this dataset by design.
 # city: the city on the CHP report, or "Unincorporated" for a junction outside any city; the county column places it.
 # Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribute "The Accident Line".
-# Dataset version 2.3.0. The most recent year is provisional.
+# Dataset version 2.4.0. The most recent year is provisional.
 # Junction rankings generated 2026-12-10 from the CCRS retrieval of 2026-11-10.
 # A version may rebuild one table and not the other, so trust this date over the version number.
 # Cite the concept DOI: https://doi.org/10.5281/zenodo.22669152 - it always resolves to the newest version.
-# Version-specific: https://doi.org/10.5281/zenodo.25029596 pins v2.2.0, not this one. A DOI for 2.3.0 is minted by Zenodo on release.
+# Version-specific: https://doi.org/10.5281/zenodo.25031380 pins v2.3.0, not this one. A DOI for 2.4.0 is minted by Zenodo on release.
 # pedestrian_crashes: Crashes where MotorVehicleInvolvedWith is B — Pedestrian, the crash-level field on the CHP report.
 # bicycle_crashes: Crashes where MotorVehicleInvolvedWith is G — Bicycle.
 # fatal_crashes: Crashes where NumberKilled is greater than 0, at a junction. It counts crashes, not people: the killed column counts people.
@@ -36,6 +36,7 @@ Unincorporated,Sacramento,Florin Rd & Stockton Blvd,82,3,34,5,1,3,38.496049,-121
 Unincorporated,Sacramento,Elkhorn Blvd & Walerga Rd,82,1,36,4,2,1,38.694488,-121.363689
 Vernon,Los Angeles,District Blvd & S Atlantic Blvd,82,0,43,0,3,0,33.99367,-118.182898
 Cerritos,Los Angeles,Gridley Rd & South St,82,0,28,1,1,0,33.858394,-118.09087
+Unincorporated,Sacramento,East Pky & Florin Rd,79,0,39,5,5,0,38.496072,-121.451321
 Unincorporated,Sacramento,Fair Oaks Blvd & Sunrise Blvd,79,0,18,1,1,0,38.640114,-121.271625
 Unincorporated,Sacramento,Elverta Rd & Walerga Rd,78,1,58,4,5,1,38.713335,-121.364459
 Santa Ana,Orange,Bristol Street & Memory Lane,78,0,53,3,1,0,33.773134,-117.884733
@@ -103,6 +104,7 @@ Lancaster,Los Angeles,Avenue J & Challenger Wy,63,0,65,3,2,0,34.689451,-118.1126
 Santa Clarita,Los Angeles,Bouquet Canyon Rd & Newhall Ranch Rd,63,0,44,1,2,0,34.427209,-118.537125
 Unincorporated,Sacramento,Auburn Blvd & Madison Ave,63,0,34,3,1,0,38.660838,-121.3469
 Stockton,San Joaquin,March Ln & West Ln,63,0,32,0,1,0,38.002056,-121.290697
+Unincorporated,San Joaquin,Eleventh Street & Grant Line Road,63,0,20,1,0,0,37.753152,-121.352228
 Lynwood,Los Angeles,Imperial Hwy & Long Beach Bl,62,0,36,4,0,0,33.93055,-118.211434
 Palmdale,Los Angeles,Rancho Vista Bl & Sierra Hwy,62,0,36,0,0,0,34.601809,-118.121291
 Citrus Heights,Sacramento,Antelope Rd & Sunrise Blvd,62,0,32,1,9,0,38.707582,-121.271774
@@ -255,6 +257,7 @@ Rancho Cordova,Sacramento,Sunrise Blvd & Zinfandel Dr,47,0,18,1,0,0,38.615494,-1
 Fresno,Fresno,Fresno St & Shaw Ave,47,0,15,5,0,0,36.808537,-119.781361
 Unincorporated,Alameda,Castro Valley Blvd & Stanton Avenue,47,0,15,1,0,0,37.692871,-122.089795
 Oceanside,San Diego,El Camino Real & Oceanside Bl,46,2,32,2,1,2,33.201787,-117.332273
+Unincorporated,Fresno,North Avenue & Temperance Avenue,46,1,67,0,0,1,36.69285,-119.663891
 South Gate,Los Angeles,Firestone Blvd & Long Beach Blvd,46,1,29,5,3,1,33.955627,-118.220257
 Santa Ana,Orange,1ST Street & Flower Street,46,1,20,3,2,1,33.745531,-117.876462
 Upland,San Bernardino,Euclid Ave & Foothill Blvd,46,0,69,0,1,0,34.106998,-117.651021
@@ -590,6 +593,7 @@ Garden Grove,Orange,Garden Grove Bl & Haster St,35,0,13,1,0,0,33.774538,-117.906
 Hesperia,San Bernardino,Main St & Topaz Av,35,0,13,0,0,0,34.426741,-117.355398
 Rosemead,Los Angeles,Glendon Wy & Rosemead Bl,35,0,13,0,0,0,34.074085,-118.072959
 Stockton,San Joaquin,Charter Wy & Stockton St,35,0,13,1,1,0,37.936165,-121.299872
+Unincorporated,Alameda,Hesperian Blvd & Paseo Grande,35,0,13,0,0,0,37.679361,-122.12683
 Unincorporated,Los Angeles,Gale Avenue & Nogales Street,35,0,12,0,1,0,33.996322,-117.888393
 Fresno,Fresno,Clinton Ave & Weber Ave,35,0,10,2,5,0,36.771943,-119.834083
 La Quinta,Riverside,Ave 52 & Jefferson St,35,0,9,0,0,0,33.670966,-116.268684
@@ -980,6 +984,7 @@ Corona,Riverside,Griffin Wy & Mckinley St,29,0,8,0,0,0,33.888568,-117.519585
 Santa Monica,Los Angeles,4TH St & Broadway,29,0,8,1,0,0,34.015081,-118.493592
 Carson,Los Angeles,Carson St & Main St,29,0,7,0,3,0,33.831544,-118.277979
 Elk Grove,Sacramento,Bond Rd & Elk Grove Florin Rd,29,0,7,0,1,0,38.423479,-121.371584
+Unincorporated,San Joaquin,Eleventh Street & Kasson Road,29,0,5,0,0,0,37.752995,-121.351442
 Santa Ana,Orange,Bristol Street & Central Avenue,28,2,17,2,2,2,33.71257,-117.88539
 Paramount,Los Angeles,Alondra Bl & Hunsaker Av,28,2,10,0,0,2,33.889108,-118.182403
 Palm Springs,Riverside,Crossley Road & Ramon Road,28,1,33,3,0,1,33.815884,-116.484297
@@ -1102,6 +1107,7 @@ Santa Ana,Orange,Flower Street & Macarthur Boulevard,27,0,27,1,0,0,33.69992,-117
 Santa Fe Springs,Los Angeles,Los Nietos Rd & Santa Fe Springs Rd,27,0,27,0,0,0,33.949714,-118.060093
 Anaheim,Orange,Ball Road & Walnut Street,27,0,26,1,1,0,33.818035,-117.928428
 Los Angeles,Los Angeles,Slauson Av & Western Av,27,0,26,2,1,0,33.989125,-118.308934
+Santa Ana,Orange,Newhope Street & Westminster Avenue,27,0,26,0,1,0,33.759714,-117.928943
 Unincorporated,Kern,Niles Street & Oswell Street,27,0,26,1,0,0,35.37594,-118.949697
 Unincorporated,Stanislaus,Albers Road & Claribel Road,27,0,26,0,0,0,37.711042,-120.848307
 Irvine,Orange,Alton Pkwy & Jeffrey Rd,27,0,25,1,4,0,33.669769,-117.788487
@@ -1165,6 +1171,7 @@ Concord,Contra Costa,Clayton Rd & Pine St,27,0,4,2,0,0,37.969906,-122.045027
 Capitola,Santa Cruz,41ST Av & Gross Rd,27,0,2,0,1,0,36.98111,-121.964843
 Victorville,San Bernardino,La Paz Dr & Valley Center Dr,26,3,10,2,1,1,34.518865,-117.315856
 Unincorporated,Los Angeles,Crown Valley Rd & Sierra Hwy,26,2,14,1,0,1,34.492929,-118.198271
+Unincorporated,Napa,Silverado Trail & Yountville Cross Rd,26,2,12,0,1,2,38.427615,-122.341167
 Bakersfield,Kern,Gosford Rd & Harris Rd,26,1,32,0,1,1,35.303404,-119.092159
 Fullerton,Orange,Gilbert St & Orangethorpe Ave,26,1,28,8,2,1,33.859156,-117.968001
 Orange,Orange,Collins Ave & Tustin St,26,1,27,3,2,1,33.802303,-117.83562
@@ -1317,6 +1324,7 @@ Simi Valley,Ventura,Erringer Rd & Los Angeles Ave,25,0,18,1,0,0,34.271725,-118.7
 Unincorporated,Los Angeles,Carmenita Road & Meyer Road,25,0,18,2,0,0,33.925566,-118.046587
 Unincorporated,Monterey,Moro Road & San Miguel Canyon Road,25,0,18,0,0,0,36.802641,-121.666698
 Unincorporated,Tulare,Avenue 416 & Road 120,25,0,18,0,0,0,36.545085,-119.304995
+Unincorporated,San Joaquin,Chrisman Road & Eleventh Street,25,0,18,0,0,0,37.739992,-121.398511
 Anaheim,Orange,Disney Way & Harbor Boulevard,25,0,17,1,1,0,33.806875,-117.915225
 Palmdale,Los Angeles,10TH St East & Palmdale Bl,25,0,17,4,0,0,34.579561,-118.111861
 Unincorporated,Fresno,Academy Ave & Adams Ave,25,0,17,0,0,0,36.634138,-119.556576
@@ -1439,6 +1447,7 @@ Los Angeles,Los Angeles,Manchester Av & San Pedro St,24,0,21,4,0,0,33.960109,-11
 Santa Ana,Orange,Fairhaven Avenue & Grand Avenue,24,0,21,3,2,0,33.773322,-117.852939
 Stockton,San Joaquin,El Dorado St & Park St,24,0,21,1,0,0,37.959674,-121.291681
 Torrance,Los Angeles,190TH St & Hawthorne Blvd,24,0,21,0,3,0,33.858139,-118.353718
+Unincorporated,Fresno,Englehart Ave & South Avenue,24,0,21,0,0,0,36.618548,-119.41298
 Bakersfield,Kern,H St & Ming Av,24,0,20,0,1,0,35.339449,-119.021194
 Bellflower,Los Angeles,Lakewood Bl & Somerset Bl,24,0,20,0,3,0,33.896515,-118.142628
 Sacramento,Sacramento,Bell Ave & Raley Blvd,24,0,20,0,2,0,38.647336,-121.429143
@@ -1528,6 +1537,7 @@ Unincorporated,Contra Costa,Appian Way & San Pablo Dam Road,24,0,8,0,0,0,37.9664
 Unincorporated,Los Angeles,Fullerton Road & Los Palacios Drive,24,0,8,1,1,0,33.990965,-117.905408
 Unincorporated,Sacramento,Canberra Dr & South Watt Ave,24,0,8,0,0,0,38.542514,-121.372211
 Fontana,San Bernardino,Cherry Av & Live Oak Av,24,0,7,0,0,0,34.040731,-117.48655
+Unincorporated,Riverside,Apache Trail & Main Street,24,0,7,0,0,0,33.920452,-116.806988
 Fontana,San Bernardino,Ceres Av & Citrus Av,24,0,6,1,1,0,34.093822,-117.453687
 Palm Desert,Riverside,Country Club Dr & Washington St,24,0,6,0,0,0,33.757843,-116.302668
 Fontana,San Bernardino,Oleander Av & San Bernardino Av,24,0,5,1,4,0,34.07755,-117.448759
@@ -1562,6 +1572,7 @@ Unincorporated,Fresno,Alta Ave & Dinuba Avenue,23,1,8,0,0,1,36.589423,-119.39500
 Stockton,San Joaquin,Holiday Dr & March Ln,23,1,7,1,1,1,38.000658,-121.296735
 Arroyo Grande,San Luis Obispo,Brisco Rd & El Camino Real,23,1,4,0,0,1,35.123863,-120.593539
 Sacramento,Sacramento,5TH St & I St,23,0,49,0,0,0,38.583166,-121.499622
+Unincorporated,San Diego,Steele Canyon Rd & Willow Glen Dr,23,0,34,0,0,0,32.745308,-116.917429
 Sacramento,Sacramento,Freeport Blvd & Meadowview Rd,23,0,33,0,2,0,38.481268,-121.505072
 Downey,Los Angeles,Firestone Bl & Myrtle St,23,0,32,1,1,0,33.941947,-118.136634
 Lakewood,Los Angeles,Cherry Av & Del Amo Bl,23,0,29,0,0,0,33.846943,-118.167558
@@ -1627,6 +1638,7 @@ Monterey Park,Los Angeles,Garfield Av & Pomona Blvd,23,0,15,0,2,0,34.033576,-118
 Moreno Valley,Riverside,Eucalyptus Ave & Perris Blvd,23,0,15,0,0,0,33.931813,-117.22627
 Moreno Valley,Riverside,Cottonwood Ave & Perris Blvd,23,0,15,0,0,0,33.924559,-117.226284
 Oakland,Alameda,Foothill Bl & Havenscourt Bl,23,0,15,2,1,0,37.770466,-122.181768
+Stockton,San Joaquin,Airport Wy & Eighth St,23,0,15,1,0,0,37.931644,-121.267032
 West Covina,Los Angeles,Cameron Av & Valinda Av,23,0,15,0,1,0,34.06126,-117.925417
 West Hollywood,Los Angeles,Beverly Bl & Robertson Bl,23,0,15,2,1,0,34.077163,-118.383711
 Fresno,Fresno,Brawley Ave & Shaw Ave,23,0,14,1,2,0,36.808267,-119.862613
@@ -1702,6 +1714,7 @@ Unincorporated,San Joaquin,Alpine Ave & Wilson Way,22,1,19,0,1,1,37.988009,-121.
 Stockton,San Joaquin,Martin Luther King Bl & Stanislaus St,22,1,16,0,0,1,37.940266,-121.278228
 City Of Industry,Los Angeles,Arenth Av & Nogales St,22,1,15,1,1,1,34.001284,-117.887847
 Inglewood,Los Angeles,Florence Av & Prairie Av,22,1,15,0,0,1,33.971161,-118.344048
+Unincorporated,Fresno,Chestnut Ave & North Avenue,22,1,15,0,0,1,36.692431,-119.736487
 Unincorporated,Kings,13TH Ave & Lacey Blvd,22,1,14,1,1,1,36.328084,-119.690992
 Rialto,San Bernardino,Foothill Blvd & Willow Ave,22,1,10,2,0,1,34.106782,-117.374761
 Bellflower,Los Angeles,Artesia Bl & Virginia Av,22,1,9,1,2,1,33.87478,-118.139608
@@ -1756,6 +1769,7 @@ Ontario,San Bernardino,Mission Bl & Mountain Av,22,0,19,1,0,0,34.055995,-117.669
 Torrance,Los Angeles,Del Amo Blvd & Hawthorne Blvd,22,0,18,1,0,0,33.84859,-118.353831
 Los Angeles,Los Angeles,Western Av & Wilshire Bl,22,0,17,5,0,0,34.061692,-118.309083
 Modesto,Stanislaus,Bodem St & Scenic Dr,22,0,17,1,1,0,37.64677,-120.98539
+Santa Ana,Orange,Main Street & Saint Gertrude Place,22,0,17,5,2,0,33.71973,-117.86788
 Downey,Los Angeles,Lakewood Bl & Stewart And Gray Rd,22,0,16,0,1,0,33.928114,-118.129434
 Highland,San Bernardino,Baseline St & Boulder Av,22,0,16,0,1,0,34.121236,-117.195544
 Oakland,Alameda,66TH Av & Coliseum Wy,22,0,16,1,1,0,37.75504,-122.205398
@@ -1775,6 +1789,7 @@ Oakland,Alameda,14TH St & Adeline St,22,0,15,1,0,0,37.809607,-122.286209
 Rosemead,Los Angeles,Valley Bl & Walnut Grove Av,22,0,15,3,1,0,34.080511,-118.082053
 Stockton,San Joaquin,Hammer Ln & Richland Wy,22,0,15,1,0,0,38.020951,-121.351461
 Unincorporated,Sacramento,Howe Ave & Sierra Blvd,22,0,15,2,0,0,38.577994,-121.415333
+Unincorporated,San Bernardino,Deep Creek Rd & Rock Springs Rd,22,0,15,1,0,0,34.41468,-117.224745
 West Hollywood,Los Angeles,Fountain Av & Sweetzer Av,22,0,15,3,0,0,34.094335,-118.370296
 Cypress,Orange,Orange Av & Valley View St,22,0,14,0,0,0,33.824434,-118.028359
 Lathrop,San Joaquin,Golden Valley Pkwy & River Islands Pkwy,22,0,14,0,2,0,37.811773,-121.300144
@@ -2036,6 +2051,7 @@ Stockton,San Joaquin,Thornton Rd & Wagner Heights Rd,21,0,9,2,3,0,38.035519,-121
 Unincorporated,Sacramento,Andrea Blvd & Diablo Dr,21,0,9,0,1,0,38.692825,-121.336611
 Unincorporated,Sacramento,Coloma Rd & Sunrise Blvd,21,0,9,0,1,0,38.61837,-121.268146
 Unincorporated,Sacramento,Hackberry Ln & Madison Ave,21,0,9,0,0,0,38.660679,-121.332031
+Unincorporated,Fresno,Clovis Avenue & North Avenue,21,0,9,0,0,0,36.692858,-119.699829
 Victorville,San Bernardino,7TH St & La Paz Dr,21,0,9,1,0,0,34.516669,-117.312792
 Hawthorne,Los Angeles,Hawthorne Bl & Imperial Hwy,21,0,8,1,2,0,33.930946,-118.352709
 Hesperia,San Bernardino,3RD Av & Main St,21,0,8,0,2,0,34.422313,-117.306654
@@ -2102,6 +2118,7 @@ Pomona,Los Angeles,Mission Blvd & White Ave,20,0,30,0,2,0,34.054888,-117.758773
 Porterville,Tulare,D St & Olive Av,20,0,30,2,0,0,36.065218,-119.018449
 Santa Ana,Orange,Broadway & Edinger Avenue,20,0,29,1,1,0,33.72717,-117.86988
 Upland,San Bernardino,16TH St & Campus Ave,20,0,29,0,2,0,34.121551,-117.641598
+Anaheim,Orange,Broadway & East Street,20,0,27,1,0,0,33.8359,-117.901934
 Oxnard,Ventura,Oxnard Bl & Vineyard Av,20,0,27,0,0,0,34.226473,-119.177389
 Pomona,Los Angeles,San Antonio Ave & San Bernardino Ave,20,0,27,0,1,0,34.075822,-117.736701
 Anaheim,Orange,Citron Street & Lincoln Avenue,20,0,26,0,0,0,33.833338,-117.923236
@@ -2134,10 +2151,12 @@ Orange,Orange,Katella Ave & Main St,20,0,19,1,1,0,33.808945,-117.86716
 Riverside,Riverside,Rudicill St & Van Buren Blvd,20,0,19,0,1,0,33.912544,-117.440243
 Unincorporated,Kern,Rosamond Blvd & Sierra Hwy,20,0,19,0,0,0,34.864429,-118.163554
 Unincorporated,Los Angeles,170TH St E & Avenue O,20,0,19,1,0,0,34.616507,-117.826885
+Anaheim,Orange,East Street & Santa Ana Street,20,0,18,2,0,0,33.833713,-117.901219
 Los Angeles,Los Angeles,Exposition Bl & Figueroa St,20,0,18,1,3,0,34.018429,-118.2822
 Moreno Valley,Riverside,Eucalyptus Ave & Indian St,20,0,18,1,1,0,33.931804,-117.235059
 Oceanside,San Diego,Melrose Dr & Oceanside Bl,20,0,18,0,2,0,33.220822,-117.259143
 Unincorporated,San Bernardino,Riverside Drive & Towne Avenue,20,0,18,0,0,0,34.019161,-117.740019
+Anaheim,Orange,Anaheim Boulevard & North Street,20,0,17,2,0,0,33.844244,-117.916768
 Bakersfield,Kern,California Av & Chester Ln,20,0,17,2,1,0,35.367394,-119.047762
 Brea,Orange,Carbon Canyon Rd & Olinda Dr,20,0,17,0,0,0,33.927349,-117.80218
 Downey,Los Angeles,Paramount Bl & Suva St,20,0,17,1,0,0,33.959893,-118.125231
@@ -2182,6 +2201,7 @@ Riverside,Riverside,Iowa Ave & Massachusetts Ave,20,0,14,3,0,0,33.98667,-117.339
 San Gabriel,Los Angeles,Broadway & San Gabriel Bl,20,0,14,1,4,0,34.099051,-118.090936
 Santa Ana,Orange,17TH Street & Flower Street,20,0,14,1,1,0,33.760053,-117.876426
 South Gate,Los Angeles,Firestone Pl & Garfield Av,20,0,14,0,1,0,33.950794,-118.164655
+Stockton,San Joaquin,Eighth St & El Dorado St,20,0,14,3,1,0,37.928938,-121.282797
 Unincorporated,Los Angeles,Albatross Road & Colima Road,20,0,14,1,3,0,33.990551,-117.924292
 Unincorporated,Sacramento,26TH St & Elkhorn Blvd,20,0,14,1,0,0,38.690593,-121.405983
 Whittier,Los Angeles,Lambert Rd & Painter Av,20,0,14,1,1,0,33.958255,-118.037953
@@ -2191,6 +2211,7 @@ Norwalk,Los Angeles,Carmenita Rd & Excelsior Dr,20,0,13,0,0,0,33.895165,-118.046
 Oakland,Alameda,High St & Macarthur Bl,20,0,13,1,0,0,37.787341,-122.194895
 Orange,Orange,Chapman Ave & The City Dr,20,0,13,3,2,0,33.78892,-117.890821
 Stockton,San Joaquin,Airport Wy & Main St,20,0,13,2,0,0,37.955349,-121.27415
+Unincorporated,Riverside,42ND Ave & Adams St,20,0,13,0,0,0,33.743791,-116.286304
 Vernon,Los Angeles,Leonis Blvd & S Soto St,20,0,13,1,0,0,34.00006,-118.219573
 Huntington Park,Los Angeles,Randolph St & State St,20,0,12,0,0,0,33.984049,-118.212603
 Manteca,San Joaquin,Louise Av & Main St,20,0,12,2,2,0,37.811965,-121.21709
@@ -2244,6 +2265,7 @@ Thousand Oaks,Ventura,Newbury Rd & Ventu Park Rd,20,0,9,0,0,0,34.182288,-118.911
 Unincorporated,Alameda,Castro Valley Blvd & Strobridge Ave,20,0,9,1,0,0,37.692362,-122.090446
 Unincorporated,Merced,Ashby Rd & Franklin Rd,20,0,9,0,0,0,37.323053,-120.541003
 Unincorporated,San Joaquin,Benjamin Holt Dr & Gettysburg Pl,20,0,9,2,0,0,38.010082,-121.32398
+Unincorporated,Riverside,42ND Ave & Washington St,20,0,9,0,0,0,33.743603,-116.303851
 West Hollywood,Los Angeles,Melrose Av & Robertson Bl,20,0,9,4,1,0,34.080781,-118.385434
 Commerce,Los Angeles,Eastern Av & Washington Bl,20,0,8,0,1,0,34.000312,-118.159764
 Concord,Contra Costa,Ayers Rd & Clayton Rd,20,0,8,1,0,0,37.956253,-121.968972
@@ -2308,13 +2330,16 @@ Los Angeles,Los Angeles,8TH St & Soto St,19,1,6,3,1,1,34.028086,-118.219447
 Santa Clarita,Los Angeles,Bouquet Canyon Rd & Cinema Dr,19,1,6,0,0,1,34.419316,-118.542052
 Tustin,Orange,Mitchell Av & Newport Av,19,1,6,4,0,1,33.735487,-117.825
 Unincorporated,Los Angeles,Pioneer Boulevard & Slauson Ave,19,1,4,1,1,1,33.966993,-118.082286
+Eureka,Humboldt,Fourth St & R St,19,0,29,0,1,0,40.804894,-124.153666
 Los Angeles,Los Angeles,Figueroa St & Gage Av,19,0,28,3,2,0,33.982375,-118.282663
 Long Beach,Los Angeles,E Artesia Bl & Paramount Bl,19,0,27,0,2,0,33.874681,-118.15998
 Santa Maria,Santa Barbara,Battles Rd & Broadway,19,0,27,1,1,0,34.931506,-120.436106
 Unincorporated,Riverside,Calle Contento & Rancho California Road,19,0,27,0,0,0,33.527688,-117.068216
+Unincorporated,Riverside,53RD Ave & Calhoun St,19,0,27,0,0,0,33.663788,-116.207846
 Pasadena,Los Angeles,Pasadena Av & State St,19,0,26,0,0,0,34.125754,-118.154463
 Unincorporated,Kern,30TH St W & Rosamond Blvd,19,0,26,0,0,0,34.864069,-118.184838
 Fullerton,Orange,Euclid St & Malvern Ave,19,0,25,0,0,0,33.875014,-117.941919
+Unincorporated,Fresno,Mccall Avenue & South Avenue,19,0,25,0,0,0,36.619821,-119.61059
 El Monte,Los Angeles,Baldwin Ave & Valley Blvd,19,0,24,3,2,0,34.079017,-118.052808
 Modesto,Stanislaus,Briggsmore Ave & College Ave,19,0,24,0,0,0,37.670287,-121.007665
 Pomona,Los Angeles,Phillips Blvd & Towne Ave,19,0,24,2,0,0,34.044421,-117.740922
@@ -2383,6 +2408,7 @@ Bakersfield,Kern,Ashe Rd & Ming Av,19,0,16,0,1,0,35.334742,-119.074474
 Escondido,San Diego,Ash St & Grand Av,19,0,16,1,0,0,33.127195,-117.065526
 Santa Monica,Los Angeles,Main St & Pico Blvd,19,0,16,0,3,0,34.007926,-118.489623
 Unincorporated,Los Angeles,Hooper Ave. & Slauson Ave,19,0,16,1,2,0,33.989321,-118.252094
+Unincorporated,Yolo,County Road 27 & County Road 98,19,0,16,0,0,0,38.619662,-121.80279
 Ventura,Ventura,Johnson Dr & North Bank Dr,19,0,16,1,1,0,34.246912,-119.194791
 Ventura,Ventura,Bristol Rd & Johnson Dr,19,0,16,2,0,0,34.254589,-119.197581
 Brentwood,Contra Costa,Balfour Rd & Brentwood Bl,19,0,15,1,0,0,37.925572,-121.690611
@@ -2741,6 +2767,7 @@ Vacaville,Solano,Browns Valley Pkwy & Monte Vista Av,18,0,12,1,1,0,38.363719,-12
 Whittier,Los Angeles,Mulberry Dr & Santa Fe Springs Rd,18,0,12,0,0,0,33.958777,-118.050715
 Bell Gardens,Los Angeles,Florence Pl & Garfield Av,18,0,11,1,0,0,33.966391,-118.150953
 Elk Grove,Sacramento,Elk Grove Blvd & Laguna Springs Dr,18,0,11,0,0,0,38.409034,-121.395749
+Fresno,Fresno,First St & Gettysburg Ave,18,0,11,1,1,0,36.80132,-119.772277
 Inglewood,Los Angeles,Grevillea Av & Manchester Blvd,18,0,11,3,2,0,33.961747,-118.35501
 Jurupa Valley,Riverside,Etiwanda Av & Riverside Dr,18,0,11,0,0,0,34.014559,-117.524526
 Menifee,Riverside,Hwy 74 & Trumble Rd,18,0,11,0,0,0,33.752,-117.185447
@@ -2858,6 +2885,7 @@ Hesperia,San Bernardino,Maple Av & Sycamore St,17,1,20,0,0,1,34.463155,-117.3466
 Bakersfield,Kern,Akers Rd & White Ln,17,1,19,2,0,1,35.317732,-119.047816
 Anaheim,Orange,Katella Avenue & Lewis Street,17,1,16,0,1,1,33.803341,-117.897891
 Ontario,San Bernardino,Mountain Av & Philadelphia St,17,1,15,1,1,1,34.033711,-117.669043
+Unincorporated,Fresno,Cedar Avenue & South Avenue,17,1,15,0,0,1,36.619864,-119.754821
 Huntington Beach,Orange,Center Ave & Gothard St,17,1,14,2,0,1,33.733732,-118.000338
 Pomona,Los Angeles,Indian Hill Blvd & Kingsley Ave,17,1,14,2,1,1,34.06693,-117.719214
 Fairfield,Solano,East Travis Boulevard & Kidder Avenue,17,1,12,2,0,1,38.258275,-122.030195
@@ -2892,6 +2920,7 @@ Long Beach,Los Angeles,Atlantic Av & E 7TH St,17,0,22,2,0,0,33.775342,-118.18502
 Modesto,Stanislaus,5TH St & H St,17,0,22,0,0,0,37.634976,-121.002705
 Montclair,San Bernardino,Kingsley St & Monte Vista Av,17,0,22,3,1,0,34.066759,-117.698293
 Unincorporated,Fresno,Hayes Avenue & Mckinley Avenue,17,0,22,0,0,0,36.764442,-119.89822
+Anaheim,Orange,East Street & Vermont Avenue,17,0,21,1,0,0,33.825748,-117.898587
 El Monte,Los Angeles,Garvey Ave & Mountain View Rd,17,0,21,1,3,0,34.062799,-118.021816
 Fairfield,Solano,East Tabor Avenue & Railroad Avenue,17,0,21,0,0,0,38.265016,-122.004761
 Modesto,Stanislaus,California Ave & Carpenter Rd,17,0,21,0,0,0,37.631377,-121.030542
@@ -2947,6 +2976,7 @@ Chula Vista,San Diego,4TH Av & L St,17,0,15,0,0,0,32.619442,-117.075881
 Fullerton,Orange,Madison Ave & Placentia Ave,17,0,15,0,1,0,33.882718,-117.876408
 La Habra,Orange,Euclid St & La Habra Bl,17,0,15,0,0,0,33.931867,-117.946113
 Long Beach,Los Angeles,Long Beach Bl & Victoria St,17,0,15,0,1,0,33.864836,-118.199915
+Modesto,Stanislaus,Mc Guire Dr & Scenic Dr,17,0,15,0,0,0,37.652629,-120.952383
 Napa,Napa,Jefferson St & Lincoln Ave,17,0,15,1,1,0,38.308387,-122.295717
 Ontario,San Bernardino,Archibald Av & Inland Empire Bl,17,0,15,0,1,0,34.07026,-117.593367
 Palm Springs,Riverside,Indian Canyon Drive S & Ramon Road,17,0,15,2,0,0,33.815848,-116.545583
@@ -3265,13 +3295,16 @@ Fullerton,Orange,Chapman Ave & Lemon St,16,0,16,1,0,0,33.874006,-117.919878
 Irvine,Orange,Irvine Blvd & Yale Ave,16,0,16,1,4,0,33.714193,-117.760965
 Lancaster,Los Angeles,13TH St West & Avenue K,16,0,16,0,0,0,34.674855,-118.154052
 Pasadena,Los Angeles,Corson St & Marengo Av,16,0,16,1,0,0,34.151179,-118.145994
+Riverside,Riverside,Fourteenth St & Lime St,16,0,16,0,0,0,33.974567,-117.374847
 Roseville,Placer,Blue Oaks Bl & Woodcreek Oaks Bl,16,0,16,1,2,0,38.795359,-121.32869
 San Marcos,San Diego,Descanso Av & S Rancho Santa Fe Rd,16,0,16,2,3,0,33.148957,-117.198861
 Santa Ana,Orange,Bishop Street & Flower Street,16,0,16,2,2,0,33.739427,-117.876471
 Stockton,San Joaquin,Park St & Wilson Wy,16,0,16,1,3,0,37.96277,-121.273447
+Stockton,San Joaquin,Eighth St & Turnpike Rd,16,0,16,0,0,0,37.927006,-121.292989
 Unincorporated,Sacramento,66TH Ave & Stockton Blvd,16,0,16,2,1,0,38.492381,-121.427372
 Unincorporated,Sacramento,Arden Way & Fair Oaks Blvd,16,0,16,0,1,0,38.595365,-121.345885
 Unincorporated,San Diego,Olive Hill Rd & S Mission Rd,16,0,16,0,0,0,33.348253,-117.243592
+Anaheim,Orange,East Street & Sycamore Street,16,0,15,2,1,0,33.842459,-117.904099
 Bakersfield,Kern,Coffee Rd & Truxtun Av,16,0,15,0,0,0,35.361923,-119.091821
 Escondido,San Diego,Broadway & Lincoln Av,16,0,15,1,0,0,33.133765,-117.086847
 Fullerton,Orange,Acacia Ave & Chapman Ave,16,0,15,1,3,0,33.874159,-117.898318
@@ -3285,6 +3318,7 @@ Simi Valley,Ventura,Los Angeles Ave & Sycamore Dr,16,0,15,0,1,0,34.271671,-118.7
 Unincorporated,Los Angeles,Atlantic Blvd. & Olympic Blvd,16,0,15,0,0,0,34.016308,-118.158594
 Unincorporated,Los Angeles,Compton Blvd. & San Pedro St.,16,0,15,1,0,0,33.89512,-118.267394
 Unincorporated,Sacramento,16TH St & Elverta Rd,16,0,15,0,0,0,38.714426,-121.429489
+Unincorporated,Fresno,South Avenue & Temperance Avenue,16,0,15,0,0,0,36.619901,-119.664389
 West Hollywood,Los Angeles,Fountain Av & Olive Dr,16,0,15,2,0,0,34.093282,-118.373923
 Anaheim,Orange,Beach Boulevard & Stonybrook Drive,16,0,14,0,1,0,33.821435,-117.993296
 Anaheim,Orange,Euclid Street & Medical Center Drive,16,0,14,1,0,0,33.851935,-117.941788
@@ -3312,6 +3346,7 @@ Tustin,Orange,Edinger Av & Red Hill Av,16,0,14,0,0,0,33.721573,-117.827358
 Unincorporated,Los Angeles,45TH St W & Avenue L,16,0,14,1,1,0,34.660205,-118.210087
 Unincorporated,Los Angeles,99TH Street & Normandie Ave,16,0,14,0,0,0,33.945947,-118.30027
 Unincorporated,Sacramento,32ND St & Elkhorn Blvd,16,0,14,0,0,0,38.690438,-121.39212
+Anaheim,Orange,Ball Road & East Street,16,0,13,0,0,0,33.818091,-117.895906
 Baldwin Park,Los Angeles,Los Angeles St & Maine Av,16,0,13,1,1,0,34.092292,-117.960463
 Buena Park,Orange,Orangethorpe Av & Valley View St,16,0,13,0,0,0,33.858814,-118.028521
 City Of Industry,Los Angeles,Peck Rd & Pellissier Pl,16,0,13,0,2,0,34.025237,-118.0379
@@ -3376,6 +3411,7 @@ Rialto,San Bernardino,3RD St & Riverside Ave,16,0,11,0,0,0,34.104244,-117.370221
 Richmond,Contra Costa,Harbour Wy S & Ohio Av,16,0,11,2,1,0,37.930819,-122.360054
 Richmond,Contra Costa,19TH St & Barrett Av,16,0,11,5,1,0,37.93846,-122.351495
 Riverside,Riverside,Cypress Ave & Van Buren Blvd,16,0,11,2,1,0,33.942817,-117.453915
+Riverside,Riverside,Third St & Vine St,16,0,11,0,2,0,33.984125,-117.36543
 Rosemead,Los Angeles,Hellman Av & San Gabriel Bl,16,0,11,0,1,0,34.069927,-118.090581
 San Dimas,Los Angeles,Covina Bl & Lone Hill Av,16,0,11,1,2,0,34.099351,-117.828851
 Santa Ana,Orange,Civic Center Drive & Flower Street,16,0,11,0,1,0,33.75155,-117.87647
@@ -3470,6 +3506,7 @@ Clovis,Fresno,Peach Av & Shaw Av,16,0,7,0,0,0,36.808465,-119.718181
 Fairfield,Solano,Acacia Street & North Texas Street,16,0,7,1,1,0,38.264251,-122.0342
 Fontana,San Bernardino,Cypress Av & Jurupa Av,16,0,7,0,0,0,34.048274,-117.444265
 Fontana,San Bernardino,Banana Av & Jurupa Av,16,0,7,0,0,0,34.048108,-117.497743
+Fresno,Fresno,Belmont Ave & First St,16,0,7,0,2,0,36.750437,-119.772481
 Glendale,Los Angeles,Burchett Street & Pacific Avenue,16,0,7,0,0,0,34.157398,-118.264087
 La Quinta,Riverside,Ave 48 & Jefferson St,16,0,7,0,0,0,33.699829,-116.268729
 Milpitas,Santa Clara,Great Mall Pkwy & S Main St,16,0,7,0,0,0,37.414228,-121.901877
@@ -3547,6 +3584,7 @@ Unincorporated,Tulare,Avenue 272 & Road 100,16,0,3,0,0,0,36.283701,-119.349281
 Arroyo Grande,San Luis Obispo,Grand Ave & Halcyon Rd,16,0,2,0,0,0,35.118652,-120.591545
 Corona,Riverside,Lincoln Av & Pomona Rd,16,0,2,0,0,0,33.883744,-117.582162
 Fontana,San Bernardino,Juniper Av & Merrill Av,16,0,2,0,1,0,34.092094,-117.440093
+Fresno,Fresno,First St & Tulare St,16,0,2,2,1,0,36.743168,-119.772432
 Corona,Riverside,Fullerton Av & Magnolia Av,16,0,1,0,0,0,33.861325,-117.550297
 Stockton,San Joaquin,Arch Airport Rd & Qantas Ln,16,0,1,0,0,0,37.904849,-121.229329
 Unincorporated,Stanislaus,Beckwith Road & Dakota Avenue,16,0,1,0,0,0,37.681721,-121.068108
@@ -3616,6 +3654,7 @@ Fullerton,Orange,Berkeley Ave & Chapman Ave,15,0,20,0,0,0,33.874033,-117.91419
 Modesto,Stanislaus,Briggsmore Ave & Claus Rd,15,0,20,0,0,0,37.666837,-120.921295
 San Francisco,San Francisco,19TH Av & Holloway Av,15,0,20,4,0,0,37.720962,-122.47537
 San Francisco,San Francisco,18TH St & Guerrero St,15,0,20,1,0,0,37.761565,-122.423846
+Anaheim,Orange,Harbor Boulevard & North Street,15,0,19,2,1,0,33.842939,-117.922441
 Bellflower,Los Angeles,Cedar St & Downey Av,15,0,19,0,0,0,33.871099,-118.151245
 El Cajon,San Diego,Broadway & Graves Av,15,0,19,0,3,0,32.807686,-116.960348
 Escondido,San Diego,Lincoln Av & Rock Springs Rd,15,0,19,0,1,0,33.12994,-117.099128
@@ -3687,6 +3726,8 @@ Palm Desert,Riverside,Magnesia Falls Dr & Portola Ave,15,0,13,0,1,0,33.736108,-1
 Pasadena,Los Angeles,Los Robles Av & Orange Grove Bl,15,0,13,4,1,0,34.157803,-118.141521
 Pittsburg,Contra Costa,Leland Rd & Railroad Ave,15,0,13,1,2,0,38.012215,-121.891203
 Riverside,Riverside,La Sierra Ave & Victoria Ave,15,0,13,1,0,0,33.887887,-117.463476
+Riverside,Riverside,Main St & Third St,15,0,13,0,0,0,33.986803,-117.371223
+Santa Ana,Orange,Grand Avenue & Saint Gertrude Place,15,0,13,1,2,0,33.71958,-117.85053
 Santa Monica,Los Angeles,Ocean Ave & Pico Blvd,15,0,13,2,0,0,34.007539,-118.490311
 Simi Valley,Ventura,Alamo St & Tapo St,15,0,13,0,0,0,34.286287,-118.708935
 Stockton,San Joaquin,Claremont Av & March Ln,15,0,13,0,3,0,37.99407,-121.308722
@@ -3732,6 +3773,7 @@ Paramount,Los Angeles,Downey Av & Somerset Ranch Rd,15,0,11,1,0,0,33.91209,-118.
 Perris,Riverside,4TH St & Perris Bl,15,0,11,0,2,0,33.782377,-117.226082
 Pomona,Los Angeles,Hamilton Blvd & Mission Blvd,15,0,11,2,2,0,34.054789,-117.763143
 Pomona,Los Angeles,County Rd & Reservoir St,15,0,11,0,2,0,34.026475,-117.731508
+Rialto,San Bernardino,Baseline Rd & Linden Ave,15,0,11,0,0,0,34.121332,-117.400998
 Riverside,Riverside,Adams St & Diana Ave,15,0,11,0,0,0,33.927929,-117.420129
 Riverside,Riverside,Arlington Ave & Pegasus Dr,15,0,11,0,0,0,33.945824,-117.451099
 Roseville,Placer,Lincoln St & Washington Bl,15,0,11,0,0,0,38.756974,-121.288563
@@ -3768,6 +3810,7 @@ Oceanside,San Diego,Foussat Rd & Mission Av,15,0,10,1,1,0,33.216835,-117.343275
 Placentia,Orange,Chapman Avenue & Melrose Street,15,0,10,2,0,0,33.872656,-117.872529
 Pleasanton,Alameda,Santa Rita Rd & W Las Positas Bl,15,0,10,0,1,0,37.692315,-121.878228
 Richmond,Contra Costa,Clinton Av & San Pablo Av,15,0,10,1,1,0,37.940368,-122.327451
+Riverside,Riverside,Fourteenth St & Park Ave,15,0,10,0,0,0,33.971614,-117.368491
 San Dimas,Los Angeles,Gladstone St & San Dimas Av,15,0,10,0,0,0,34.113921,-117.807105
 San Leandro,Alameda,Lewelling Bl & Washington Av,15,0,10,0,1,0,37.686556,-122.139135
 Santa Clara,Santa Clara,San Tomas Expy & Saratoga Ave,15,0,10,0,0,0,37.327657,-121.966545
@@ -3776,6 +3819,7 @@ Stockton,San Joaquin,Airport Wy & Oak St,15,0,10,0,1,0,37.961344,-121.275782
 Stockton,San Joaquin,Park St & Union St,15,0,10,2,0,0,37.961879,-121.278648
 Stockton,San Joaquin,Airport Wy & Industrial Dr,15,0,10,1,0,0,37.91099,-121.258488
 Stockton,San Joaquin,Hazelton Av & Sutter St,15,0,10,0,0,0,37.947465,-121.284273
+Stockton,San Joaquin,Eighth St & Manthey Rd,15,0,10,1,0,0,37.926656,-121.29625
 Thousand Oaks,Ventura,Janss Rd & Lynn Rd,15,0,10,0,1,0,34.206097,-118.88623
 Unincorporated,Butte,Foothill Blvd & Lower Wyandotte Rd,15,0,10,0,0,0,39.462922,-121.481093
 Unincorporated,Contra Costa,Bailey Road & Willow Pass Road,15,0,10,1,0,0,38.026759,-121.941939
@@ -3838,6 +3882,7 @@ San Dimas,Los Angeles,Arrow Hwy & San Dimas Av,15,0,8,0,1,0,34.102962,-117.80711
 Santa Monica,Los Angeles,16TH St & Santa Monica Blvd,15,0,8,2,1,0,34.02562,-118.483786
 South Gate,Los Angeles,Alexander Av & Southern Av,15,0,8,1,2,0,33.949714,-118.193532
 Stockton,San Joaquin,Bianchi Rd & Pacific Av,15,0,8,1,2,0,37.987801,-121.311296
+Stockton,San Joaquin,Eighth St & Pock Ln,15,0,8,0,0,0,37.935919,-121.247602
 Sunnyvale,Santa Clara,Ahwanee Av & Mathilda Av,15,0,8,0,1,0,37.395742,-122.028593
 Unincorporated,Fresno,Clovis Avenue & Jensen Avenue,15,0,8,0,0,0,36.707477,-119.699954
 Unincorporated,Kern,Niles Street & Park Drive,15,0,8,0,0,0,35.376209,-118.918658
@@ -3921,6 +3966,7 @@ Long Beach,Los Angeles,Artesia Bl & Paramount Bl,15,0,5,0,0,0,33.874684,-118.159
 Norwalk,Los Angeles,Carmenita Rd & Rosecrans Av,15,0,5,0,1,0,33.902347,-118.046566
 Pico Rivera,Los Angeles,Maxine St & Paramount Bl,15,0,5,0,1,0,33.969163,-118.113981
 Pittsburg,Contra Costa,Bliss Ave & Railroad Ave,15,0,5,1,0,0,38.015644,-121.889876
+Santa Ana,Orange,Euclid Street & Westminster Avenue,15,0,5,0,0,0,33.759635,-117.937633
 Unincorporated,Alameda,Ashland Ave & Lewelling Blvd,15,0,5,0,1,0,37.686724,-122.118984
 Unincorporated,Los Angeles,102ND St & Normandie Ave,15,0,5,1,1,0,33.944101,-118.300259
 Unincorporated,Los Angeles,Ladera Park Avenue & Slauson Ave,15,0,5,0,0,0,33.988433,-118.359617
@@ -3953,10 +3999,12 @@ Rancho Cucamonga,San Bernardino,Archibald Av & Baseline Rd,15,0,3,1,0,0,34.12153
 Rialto,San Bernardino,Galway St & Riverside Ave,15,0,3,0,0,0,34.137469,-117.370633
 Rialto,San Bernardino,Eucalyptus Ave & Rialto Ave,15,0,3,3,1,0,34.099552,-117.357276
 Unincorporated,San Diego,Hanson Ln & San Vicente Rd,15,0,3,1,1,0,33.025724,-116.866487
+Wasco,Kern,Palm Av & Rt 46,15,0,3,0,0,0,35.601554,-119.349209
 Concord,Contra Costa,Clayton Rd & Oakland Ave,15,0,2,0,0,0,37.975117,-122.027472
 Dublin,Alameda,Dublin Bl & Sierra Ct,15,0,2,0,0,0,37.704523,-121.916156
 Fontana,San Bernardino,Etiwanda Av & Jurupa Av,15,0,2,0,0,0,34.046816,-117.52424
 Fontana,San Bernardino,Merrill Av & Oleander Av,15,0,2,1,0,0,34.0921,-117.448812
+Rialto,San Bernardino,Ayala Dr & Baseline Rd,15,0,2,1,0,0,34.121339,-117.396663
 San Luis Obispo,San Luis Obispo,Santa Rosa St & Walnut St,15,0,2,1,1,0,35.285908,-120.662825
 Unincorporated,San Bernardino,Cherry Ave. & Whittram Avenue,15,0,2,0,1,0,34.09575,-117.488834
 Watsonville,Santa Cruz,Blanca Ln & Freedom Bl,15,0,2,2,0,0,36.931243,-121.76915
@@ -4060,6 +4108,7 @@ Unincorporated,Monterey,Castroville Blvd & Dolan Road,14,0,17,0,0,0,36.796621,-1
 Whittier,Los Angeles,Greenleaf Av & Lambert Rd,14,0,17,0,1,0,33.960946,-118.041877
 Yuba City,Sutter,Butte House Rd & Stabler Ln,14,0,17,0,1,0,39.148069,-121.643973
 Anaheim,Orange,Brookhurst Street & Gramercy Avenue,14,0,16,0,1,0,33.841114,-117.959078
+Clearlake,Lake,Lakeshore Dr & Old Hwy 53,14,0,16,4,2,0,38.949934,-122.631412
 Hawaiian Gardens,Los Angeles,Carson St & Juan Av,14,0,16,1,2,0,33.831526,-118.075589
 Lakewood,Los Angeles,Del Amo Bl & Studebaker Rd,14,0,16,1,0,0,33.845881,-118.098033
 Lancaster,Los Angeles,4TH St East & Avenue M,14,0,16,0,0,0,34.645931,-118.123182
@@ -4099,6 +4148,7 @@ Lake Elsinore,Riverside,Campbell St & Mission Trl,14,0,14,2,1,0,33.656674,-117.2
 Unincorporated,Kern,Mt Vernon Ave & Virginia Ave,14,0,14,0,0,0,35.361342,-118.967515
 Unincorporated,Los Angeles,Florence Ave. & Telegraph Road,14,0,14,0,0,0,33.936893,-118.04179
 Unincorporated,Stanislaus,Carpenter Road & Maze Blvd,14,0,14,0,0,0,37.638684,-121.030394
+Unincorporated,Fresno,Chestnut Ave & South Avenue,14,0,14,0,0,0,36.619928,-119.736833
 Walnut Creek,Contra Costa,Via Monte & Ygnacio Valley Rd,14,0,14,1,2,0,37.925923,-122.018423
 West Sacramento,Yolo,Jefferson Blvd & Merkley Ave,14,0,14,3,0,0,38.579287,-121.526055
 Beverly Hills,Los Angeles,N Robertson Blvd & Wilshire Bl,14,0,13,0,0,0,34.06702,-118.383675
@@ -4262,6 +4312,7 @@ Unincorporated,San Diego,Blossom Valley Rd & Lake Jennings Park Rd,14,0,9,0,0,0,
 Unincorporated,San Diego,Grand Ave & Jamacha Blvd,14,0,9,2,0,0,32.707896,-116.997528
 Unincorporated,Santa Cruz,Commercial Crossing & Soquel Dr,14,0,9,1,2,0,36.988652,-121.982932
 Unincorporated,Tuolumne,Mono Way & Tuolumne Rd,14,0,9,0,0,0,37.974727,-120.346171
+Unincorporated,Riverside,52ND Ave & Jackson St,14,0,9,0,0,0,33.671011,-116.216444
 Ventura,Ventura,Ralston St & S Victoria Av,14,0,9,0,2,0,34.261051,-119.211526
 Whittier,Los Angeles,Beverly Bl & Citrus Av,14,0,9,0,0,0,33.988153,-118.04595
 Yuba City,Sutter,Lynn Wy & Market St,14,0,9,1,0,0,39.150472,-121.615218
@@ -4299,6 +4350,7 @@ Unincorporated,San Joaquin,Chrisman Road & Schulte Road,14,0,8,0,0,0,37.725403,-
 Unincorporated,Santa Cruz,7TH Ave & Capitola Rd,14,0,8,0,2,0,36.97926,-121.991786
 Unincorporated,Solano,Batavia Road & Midway Rd,14,0,8,0,0,0,38.4168,-121.859664
 Unincorporated,Stanislaus,Paradise Road & Vernon Avenue,14,0,8,1,0,0,37.617088,-121.02802
+Unincorporated,Yolo,County Road 105 & County Road 32A,14,0,8,0,0,0,38.557797,-121.67556
 Ventura,Ventura,Mills Rd & Telegraph Rd,14,0,8,0,1,0,34.273111,-119.247751
 Vernon,Los Angeles,E Slauson Ave & S Boyle Ave,14,0,8,1,0,0,33.989197,-118.212747
 West Hollywood,Los Angeles,Palm Av & Santa Monica Bl,14,0,8,4,0,0,34.086271,-118.382901
@@ -4359,6 +4411,7 @@ Merced,Merced,R St & W 16TH St,14,0,6,0,3,0,37.303735,-120.492973
 Monterey Park,Los Angeles,Garvey Av & Orange Av (e),14,0,6,2,2,0,34.062583,-118.112982
 Palmdale,Los Angeles,Avenue Q & Sierra Hwy,14,0,6,0,0,0,34.587284,-118.117821
 Riverside,Riverside,Mission Inn Ave & Vine St,14,0,6,1,0,0,33.980292,-117.368008
+Riverside,Riverside,Arlington Ave & Copper Lantern Dr,14,0,6,0,0,0,33.946404,-117.460028
 Rosemead,Los Angeles,Rosemead Bl & Valley Bl,14,0,6,0,1,0,34.080817,-118.073256
 Santa Monica,Los Angeles,26TH St & Wilshire Blvd,14,0,6,1,1,0,34.036015,-118.477446
 Santa Monica,Los Angeles,5TH St & Broadway,14,0,6,1,0,0,34.015855,-118.492624
@@ -4368,6 +4421,7 @@ Unincorporated,Contra Costa,Byron Highway & Marsh Creek Road,14,0,6,0,0,0,37.896
 Unincorporated,Los Angeles,Hacienda Boulevard & Lujon Street,14,0,6,0,1,0,34.001217,-117.966222
 Unincorporated,Sacramento,Power Inn Rd & Stevenson Ave,14,0,6,0,0,0,38.465262,-121.40878
 Unincorporated,San Joaquin,Corral Hollow Road & Larch Road,14,0,6,0,0,0,37.765009,-121.453331
+Unincorporated,San Diego,Olde Highway 80 & Pecan Park Ln,14,0,6,1,0,0,32.845132,-116.875634
 Watsonville,Santa Cruz,Clifford Av & Freedom Bl,14,0,6,0,1,0,36.930253,-121.768169
 West Hollywood,Los Angeles,Laurel Av & Santa Monica Bl,14,0,6,2,1,0,34.090771,-118.364856
 Atascadero,San Luis Obispo,Atascadero Ave & Morro Rd,14,0,5,0,0,0,35.480859,-120.666379
@@ -4378,6 +4432,7 @@ Dublin,Alameda,Dublin Bl & Regional St,14,0,5,0,0,0,37.702732,-121.933616
 Fillmore,Ventura,C St & Ventura St,14,0,5,0,0,0,34.394875,-118.927159
 Fontana,San Bernardino,Cottonwood Av & Foothill Bl,14,0,5,0,0,0,34.106399,-117.510603
 Fontana,San Bernardino,Permanente Dr & Sierra Av,14,0,5,1,0,0,34.072652,-117.435669
+Fresno,Fresno,Clinton Ave & First St,14,0,5,3,0,0,36.772279,-119.772525
 Norwalk,Los Angeles,Excelsior Dr & Studebaker Rd,14,0,5,0,0,0,33.894787,-118.099896
 Pico Rivera,Los Angeles,Dunlap Crossing Rd & Paramount Bl,14,0,5,1,0,0,33.997279,-118.092358
 Rialto,San Bernardino,Rialto Ave & Riverside Ave,14,0,5,1,0,0,34.098748,-117.370615
@@ -4437,6 +4492,7 @@ Unincorporated,Los Angeles,Valley Blvd & Vineland Ave,14,0,0,0,0,0,34.047463,-11
 Vallejo,Solano,Sonoma Bl & Valle Vista Av,13,4,5,1,0,2,38.119846,-122.254839
 Unincorporated,Fresno,Belmont Avenue & Temperance Avenue,13,2,12,0,0,1,36.750291,-119.663944
 Unincorporated,Kings,16TH Ave & Hanford Armona Rd,13,2,12,0,2,2,36.313494,-119.74476
+Unincorporated,Yolo,County Road 102 & County Road 17,13,2,11,0,0,1,38.734635,-121.729691
 Clovis,Fresno,Fowler Av & Gettysburg Av,13,2,10,0,0,1,36.801238,-119.682082
 Modesto,Stanislaus,Sherwood Ave & Standiford Ave,13,2,9,1,1,2,37.689128,-120.9974
 Unincorporated,San Joaquin,Bird Road & Grant Line Road,13,2,7,0,1,1,37.754311,-121.361912
@@ -4540,6 +4596,7 @@ Lodi,San Joaquin,Guild Ave & Victor Rd,13,0,16,0,0,0,38.13763,-121.247958
 Long Beach,Los Angeles,Magnolia Av & W 7TH St,13,0,16,3,0,0,33.775331,-118.19802
 Long Beach,Los Angeles,Atherton St & Palo Verde Av,13,0,16,1,0,0,33.788704,-118.107969
 Modesto,Stanislaus,Roseburg Ave & Tully Rd,13,0,16,1,0,0,37.660401,-121.012104
+Modesto,Stanislaus,Mc Henry Ave & Standiford Ave,13,0,16,1,0,0,37.689089,-120.994289
 Oceanside,San Diego,College Bl & Lake Bl,13,0,16,0,0,0,33.178594,-117.293991
 Orange,Orange,Cambridge St & Taft Ave,13,0,16,0,0,0,33.815785,-117.845403
 Pomona,Los Angeles,Park Ave & Rio Rancho Rd,13,0,16,2,1,0,34.033459,-117.753639
@@ -4562,6 +4619,7 @@ Fairfield,Solano,Peabody Road & Whitney Drive,13,0,15,0,0,0,38.279641,-121.96966
 Fullerton,Orange,Bastanchury Rd & Euclid St,13,0,15,1,0,0,33.88901,-117.94256
 Fullerton,Orange,Sapphire Rd & Yorba Linda Blvd,13,0,15,1,0,0,33.88883,-117.87002
 Fullerton,Orange,Basque Ave & Malvern Ave,13,0,15,0,1,0,33.875596,-117.950697
+Gustine,Merced,Rt 33 & Sullivan Rd,13,0,15,0,0,0,37.245808,-121.012819
 Inglewood,Los Angeles,85TH St & Crenshaw Blvd,13,0,15,0,1,0,33.960865,-118.326417
 Long Beach,Los Angeles,Atlantic Av & E Del Amo Bl,13,0,15,1,0,0,33.845204,-118.184947
 Long Beach,Los Angeles,E Anaheim St & Pine Av,13,0,15,2,1,0,33.782592,-118.192378
@@ -4575,10 +4633,12 @@ San Diego,San Diego,8TH Av & University Av,13,0,15,1,1,0,32.748385,-117.157421
 Unincorporated,Fresno,Behymer Avenue & Minnewawa Ave,13,0,15,0,0,0,36.881171,-119.711126
 Unincorporated,Los Angeles,Amar Rd & California Ave,13,0,15,0,0,0,34.04183,-117.958366
 Unincorporated,Stanislaus,Albers Road & Patterson Road,13,0,15,0,0,0,37.732747,-120.839573
+Anaheim,Orange,South Street & Sunkist Street,13,0,14,0,2,0,33.832655,-117.880532
 Bakersfield,Kern,Beale Av & Niles St,13,0,14,0,2,0,35.381277,-118.987941
 Bakersfield,Kern,Real Rd & Wilson Rd,13,0,14,1,1,0,35.332245,-119.043387
 Downey,Los Angeles,Firestone Bl & La Reina Av,13,0,14,1,0,0,33.941011,-118.134906
 Downey,Los Angeles,Cherokee Dr & Lakewood Bl,13,0,14,1,1,0,33.943216,-118.11948
+Fresno,Fresno,Ashlan Ave & First St,13,0,14,0,2,0,36.794101,-119.772295
 Garden Grove,Orange,Cerulean Av & Valley View St,13,0,14,0,0,0,33.779587,-118.031964
 Inglewood,Los Angeles,Hardy St & La Brea Av,13,0,14,0,1,0,33.949075,-118.352544
 Long Beach,Los Angeles,Magnolia Av & W 6TH St,13,0,14,1,0,0,33.774131,-118.198022
@@ -4619,6 +4679,7 @@ Unincorporated,Sacramento,18TH St & Elkhorn Blvd,13,0,13,0,0,0,38.690574,-121.42
 Vallejo,Solano,Sereno Dr & Sonoma Bl,13,0,13,1,2,0,38.127577,-122.255483
 Walnut Creek,Contra Costa,Alpine Rd & Olympic Bl,13,0,13,0,4,0,37.895008,-122.065731
 Anaheim,Orange,Anaheim Boulevard & Vermont Avenue,13,0,12,0,1,0,33.823178,-117.909796
+Anaheim,Orange,Lincoln Avenue & West Street,13,0,12,0,1,0,33.832672,-117.927119
 Bakersfield,Kern,California Av & Lennox Av,13,0,12,2,0,0,35.358766,-119.061008
 Camarillo,Ventura,Crestview Av & Las Posas Rd,13,0,12,0,0,0,34.229038,-119.069979
 Commerce,Los Angeles,Atlantic Bl & Sheila St,13,0,12,1,0,0,34.001977,-118.169272
@@ -4643,6 +4704,7 @@ South Gate,Los Angeles,California Av & Liberty Blvd,13,0,12,0,1,0,33.960082,-118
 Torrance,Los Angeles,182ND St & Prairie Av,13,0,12,1,0,0,33.865573,-118.343791
 Unincorporated,Santa Cruz,Freedom Blvd & White Rd,13,0,12,0,0,0,36.971434,-121.819559
 Unincorporated,Stanislaus,Carpenter Road & Fulkerth Road,13,0,12,0,0,0,37.507812,-121.030876
+Unincorporated,San Joaquin,Banta Road & Eleventh Street,13,0,12,0,0,0,37.739762,-121.380002
 Bakersfield,Kern,Monitor St & Pacheco Rd,13,0,11,0,0,0,35.310407,-119.011899
 Ceres,Stanislaus,Morgan Rd & Whitmore Ave,13,0,11,0,0,0,37.59484,-120.975238
 Chula Vista,San Diego,4TH Av & G St,13,0,11,1,1,0,32.636695,-117.082644
@@ -4716,6 +4778,7 @@ Unincorporated,Los Angeles,Arrow Highway & Vincent Ave,13,0,10,0,0,0,34.107216,-
 Unincorporated,Los Angeles,Banida Avenue & Colima Road,13,0,10,0,0,0,33.987023,-117.880596
 Unincorporated,Sacramento,Eastern Ave & Fair Oaks Blvd,13,0,10,0,0,0,38.581062,-121.36459
 Unincorporated,San Joaquin,Byron Road & Hansen Road,13,0,10,0,0,0,37.771607,-121.513355
+Unincorporated,Napa,Deer Park Rd & Silverado Trail,13,0,10,0,0,0,38.524813,-122.481338
 West Covina,Los Angeles,Plaza Dr & Vincent Av,13,0,10,0,1,0,34.069783,-117.9267
 Whittier,Los Angeles,Lambert Rd & Laurel Av,13,0,10,1,0,0,33.955789,-118.034488
 Anaheim,Orange,Belinda Circle & Lincoln Avenue,13,0,9,0,0,0,33.832394,-117.966018
@@ -4747,6 +4810,7 @@ Unincorporated,Los Angeles,Cienega Ave & Sunflower Ave,13,0,9,0,0,0,34.103036,-1
 Unincorporated,Los Angeles,Holmes Ave. & Slauson Ave,13,0,9,1,0,0,33.989568,-118.241158
 Unincorporated,Santa Barbara,Camino Del Sur & El Colegio Rd,13,0,9,2,7,0,34.41731,-119.862538
 Unincorporated,Tulare,Avenue 296 & Road 158,13,0,9,0,0,0,36.326883,-119.220276
+Unincorporated,Fresno,De Wolf Avenue & North Avenue,13,0,9,0,0,0,36.692571,-119.645937
 Vacaville,Solano,Callen St & Monte Vista Av,13,0,9,1,2,0,38.358922,-121.979862
 Beverly Hills,Los Angeles,N Rodeo Dr & S Santa Monica Blvd,13,0,8,2,0,0,34.07062,-118.40433
 Carson,Los Angeles,Carson St & Orrick Av,13,0,8,1,2,0,33.831571,-118.274131
@@ -5138,6 +5202,7 @@ Santa Maria,Santa Barbara,Broadway & Stowell Rd,12,0,14,0,2,0,34.938436,-120.435
 Santa Maria,Santa Barbara,Blosser Rd & Boone St,12,0,14,0,0,0,34.947508,-120.453733
 Stanton,Orange,Katella Av & Western Av,12,0,14,0,0,0,33.802744,-118.00194
 Unincorporated,Kern,Oswell Street & Virginia Ave,12,0,14,0,0,0,35.361427,-118.94977
+Unincorporated,Kern,China Grade Loop & Manor Street,12,0,14,0,0,0,35.426776,-119.012349
 Upland,San Bernardino,11TH St & Euclid Ave,12,0,14,0,0,0,34.10338,-117.651016
 Apple Valley,San Bernardino,Bear Valley Rd & Central Rd,12,0,13,0,0,0,34.471615,-117.172653
 Bakersfield,Kern,Chester Av & Loustalot Ln,12,0,13,0,0,0,35.352073,-119.018931
@@ -5184,8 +5249,10 @@ Rialto,San Bernardino,Cactus Ave & Walnut Ave,12,0,12,0,1,0,34.128665,-117.38357
 Roseville,Placer,Douglas Bl & Sierra Gardens Dr,12,0,12,0,1,0,38.744203,-121.259223
 Roseville,Placer,Junction Bl & Woodcreek Oaks Bl,12,0,12,1,2,0,38.758396,-121.334643
 Sacramento,Sacramento,12TH Ave & Franklin Blvd,12,0,12,0,0,0,38.541064,-121.475758
+Santa Ana,Orange,Flower Street & Saint Gertrude Place,12,0,12,0,1,0,33.719781,-117.876526
 Unincorporated,Monterey,Associated Lane & Salinas Road,12,0,12,0,1,0,36.897779,-121.7479
 Unincorporated,San Joaquin,Harney Ln & Jack Tone Rd,12,0,12,0,0,0,38.101827,-121.150804
+Unincorporated,Yolo,County Road 25A & County Road 99,12,0,12,0,0,0,38.641204,-121.78458
 Upland,San Bernardino,Foothill Blvd & Redding Way,12,0,12,0,0,0,34.106998,-117.656101
 West Covina,Los Angeles,Garvey Av S & Lark Ellen Av,12,0,12,0,0,0,34.071439,-117.916543
 Anaheim,Orange,Beacon Avenue & Euclid Street,12,0,11,1,0,0,33.820172,-117.941427
@@ -5313,6 +5380,7 @@ Unincorporated,Madera,Avenue 15 & Road 28 1/2,12,0,9,0,0,0,36.967127,-120.028673
 Unincorporated,Madera,Avenue 9 & Road 35,12,0,9,0,0,0,36.880307,-119.911199
 Unincorporated,San Bernardino,Cactus Ave & Jurupa Ave,12,0,9,0,0,0,34.048336,-117.383305
 Unincorporated,San Bernardino,Cherry Ave. & San Bernardino Ave,12,0,9,1,1,0,34.077354,-117.488869
+Unincorporated,Imperial,Evan Hewes Highway & Old Highway 111,12,0,9,0,0,0,32.799577,-115.501566
 West Covina,Los Angeles,Merced Av & Orange Av,12,0,9,2,1,0,34.064824,-117.950847
 Westminster,Orange,Brookhurst Street & Mcfadden Avenue,12,0,9,1,1,0,33.737647,-117.954681
 Whittier,Los Angeles,Beverly Bl & Floral Dr,12,0,9,1,0,0,33.991798,-118.050706
@@ -5336,6 +5404,7 @@ Glendale,Los Angeles,Boynton Street & Chevy Chase Drive,12,0,8,3,0,0,34.133676,-
 Glendale,Los Angeles,Pacific Avenue & Riverdale Drive,12,0,8,0,0,0,34.13871,-118.264388
 Hayward,Alameda,Foothill Bl & Grove Wy,12,0,8,1,0,0,37.683414,-122.0904
 Huntington Park,Los Angeles,Miles Av & Saturn Av,12,0,8,0,2,0,33.976903,-118.219002
+Indio,Riverside,Monroe St & Rt 111,12,0,8,0,2,0,33.714431,-116.23382
 Inglewood,Los Angeles,Century Blvd & Felton Av,12,0,8,0,0,0,33.94543,-118.365661
 Inglewood,Los Angeles,104TH St & Crenshaw Blvd,12,0,8,0,0,0,33.941848,-118.326408
 La Quinta,Riverside,Ave 52 & Madison St,12,0,8,0,1,0,33.67102,-116.251301
@@ -5367,6 +5436,7 @@ San Marcos,San Diego,S Bent Av & W San Marcos Bl,12,0,8,0,0,0,33.136375,-117.182
 Santa Monica,Los Angeles,Main St & Ocean Park Blvd,12,0,8,2,4,0,34.002319,-118.483881
 Santa Monica,Los Angeles,4TH St & Wilshire Blvd,12,0,8,0,1,0,34.019104,-118.498312
 Simi Valley,Ventura,Cochran St & Sycamore Dr,12,0,8,0,1,0,34.278988,-118.743805
+Stockton,San Joaquin,El Dorado St & Second St,12,0,8,0,1,0,37.936393,-121.285345
 Sunnyvale,Santa Clara,Iris Av & Wolfe Rd,12,0,8,0,1,0,37.362451,-122.014089
 Temple City,Los Angeles,Garibaldi Av & Temple City Bl,12,0,8,0,0,0,34.110283,-118.061574
 Unincorporated,Alameda,Cold Water Drive & Crow Canyon Rd,12,0,8,0,0,0,37.706831,-122.041627
@@ -5430,6 +5500,7 @@ South Gate,Los Angeles,California Av & Michigan Av,12,0,7,0,0,0,33.941767,-118.2
 South San Francisco,San Mateo,Grand Av & Maple Av,12,0,7,3,1,0,37.655693,-122.412474
 Stockton,San Joaquin,Acacia St & El Dorado St,12,0,7,1,2,0,37.9626,-121.292475
 Sunnyvale,Santa Clara,Mathilda Av & Washington Av,12,0,7,0,0,0,37.376851,-122.03447
+Sutter Creek,Amador,Ridge Rd & Rt 49,12,0,7,0,0,0,38.378565,-120.802202
 Torrance,Los Angeles,Crenshaw Blvd & Del Amo Blvd,12,0,7,0,1,0,33.846943,-118.328676
 Unincorporated,Alameda,Fairmont Drive & Liberty St,12,0,7,0,1,0,37.707193,-122.122856
 Unincorporated,Alameda,Lake Chabot Rd & Somerset Avenue,12,0,7,1,0,0,37.701141,-122.088165
@@ -5500,6 +5571,7 @@ Unincorporated,Santa Barbara,El Colegio Rd & Los Carneros Rd,12,0,6,0,1,0,34.417
 Unincorporated,Santa Cruz,Celia Dr & Green Valley Rd,12,0,6,0,0,0,36.953865,-121.764912
 Unincorporated,Tulare,Avenue 184 & Road 112,12,0,6,0,0,0,36.123785,-119.321866
 Unincorporated,Tulare,Avenue 336 & Road 196,12,0,6,0,0,0,36.399317,-119.135321
+Unincorporated,Napa,Silverado Trail & Skellenger Ln,12,0,6,0,0,0,38.464826,-122.375606
 Victorville,San Bernardino,Lorene Dr & Valley Center Dr,12,0,6,0,1,0,34.514329,-117.320172
 Victorville,San Bernardino,11TH Av & Nisqualli Rd,12,0,6,0,0,0,34.485196,-117.325617
 Vista,San Diego,E Vista Wy & Vale Terrace Dr,12,0,6,0,0,0,33.211075,-117.232044
@@ -5516,9 +5588,11 @@ Corona,Riverside,Kellogg Av & Ontario Av,12,0,5,1,1,0,33.854008,-117.556125
 Fontana,San Bernardino,Knox Av & Summit Av,12,0,5,0,0,0,34.150356,-117.46221
 Fresno,Fresno,Maple Ave & Tulare St,12,0,5,1,1,0,36.743185,-119.745439
 Fresno,Fresno,Clinton Ave & West Ave,12,0,5,2,0,0,36.77199,-119.826623
+Fresno,Fresno,First St & Nees Ave,12,0,5,0,2,0,36.851952,-119.774552
 Fullerton,Orange,Bastanchury Rd & Malvern Ave,12,0,5,0,0,0,33.876673,-117.957705
 Garden Grove,Orange,Brookhurst St & Katella Av,12,0,5,1,1,0,33.803039,-117.958866
 Glendale,Los Angeles,California Avenue & Glendale Avenue,12,0,5,0,1,0,34.149959,-118.245678
+Gridley,Butte,Cherry St & Rt 99,12,0,5,2,0,0,39.360934,-121.687882
 Hayward,Alameda,Hesperian Bl & W Winton Av,12,0,5,1,0,0,37.653169,-122.110182
 Hesperia,San Bernardino,Mariposa Rd & Oakwood Av,12,0,5,0,0,0,34.469907,-117.343068
 Highland,San Bernardino,6TH St & Victoria Av,12,0,5,0,0,0,34.110382,-117.226207
@@ -5559,6 +5633,8 @@ Unincorporated,San Bernardino,Locust Ave & Santa Ana Ave,12,0,5,0,1,0,34.055891,
 Unincorporated,Santa Cruz,Corralitos Rd & Freedom Blvd,12,0,5,0,0,0,36.963431,-121.80948
 Unincorporated,Sonoma,Llano Rd & Ludwig Ave,12,0,5,0,0,0,38.397133,-122.782694
 Unincorporated,Stanislaus,Carpenter Road & Crows Landing Road,12,0,5,0,0,0,37.432758,-121.012054
+Unincorporated,Los Angeles,Herbert Ave & Whittier Blvd. (4000 Block),12,0,5,0,0,0,34.023927,-118.183753
+Wasco,Kern,Griffith Av & Rt 46,12,0,5,1,0,0,35.601533,-119.340326
 West Covina,Los Angeles,Vincent Av & Workman Av,12,0,5,1,0,0,34.075487,-117.926213
 West Hollywood,Los Angeles,Sherbourne Dr & Sunset Bl,12,0,5,1,0,0,34.091477,-118.381967
 Apple Valley,San Bernardino,Rincon Rd & Yucca Loma Rd,12,0,4,0,0,0,34.500433,-117.225343
@@ -5581,6 +5657,8 @@ Paso Robles,San Luis Obispo,13TH St & Park St,12,0,4,1,0,0,35.627728,-120.690208
 Perris,Riverside,Harley Knox Bl & Perris Bl,12,0,4,0,0,0,33.857284,-117.226073
 Pomona,Los Angeles,Grand Ave & Reservoir St,12,0,4,1,0,0,34.048267,-117.732338
 Rialto,San Bernardino,Lilac Ave & San Bernardino Ave,12,0,4,1,0,0,34.077732,-117.379024
+Rialto,San Bernardino,Baseline Rd & Lilac Ave,12,0,4,0,1,0,34.121349,-117.379191
+Rialto,San Bernardino,Baseline Rd & Fitzgerald Ave,12,0,4,0,0,0,34.121336,-117.39337
 Richmond,Contra Costa,Harbour Wy & Macdonald Av,12,0,4,0,1,0,37.935697,-122.359995
 Rocklin,Placer,Blue Oaks Bl & Lonetree Bl,12,0,4,0,0,0,38.795966,-121.291668
 Sanger,Fresno,9TH St & Greenwood Av,12,0,4,0,0,0,36.703133,-119.565415
@@ -5627,6 +5705,7 @@ Unincorporated,Madera,Avenue 9 & Road 40,12,0,3,0,0,0,36.87996,-119.821394
 Unincorporated,Placer,Auburn Ravine Rd & Bowman Rd,12,0,3,0,0,0,38.923628,-121.058743
 Unincorporated,San Bernardino,Mallory St & State St,12,0,3,1,0,0,34.143309,-117.33548
 Unincorporated,San Bernardino,Ridgecrest Rd & Vista Point Dr,12,0,3,0,0,0,34.493267,-117.277364
+Wheatland,Yuba,Main St & Rt 65,12,0,3,0,0,0,39.008813,-121.42389
 Alhambra,Los Angeles,Valley Blvd & Westmont Dr,12,0,2,0,0,0,34.075185,-118.160032
 Atascadero,San Luis Obispo,El Camino Real & Traffic Way,12,0,2,1,0,0,35.489357,-120.670383
 Carson,Los Angeles,Alondra Bl & Avalon Bl,12,0,2,0,0,0,33.885977,-118.265232
@@ -5645,6 +5724,7 @@ Stockton,San Joaquin,Benjamin Holt Dr & El Dorado St,12,0,2,1,0,0,38.011921,-121
 Tulare,Tulare,J & Tulare,12,0,2,0,0,0,36.207814,-119.34739
 Unincorporated,Los Angeles,Amar Rd & Vineland Ave,12,0,2,0,0,0,34.057769,-117.983
 Unincorporated,Stanislaus,Broadway Avenue & Salida Blvd,12,0,2,0,1,0,37.707769,-121.082569
+Unincorporated,Los Angeles,Clela Ave & Whittier Blvd (5000 Block),12,0,2,0,0,0,34.021018,-118.160184
 Whittier,Los Angeles,Beverly Bl & Workman Mill Rd,12,0,2,0,0,0,33.998814,-118.055317
 Coachella,Riverside,Ave 52 & Cesar Chavez St,12,0,1,0,0,0,33.670894,-116.181717
 Concord,Contra Costa,Adelaide St & Laguna St,12,0,1,1,0,0,37.968893,-122.039234
@@ -5680,6 +5760,7 @@ Shafter,Kern,Cherry Av & E Lerdo Hwy,11,1,13,0,0,1,35.499722,-119.242724
 Unincorporated,Kings,14TH Avenue & Fargo Ave,11,1,13,0,0,1,36.357181,-119.708953
 Porterville,Tulare,Olive Av & Westwood St,11,1,12,0,1,1,36.065803,-119.070782
 South Gate,Los Angeles,San Miguel Av & Tweedy Blvd,11,1,12,1,1,1,33.943693,-118.200831
+Unincorporated,Placer,Baseline Road & S. Brewer Road,11,1,12,0,0,1,38.751587,-121.451143
 Fullerton,Orange,Euclid St & Valencia Mesa Dr,11,1,11,1,0,1,33.88631,-117.94128
 Hughson,Stanislaus,Hatch Rd & Mountain View Rd,11,1,11,0,0,1,37.609282,-120.87924
 Jurupa Valley,Riverside,30TH St & Armstrong Rd,11,1,11,1,0,1,34.01759,-117.426506
@@ -5690,6 +5771,7 @@ Pasadena,Los Angeles,Cordova St & Oak Knoll Av,11,1,9,1,0,1,34.142548,-118.13518
 San Bernardino,San Bernardino,N E St & W 5TH St,11,1,9,1,2,1,34.108311,-117.294158
 Santa Ana,Orange,Mcfadden Avenue & Mohawk Drive,11,1,9,1,0,1,33.73495,-117.90985
 Stockton,San Joaquin,Fremont St & Harrison St,11,1,9,1,0,1,37.956173,-121.300268
+Unincorporated,Riverside,52ND Ave & Calhoun St,11,1,9,0,0,1,33.6709,-116.20774
 Arcadia,Los Angeles,1ST Av & Huntington Dr,11,1,8,1,0,1,34.140091,-118.028346
 Clovis,Fresno,Ashlan Av & Peach Av,11,1,8,1,0,1,36.794029,-119.718131
 Fairfield,Solano,Clay Street & Travis Boulevard,11,1,8,1,1,1,38.258257,-122.038003
@@ -5708,6 +5790,7 @@ Stockton,San Joaquin,El Pinal Dr & West Ln,11,1,6,1,0,1,37.977929,-121.281266
 Victorville,San Bernardino,Balsam Rd & Bear Valley Rd,11,1,6,1,0,1,34.470589,-117.32992
 South Gate,Los Angeles,Atlantic Av & Branyon Av,11,1,5,0,1,1,33.949678,-118.182313
 South Gate,Los Angeles,Santa Ana St & State St,11,1,5,2,0,1,33.96352,-118.210866
+Stockton,San Joaquin,Eighth St & Mariposa Rd,11,1,5,3,2,1,37.93822,-121.242813
 Orange,Orange,Chapman Ave & Glassell St,11,1,4,1,0,1,33.788034,-117.853298
 Unincorporated,Sacramento,Almond Ave & Greenback Ln,11,1,4,1,0,1,38.678614,-121.239649
 Unincorporated,Santa Barbara,Betteravia Road & Philbric Road,11,1,4,1,0,1,34.923426,-120.374095
@@ -5720,6 +5803,7 @@ Unincorporated,Riverside,Acacia Avenue & Yale Street,11,1,1,0,0,1,33.74405,-116.
 San Jose,Santa Clara,N 11TH St & Washington St,11,0,24,1,0,0,37.347691,-121.884822
 Modesto,Stanislaus,Briggsmore Ave & Lakewood Ave,11,0,21,0,0,0,37.666757,-120.939445
 Torrance,Los Angeles,Hickory Ave & Sepulveda Blvd,11,0,21,0,0,0,33.823138,-118.33444
+Anaheim,Orange,Anaheim Boulevard & South Street,11,0,20,1,1,0,33.826736,-117.910982
 Long Beach,Los Angeles,E Pacific Coast Hwy & Pine Av,11,0,20,0,0,0,33.789861,-118.19238
 Unincorporated,Fresno,Anchor Ave & Manning Avenue,11,0,20,0,0,0,36.602926,-119.322737
 Daly City,San Mateo,Junipero Serra Bl & Washington St,11,0,19,0,0,0,37.687899,-122.470311
@@ -5731,6 +5815,7 @@ Bell,Los Angeles,Florence Av & Vinevale Av,11,0,18,3,0,0,33.969685,-118.182052
 Gilroy,Santa Clara,Luchessa Ave & Monterey Hwy,11,0,18,0,1,0,36.99155,-121.56165
 San Diego,San Diego,Balboa Av & Convoy St,11,0,18,1,1,0,32.821762,-117.155081
 Unincorporated,Los Angeles,Downey Rd & Fruitland Ave,11,0,18,0,0,0,33.996646,-118.204661
+Unincorporated,Yolo,County Road 23 & County Road 89,11,0,18,0,0,0,38.663856,-121.970801
 Arcadia,Los Angeles,Huntington Dr & Sunset Bl,11,0,17,0,0,0,34.130785,-118.065102
 Bakersfield,Kern,Calloway Dr & Flushing Quail Rd,11,0,17,0,0,0,35.386094,-119.109913
 Bakersfield,Kern,Columbus St & Union Av,11,0,17,0,0,0,35.39746,-119.002864
@@ -5742,6 +5827,7 @@ Long Beach,Los Angeles,E 7TH St & Termino Av,11,0,17,0,0,0,33.775321,-118.145888
 Modesto,Stanislaus,College Ave & Roseburg Ave,11,0,17,0,0,0,37.660319,-121.007561
 San Diego,San Diego,Balboa Av & Kearny Villa Rd,11,0,17,0,2,0,32.82169,-117.144344
 San Jose,Santa Clara,King Rd & Tully Rd,11,0,17,2,1,0,37.322374,-121.825895
+Escondido,San Diego,Centre City Py & Iris Ln,11,0,16,0,0,0,33.151521,-117.096265
 Lancaster,Los Angeles,5TH St East & Avenue I,11,0,16,2,0,0,34.704068,-118.121551
 Pomona,Los Angeles,Val Vista St & White Ave,11,0,16,0,0,0,34.07282,-117.759463
 Poway,San Diego,Pomerado Rd & Scripps Poway Pkwy,11,0,16,0,0,0,32.935137,-117.0602
@@ -5805,6 +5891,7 @@ Newport Beach,Orange,20TH St & W Balboa Blvd,11,0,13,5,1,0,33.608335,-117.92724
 Oxnard,Ventura,Camino Del Sol & Rose Av,11,0,13,0,1,0,34.206362,-119.159678
 Palmdale,Los Angeles,Division St & Rancho Vista Bl,11,0,13,0,0,0,34.60172,-118.129843
 Pasadena,Los Angeles,Allen Av & Orange Grove Bl,11,0,13,0,0,0,34.157893,-118.113166
+Poway,San Diego,Poway Rd & Rt 67,11,0,13,0,1,0,32.978517,-116.973352
 Riverside,Riverside,Arlington Ave & La Sierra Ave,11,0,13,1,0,0,33.944794,-117.501647
 San Bernardino,San Bernardino,N Mountain View Av & W Highland Av,11,0,13,2,1,0,34.13596,-117.287304
 San Bernardino,San Bernardino,E Highland Av & N Waterman Av,11,0,13,2,1,0,34.135933,-117.278776
@@ -5836,6 +5923,7 @@ Glendale,Los Angeles,Brand Boulevard & Cerritos Avenue,11,0,12,1,1,0,34.12553,-1
 Hayward,Alameda,D St & Foothill Bl,11,0,12,0,0,0,37.671304,-122.080109
 Lancaster,Los Angeles,Avenue I & Fern Av,11,0,12,1,0,0,34.703952,-118.145526
 Lancaster,Los Angeles,Avenue G & Sierra Hwy,11,0,12,0,0,0,34.733382,-118.14199
+Modesto,Stanislaus,Mc Henry Ave & Morris Ave,11,0,12,1,0,0,37.650949,-120.993766
 Montebello,Los Angeles,Greenwood Ave & Whittier Blvd,11,0,12,3,0,0,34.010797,-118.11187
 Moreno Valley,Riverside,Fir Ave & Kitching St,11,0,12,2,0,0,33.935474,-117.217635
 Redondo Beach,Los Angeles,Inglewood Av & Nelson Av,11,0,12,0,1,0,33.874753,-118.361296
@@ -5904,6 +5992,7 @@ Unincorporated,San Joaquin,Benjamin Holt Dr & Leesburg Pl,11,0,11,1,0,0,38.00826
 Unincorporated,Santa Barbara,Betteravia Road & Brown Road,11,0,11,0,0,0,34.935169,-120.54642
 Unincorporated,Sonoma,Scenic Ave & Stony Point Rd,11,0,11,0,0,0,38.376265,-122.74142
 Unincorporated,Stanislaus,Bentley Road & Claribel Road,11,0,11,0,0,0,37.711025,-120.866584
+Unincorporated,Fresno,Marks Avenue & North Avenue,11,0,11,0,0,0,36.692117,-119.844509
 Victorville,San Bernardino,Amargosa Rd & Luna Rd,11,0,11,0,0,0,34.492218,-117.331501
 Bakersfield,Kern,Baker St & Kentucky St,11,0,10,4,1,0,35.378857,-118.992182
 Burbank,Los Angeles,Buena Vista Street & San Fernando Boulevard,11,0,10,0,0,0,34.197862,-118.337874
@@ -5936,6 +6025,7 @@ Santa Ana,Orange,Main Street & Walnut Street,11,0,10,0,2,0,33.74441,-117.86765
 Santa Clarita,Los Angeles,American Beauty Dr & Sierra Hwy,11,0,10,1,0,0,34.422552,-118.451927
 Simi Valley,Ventura,Executive Way & Los Angeles Ave,11,0,10,0,0,0,34.271725,-118.772056
 Stanton,Orange,Dale Av & Katella Av,11,0,10,0,0,0,33.802888,-117.984457
+Stockton,San Joaquin,Airport Wy & Tenth St,11,0,10,0,0,0,37.929167,-121.266134
 Torrance,Los Angeles,Hawthorne Blvd & Newton St,11,0,10,0,0,0,33.799378,-118.351032
 Unincorporated,Los Angeles,120TH Street & Western Avenue,11,0,10,1,0,0,33.924034,-118.309054
 Unincorporated,Los Angeles,Gunn Avenue & Mulberry Drive,11,0,10,0,0,0,33.94562,-118.031365
@@ -6040,6 +6130,7 @@ Pasadena,Los Angeles,Colorado Bl & Fair Oaks Av,11,0,8,2,0,0,34.14577,-118.15046
 Pico Rivera,Los Angeles,Lindsey Av & Whittier Bl,11,0,8,0,1,0,33.999988,-118.080978
 Riverside,Riverside,Columbia Ave & Primer St,11,0,8,0,0,0,34.002036,-117.353591
 Riverside,Riverside,Gibson St & Indiana Ave,11,0,8,0,0,0,33.916234,-117.437721
+Riverside,Riverside,Fourteenth St & Howard Ave,11,0,8,0,0,0,33.972224,-117.369866
 San Francisco,San Francisco,5TH St & Folsom St,11,0,8,1,3,0,37.780265,-122.403387
 San Rafael,Marin,Kerner Blvd & Larkspur St,11,0,8,3,0,0,37.962715,-122.502137
 Santa Ana,Orange,Fairview Street & Highland Street,11,0,8,0,1,0,33.73712,-117.90704
@@ -6174,12 +6265,14 @@ Concord,Contra Costa,Meadow Ln & Sunshine Dr,11,0,6,1,0,0,37.961007,-122.043062
 Duarte,Los Angeles,Huntington Dr & Las Lomas Rd,11,0,6,2,0,0,34.138942,-117.946871
 Dublin,Alameda,Amador Plaza Rd & Amador Valley Bl,11,0,6,0,2,0,37.708974,-121.93077
 El Segundo,Los Angeles,Maple Ave & Nash St,11,0,6,0,0,0,33.926925,-118.387469
+Escondido,San Diego,El Norte Py & Fig St,11,0,6,0,0,0,33.142241,-117.081366
 Glendale,Los Angeles,Jackson Street & Lexington Drive,11,0,6,0,0,0,34.151778,-118.250138
 Hawthorne,Los Angeles,El Segundo Bl & Kornblum Av,11,0,6,0,0,0,33.916441,-118.337325
 Hermosa Beach,Los Angeles,1ST Pl & Pacific Coast Hwy,11,0,6,0,1,0,33.855807,-118.390493
 Highland,San Bernardino,6TH St & Lankershim Av,11,0,6,0,1,0,34.110337,-117.23496
 Huntington Park,Los Angeles,Clarendon Av & Pacific Bl,11,0,6,1,0,0,33.983536,-118.225176
 Huntington Park,Los Angeles,Gage Av & Rita Av,11,0,6,2,1,0,33.981646,-118.223835
+Indio,Riverside,Madison St & Rt 111,11,0,6,1,0,0,33.707417,-116.251414
 Jurupa Valley,Riverside,Jurupa Rd & Mission Bl,11,0,6,0,0,0,34.010503,-117.433434
 La Mirada,Los Angeles,Stage Rd & Valley View Av,11,0,6,0,0,0,33.89782,-118.029066
 La Verne,Los Angeles,Foothill Bl & White Av,11,0,6,2,1,0,34.112088,-117.76156
@@ -6244,6 +6337,7 @@ Commerce,Los Angeles,Ferguson Dr & Garfield Av,11,0,5,0,1,0,34.008376,-118.13131
 Commerce,Los Angeles,Ayers Av & Washington Bl,11,0,5,0,0,0,34.005802,-118.17604
 Concord,Contra Costa,Babel Ln & Clayton Rd,11,0,5,0,0,0,37.970005,-122.009362
 Concord,Contra Costa,Grant St & Pacheco St,11,0,5,2,1,0,37.978882,-122.034247
+Concord,Contra Costa,Sixth St & Willow Pass Rd,11,0,5,0,1,0,37.981804,-122.018816
 Coronado,San Diego,4TH St & Orange Av,11,0,5,0,0,0,32.694439,-117.174732
 Elk Grove,Sacramento,Big Horn Blvd & Civic Center Dr,11,0,5,0,2,0,38.406487,-121.405032
 Fresno,Fresno,Kings Canyon Rd & Winery Ave,11,0,5,1,1,0,36.735929,-119.731897
@@ -6321,12 +6415,14 @@ Commerce,Los Angeles,Eastern Av & Harbor St,11,0,4,1,0,0,34.004146,-118.15912
 Concord,Contra Costa,Detroit Ave & Oakmead Dr,11,0,4,1,1,0,37.966273,-122.038816
 Concord,Contra Costa,Parkside Dr & Willow Pass Rd,11,0,4,0,0,0,37.979934,-122.024493
 Concord,Contra Costa,Landana Dr & Willow Pass Rd,11,0,4,1,0,0,37.990044,-122.005647
+Corona,Riverside,Ramona Av & Sixth St,11,0,4,0,1,0,33.875261,-117.565164
 Cupertino,Santa Clara,Vallco Pkwy & Wolfe Rd,11,0,4,0,0,0,37.325587,-122.014096
 Cupertino,Santa Clara,Homestead Rd & Stelling Rd,11,0,4,2,1,0,37.337517,-122.041814
 Diamond Bar,Los Angeles,Golden Springs Dr & Lemon Av,11,0,4,1,0,0,33.996955,-117.854241
 Fontana,San Bernardino,Ceres Av & Sierra Av,11,0,4,1,0,0,34.094257,-117.435751
 Fresno,Fresno,Blackstone Ave & Gettysburg Ave,11,0,4,1,1,0,36.801319,-119.79048
 Fresno,Fresno,Fruit Ave & Shaw Ave,11,0,4,0,1,0,36.808327,-119.817403
+Fresno,Fresno,Barstow Ave (1) & Chestnut Ave,11,0,4,0,0,0,36.815804,-119.736145
 Glendale,Los Angeles,La Crescenta Avenue & Montrose Avenue,11,0,4,0,0,0,34.21598,-118.239961
 Hayward,Alameda,A St & Mission Bl,11,0,4,2,1,0,37.673095,-122.085005
 Highland,San Bernardino,Greenspot Rd & Orange St,11,0,4,0,1,0,34.108276,-117.182521
@@ -6380,6 +6476,7 @@ Unincorporated,Sonoma,Primrose Ave & Todd Rd,11,0,4,0,0,0,38.387166,-122.735325
 Unincorporated,Sonoma,Standish Ave & Todd Rd,11,0,4,0,0,0,38.387172,-122.723024
 Unincorporated,Stanislaus,Garner Road & Leckron Road,11,0,4,0,0,0,37.629138,-120.923028
 Unincorporated,Yuba,7TH Avenue & Arboga Rd,11,0,4,0,0,0,39.095462,-121.560784
+Unincorporated,Alameda,Grant Avenue & Paseo Largavista,11,0,4,0,0,0,37.682504,-122.129875
 Ventura,Ventura,E Main St & S Mills Rd,11,0,4,0,1,0,34.264876,-119.246005
 Ventura,Ventura,Seaward Av & Thompson Bl,11,0,4,0,1,0,34.273588,-119.266408
 Watsonville,Santa Cruz,Crestview Dr & Freedom Bl,11,0,4,0,3,0,36.926437,-121.764596
@@ -6396,6 +6493,7 @@ Clovis,Fresno,5TH St & Pollasky Av,11,0,3,2,0,0,36.823927,-119.70199
 Concord,Contra Costa,Carey Dr & Monument Blvd,11,0,3,0,0,0,37.948923,-122.049619
 Fontana,San Bernardino,Foothill Bl & Tamarind Av,11,0,3,0,0,0,34.106678,-117.42275
 Fresno,Fresno,Chestnut Ave & Herndon Ave,11,0,3,0,2,0,36.837604,-119.736115
+Fresno,Fresno,Barstow Ave & First St,11,0,3,2,2,0,36.815761,-119.772248
 Garden Grove,Orange,Garden Grove Bl & Yockey St,11,0,3,0,1,0,33.773903,-117.976828
 Glendale,Los Angeles,Chestnut Street & Glendale Avenue,11,0,3,1,0,0,34.139901,-118.250493
 Hawthorne,Los Angeles,120TH St & Hawthorne Bl,11,0,3,0,1,0,33.923668,-118.352458
@@ -6414,6 +6512,7 @@ Santa Monica,Los Angeles,17TH St & Pico Blvd,11,0,3,0,0,0,34.017727,-118.472761
 Santa Monica,Los Angeles,2ND St & Santa Monica Blvd,11,0,3,0,1,0,34.014901,-118.497057
 Simi Valley,Ventura,Cochran St & Madera Rd,11,0,3,0,0,0,34.281751,-118.794988
 South San Francisco,San Mateo,Baden Av & Magnolia Av,11,0,3,0,0,0,37.656287,-122.419894
+Stockton,San Joaquin,Eighth St & Lincoln St,11,0,3,0,0,0,37.927633,-121.290099
 Torrance,Los Angeles,Carson St & Hawthorne Blvd,11,0,3,1,1,0,33.831481,-118.352679
 Unincorporated,Alameda,Via Enrico & Washington Ave,11,0,3,0,0,0,37.682704,-122.138045
 Unincorporated,Los Angeles,101ST St & Normandie Ave,11,0,3,0,1,0,33.944991,-118.300262
@@ -6474,6 +6573,7 @@ Unincorporated,Alameda,162ND Avenue & Maubert Avenue,11,0,1,0,0,0,37.701105,-122
 Unincorporated,Los Angeles,Veteran Ave & Wilshire Blvd,11,0,1,1,0,0,34.057721,-118.447715
 Unincorporated,Sacramento,47TH Ave & Wire Dr,11,0,1,0,1,0,38.51048,-121.438192
 Unincorporated,San Luis Obispo,Ormonde Rd & Price Canyon Rd,11,0,1,0,0,0,35.178173,-120.620907
+Unincorporated,Santa Cruz,Freedom Blvd & Mariner Way,11,0,1,0,0,0,36.975396,-121.869633
 Victorville,San Bernardino,Kentwood Bl & Palmdale Rd,11,0,1,0,0,0,34.507055,-117.327456
 Cerritos,Los Angeles,Carmenita Rd & Droxford St,11,0,0,0,0,0,33.861271,-118.046251
 Fontana,San Bernardino,Oleander Av & Valencia Av,11,0,0,0,1,0,34.097466,-117.448878
@@ -6500,6 +6600,7 @@ Modesto,Stanislaus,Amador Ave & Crows Landing Rd,10,1,11,0,1,1,37.607614,-120.99
 South El Monte,Los Angeles,Klingerman St & Rosemead Bl,10,1,11,0,1,1,34.055437,-118.064409
 Bakersfield,Kern,18TH St & Union Av,10,1,10,0,1,1,35.375229,-119.002904
 Daly City,San Mateo,Skyline Bl & Westmoor Av,10,1,10,1,1,1,37.683303,-122.488931
+Fairfield,Solano,First Street & West Texas Street,10,1,10,0,1,1,38.249264,-122.052431
 Lancaster,Los Angeles,20TH St East & Avenue H,10,1,10,0,0,1,34.71878,-118.09498
 Orange,Orange,Chapman Ave & Swidler Pl,10,1,10,3,0,1,33.787777,-117.814443
 Moreno Valley,Riverside,Heacock St & Webster Ave,10,1,9,2,1,1,33.937239,-117.243775
@@ -6556,6 +6657,8 @@ San Bernardino,San Bernardino,N Arrowhead Av & W 9TH St,10,0,19,0,0,0,34.1158,-1
 San Jacinto,Riverside,Menlo Ave & San Jacinto Ave,10,0,19,1,0,0,33.758509,-116.958687
 San Jose,Santa Clara,E Taylor St & N 13TH St,10,0,19,4,0,0,37.355008,-121.887747
 Unincorporated,Fresno,Manning Avenue & Marks Avenue,10,0,19,0,0,0,36.6051,-119.84475
+Unincorporated,Fresno,Academy Ave & South Avenue,10,0,19,0,0,0,36.619605,-119.556725
+Anaheim,Orange,Broadway & West Street,10,0,18,0,0,0,33.830288,-117.92632
 El Monte,Los Angeles,Klingerman St & Peck Rd,10,0,18,0,0,0,34.056004,-118.030569
 Long Beach,Los Angeles,E Wardlow Rd & Walnut Av,10,0,18,0,1,0,33.81892,-118.171971
 Modesto,Stanislaus,6TH St & L St,10,0,18,0,1,0,37.639566,-121.006381
@@ -6570,6 +6673,7 @@ Burbank,Los Angeles,Olive Avenue & Victory Boulevard,10,0,16,0,0,0,34.173508,-11
 Chino,San Bernardino,Alton St & El Prado Rd,10,0,16,0,1,0,33.974069,-117.685493
 San Jose,Santa Clara,Alum Rock Av & N Capitol Av,10,0,16,1,0,0,37.362451,-121.835318
 South San Francisco,San Mateo,Avalon Dr & Junipero Serra Bl,10,0,16,0,1,0,37.640276,-122.441154
+Bakersfield,Kern,Calloway Dr & Seventh Standard Rd,10,0,15,0,0,0,35.441446,-119.109701
 Buena Park,Orange,Commonwealth Av & Stanton Av,10,0,15,0,1,0,33.869893,-117.993858
 Costa Mesa,Orange,Fairview Rd & W Baker St,10,0,15,1,2,0,33.680173,-117.907678
 Fremont,Alameda,Fremont Blvd & Paseo Padre Pkwy,10,0,15,0,0,0,37.575139,-122.041071
@@ -6593,6 +6697,7 @@ Unincorporated,Sonoma,Adobe Rd & Petaluma Hill Rd,10,0,14,0,0,0,38.299782,-122.6
 Upland,San Bernardino,Arrow Hwy & San Antonio Ave,10,0,14,1,0,0,34.0997,-117.660794
 Ventura,Ventura,Johnson Dr & Ralston St,10,0,14,1,0,0,34.261006,-119.199187
 Anaheim,Orange,Anaheim Boulevard & Water Street,10,0,13,1,0,0,33.828913,-117.911676
+Anaheim,Orange,Harbor Boulevard & South Street,10,0,13,0,0,0,33.825416,-117.916674
 Burbank,Los Angeles,Alameda Avenue & San Fernando Boulevard,10,0,13,1,1,0,34.174426,-118.299853
 El Monte,Los Angeles,Baldwin Ave & Loftus Dr,10,0,13,0,0,0,34.074337,-118.053667
 Escondido,San Diego,Ash St & Mission Av,10,0,13,3,0,0,33.136083,-117.070452
@@ -6639,6 +6744,7 @@ Napa,Napa,Saratoga Dr & Silverado Trl,10,0,12,0,0,0,38.291341,-122.274999
 Pasadena,Los Angeles,California Bl & Raymond Av,10,0,12,1,0,0,34.13578,-118.148793
 Pasadena,Los Angeles,Corson St & Los Robles Av,10,0,12,0,0,0,34.15126,-118.14144
 Pomona,Los Angeles,Kingsley Ave & San Antonio Ave,10,0,12,3,0,0,34.066494,-117.736649
+Riverside,Riverside,Arlington Ave & Mc Mahon St,10,0,12,0,0,0,33.946389,-117.383471
 Santa Ana,Orange,5TH Street & Euclid Street,10,0,12,0,0,0,33.74866,-117.93755
 Santa Clara,Santa Clara,Harrison St & Monroe St,10,0,12,0,0,0,37.351354,-121.94964
 Santa Maria,Santa Barbara,A St & Betteravia Rd,10,0,12,0,0,0,34.920742,-120.464087
@@ -6657,6 +6763,8 @@ Costa Mesa,Orange,Harbor Bl & W Baker St,10,0,11,0,1,0,33.680056,-117.919441
 Culver City,Los Angeles,Culver Bl & Overland Av,10,0,11,0,0,0,34.013912,-118.402581
 Elk Grove,Sacramento,Dwight Rd & Laguna Blvd,10,0,11,0,2,0,38.424442,-121.459802
 Elk Grove,Sacramento,Laguna Blvd & Laguna Main St,10,0,11,0,0,0,38.427952,-121.47012
+Escondido,San Diego,Centre City Py & Grand Av,10,0,11,0,0,0,33.119047,-117.086679
+Escondido,San Diego,Bear Valley Py & Citrus Av,10,0,11,1,1,0,33.137636,-117.042097
 Fairfield,Solano,Ohio Street & Webster Street,10,0,11,1,0,0,38.244767,-122.043256
 Folsom,Sacramento,Greenback Ln & Scott St,10,0,11,0,0,0,38.679346,-121.175923
 Fontana,San Bernardino,Foothill Bl & Laurel Av,10,0,11,0,0,0,34.106701,-117.414042
@@ -6666,10 +6774,12 @@ La Habra,Orange,Stonewood St & Whittier Bl,10,0,11,0,0,0,33.939121,-117.938053
 Lancaster,Los Angeles,35TH St West & Avenue L,10,0,11,0,0,0,34.66016,-118.192329
 Lawndale,Los Angeles,169TH St & Hawthorne Bl,10,0,11,0,0,0,33.877552,-118.352665
 Long Beach,Los Angeles,Alamitos Av & E 3RD St,10,0,11,2,0,0,33.770504,-118.181662
+Modesto,Stanislaus,Floyd Ave & Mc Henry Ave,10,0,11,2,0,0,37.678176,-120.99413
 Moreno Valley,Riverside,Perris Blvd & Rivard Rd,10,0,11,0,0,0,33.872721,-117.226118
 Oakland,Alameda,W Macarthur Bl & West St,10,0,11,1,1,0,37.827534,-122.271747
 Pasadena,Los Angeles,California Bl & El Molino Av,10,0,11,2,0,0,34.135861,-118.136791
 Rialto,San Bernardino,Larch Ave & Merrill Ave,10,0,11,0,0,0,34.092271,-117.392152
+Riverside,Riverside,Ninth St & Victoria Ave,10,0,11,0,0,0,33.975445,-117.363324
 Rohnert Park,Sonoma,Rohnert Park Expy & State Farm Dr,10,0,11,0,0,0,38.34836,-122.706006
 San Gabriel,Los Angeles,Elm Av & San Gabriel Bl,10,0,11,0,0,0,34.105216,-118.091017
 Santa Ana,Orange,Warner Avenue & Wright Street,10,0,11,0,0,0,33.71588,-117.847
@@ -6801,6 +6911,7 @@ Unincorporated,Los Angeles,Gale Avenue & Latchford Avenue,10,0,9,0,0,0,34.018681
 Unincorporated,San Diego,El Camino Real & Linea Del Cielo,10,0,9,0,0,0,33.000559,-117.226041
 Unincorporated,San Diego,Ildica St & Sweetwater Rd,10,0,9,1,2,0,32.727627,-117.014236
 Unincorporated,San Diego,Robelini Dr & S Santa Fe Ave,10,0,9,0,0,0,33.173784,-117.20939
+Unincorporated,Alameda,Paseo Grande & Via Toledo,10,0,9,0,0,0,37.682552,-122.121477
 Alameda,Alameda,Broadway & Santa Clara Av,10,0,8,2,0,0,37.763464,-122.238405
 Alhambra,Los Angeles,Garfield Ave & Pine St,10,0,8,0,0,0,34.104559,-118.133754
 Alhambra,Los Angeles,Valley Blvd & Vega St,10,0,8,0,0,0,34.079179,-118.111312
@@ -6817,6 +6928,7 @@ Concord,Contra Costa,Concord Blvd & Landana Dr,10,0,8,1,1,0,37.977955,-121.99421
 Concord,Contra Costa,Concord Blvd & Farm Bureau Rd,10,0,8,0,1,0,37.977684,-122.009938
 Elk Grove,Sacramento,Bader Rd & Sheldon Rd,10,0,8,0,0,0,38.438113,-121.325171
 Escondido,San Diego,15TH Av & Escondido Bl,10,0,8,1,0,0,33.107736,-117.075298
+Escondido,San Diego,Ash St & El Norte Py,10,0,8,1,0,0,33.143866,-117.078049
 Folsom,Sacramento,Natoma St & Riley St,10,0,8,0,0,0,38.675337,-121.174127
 Fresno,Fresno,Brawley Ave & San Jose Ave,10,0,8,1,0,0,36.811817,-119.862576
 Fresno,Fresno,Barstow Ave & Fresno St,10,0,8,0,1,0,36.815739,-119.781331
@@ -6854,6 +6966,7 @@ Riverside,Riverside,Chicago Ave & Columbia Ave,10,0,8,0,0,0,34.001223,-117.34858
 Riverside,Riverside,Farnham Pl & Magnolia Ave,10,0,8,0,1,0,33.921212,-117.445072
 Riverside,Riverside,Blaine St & Canyon Crest Dr,10,0,8,1,0,0,33.983001,-117.331112
 Riverside,Riverside,Madison St & Orchard St,10,0,8,1,0,0,33.938302,-117.406873
+Riverside,Riverside,First St & Market St,10,0,8,1,0,0,33.989273,-117.371161
 San Francisco,San Francisco,Cesar Chavez St & Mission St,10,0,8,0,0,0,37.748203,-122.418206
 San Gabriel,Los Angeles,New Av & Valley Bl,10,0,8,0,0,0,34.079323,-118.108297
 San Gabriel,Los Angeles,Grand Av & San Gabriel Bl,10,0,8,0,0,0,34.091716,-118.090851
@@ -6867,6 +6980,8 @@ South Pasadena,Los Angeles,Fremont Av & Huntington Dr,10,0,8,0,0,0,34.103952,-11
 Stockton,San Joaquin,B St & Boeing Wy,10,0,8,0,0,0,37.908956,-121.245249
 Stockton,San Joaquin,Argonaut St & Charter Wy,10,0,8,1,0,0,37.935332,-121.302944
 Stockton,San Joaquin,El Dorado St & Longview Av,10,0,8,0,0,0,38.006477,-121.30825
+Stockton,San Joaquin,Airport Wy & Sixth St,10,0,8,1,2,0,37.934691,-121.268128
+Stockton,San Joaquin,California St & Sixth St,10,0,8,0,0,0,37.932285,-121.278779
 Sunnyvale,Santa Clara,California Av & Mathilda Av,10,0,8,1,0,0,37.382152,-122.0328
 Torrance,Los Angeles,Del Amo Blvd & Van Ness Av,10,0,8,0,0,0,33.846826,-118.317768
 Tracy,San Joaquin,Grant Line Rd & Parker Ave,10,0,8,0,0,0,37.754131,-121.429904
@@ -6895,6 +7010,7 @@ Vacaville,Solano,Peabody Rd & Southwood Dr,10,0,8,1,0,0,38.338384,-121.970201
 Ventura,Ventura,Harbor Bl & Peninsula St,10,0,8,0,0,0,34.261969,-119.264415
 Ventura,Ventura,Oak St & Thompson Bl,10,0,8,0,0,0,34.278268,-119.294646
 Vernon,Los Angeles,District Blvd & Loma Vista Ave,10,0,8,0,1,0,33.999691,-118.197406
+Victorville,San Bernardino,Mojave Dr & Rt 395,10,0,8,0,0,0,34.528564,-117.399444
 Walnut Creek,Contra Costa,Wiget Ln & Ygnacio Valley Rd,10,0,8,1,0,0,37.92451,-122.02367
 Watsonville,Santa Cruz,Main St & Pennsylvania Dr,10,0,8,0,1,0,36.916735,-121.771587
 Westminster,Orange,Bushard Street & Mcfadden Avenue,10,0,8,0,1,0,33.737656,-117.963429
@@ -6908,6 +7024,7 @@ Ceres,Stanislaus,3RD St & Whitmore Ave,10,0,7,0,0,0,37.59475,-120.954461
 City Of Industry,Los Angeles,Anaheim And Puente Rd & Azusa Av,10,0,7,1,0,0,34.006014,-117.929551
 Clovis,Fresno,Bullard Av & Minnewawa Av,10,0,7,0,0,0,36.823018,-119.708884
 Corona,Riverside,California Av & Rimpau Av,10,0,7,0,0,0,33.861751,-117.544636
+Corona,Riverside,Buena Vista Av & Tenth St,10,0,7,1,0,0,33.872478,-117.578235
 Fairfield,Solano,Jackson Street & Ohio Street,10,0,7,0,0,0,38.244767,-122.044589
 Fontana,San Bernardino,Juniper Av & Valencia Av,10,0,7,0,0,0,34.097546,-117.440131
 Fremont,Alameda,Paseo Padre Pkwy & Thornton Ave,10,0,7,0,0,0,37.564636,-122.007128
@@ -6958,6 +7075,7 @@ Stockton,San Joaquin,Airport Wy & Sonora St,10,0,7,0,0,0,37.951442,-121.273091
 Stockton,San Joaquin,Pacific Av & Porter Av,10,0,7,0,0,0,38.006282,-121.318692
 Stockton,San Joaquin,Evelyn Av & Swain Rd,10,0,7,1,2,0,38.004872,-121.316963
 Stockton,San Joaquin,Argonaut St & Navy Dr,10,0,7,1,0,0,37.937478,-121.302778
+Stockton,San Joaquin,California St & Fourth St,10,0,7,0,0,0,37.93478,-121.279457
 Sunnyvale,Santa Clara,Inverness Wy & Wolfe Rd,10,0,7,1,1,0,37.341391,-122.01422
 Temple City,Los Angeles,Longden Av & Temple City Bl,10,0,7,0,0,0,34.113847,-118.062316
 Torrance,Los Angeles,Carson St & Maple Ave,10,0,7,0,0,0,33.831213,-118.339938
@@ -7008,6 +7126,7 @@ West Hollywood,Los Angeles,Horn Av & Sunset Bl,10,0,7,0,0,0,34.090776,-118.38334
 Westminster,Orange,Georgetown Avenue & Goldenwest Street,10,0,7,0,2,0,33.742408,-118.006971
 Whittier,Los Angeles,Comstock Av & La Cuarta St,10,0,7,1,0,0,33.968191,-118.038556
 Whittier,Los Angeles,Lambert Rd & Santa Gertrudes Av,10,0,7,0,0,0,33.933226,-117.993102
+Yucca Valley,San Bernardino,Rt 62 & Sage Av,10,0,7,0,0,0,34.120896,-116.422302
 Alhambra,Los Angeles,Atlantic Blvd & Pine St,10,0,6,1,0,0,34.104082,-118.134694
 Atwater,Merced,1ST St & Juniper Av,10,0,6,0,0,0,37.352308,-120.602651
 Baldwin Park,Los Angeles,Pacific Av & Vineland Av,10,0,6,3,0,0,34.08277,-117.957106
@@ -7019,6 +7138,7 @@ City Of Industry,Los Angeles,Fairway Dr & Walnut Dr North,10,0,6,0,1,0,33.99745,
 Clovis,Fresno,Herndon Av & Temperance Av,10,0,6,0,0,0,36.837346,-119.663978
 Concord,Contra Costa,Caven Way & Monument Blvd,10,0,6,0,0,0,37.959458,-122.0345
 Concord,Contra Costa,Clayton Rd & Matheson Rd,10,0,6,0,0,0,37.960426,-121.980534
+Corona,Riverside,Sixth St & Vicentia Av,10,0,6,1,0,0,33.876341,-117.575272
 Coronado,San Diego,3RD St & Orange Av,10,0,6,0,0,0,32.695932,-117.174055
 Covina,Los Angeles,Azusa Av & Cypress St,10,0,6,0,0,0,34.095725,-117.907816
 El Cajon,San Diego,E Main St & Jamacha Rd,10,0,6,0,0,0,32.795491,-116.935733
@@ -7041,6 +7161,7 @@ Long Beach,Los Angeles,Donald Douglas Dr & Lakewood Bl,10,0,6,0,0,0,33.818812,-1
 Long Beach,Los Angeles,Junipero Av & Ocean Bl,10,0,6,0,0,0,33.764199,-118.166632
 Modesto,Stanislaus,17TH St & H St,10,0,6,3,0,0,37.643567,-120.991301
 Modesto,Stanislaus,7TH St & Tuolumne Blvd,10,0,6,0,2,0,37.630098,-120.994579
+Modesto,Stanislaus,Mc Henry Ave & Union Ave,10,0,6,0,0,0,37.693179,-120.994361
 Montebello,Los Angeles,Gage Rd & Telegraph Rd,10,0,6,0,0,0,33.976084,-118.12465
 Monterey Park,Los Angeles,Lincoln Av & Newmark Av,10,0,6,0,2,0,34.059811,-118.12114
 Moorpark,Ventura,Campus Park Dr & Collins Dr,10,0,6,0,0,0,34.296043,-118.841833
@@ -7058,6 +7179,7 @@ Palmdale,Los Angeles,10TH St East & Avenue P,10,0,6,1,0,0,34.601909,-118.112065
 Perris,Riverside,Redlands Av & San Jacinto Av,10,0,6,0,0,0,33.786589,-117.2153
 Pleasant Hill,Contra Costa,Contra Costa Bl & Doris Dr,10,0,6,0,0,0,37.953329,-122.060478
 Riverside,Riverside,Crowell Ave & Magnolia Ave,10,0,6,0,0,0,33.93465,-117.421381
+Riverside,Riverside,Fourteenth St & Market St,10,0,6,0,1,0,33.976731,-117.379581
 San Leandro,Alameda,Bancroft Av & Estudillo Av,10,0,6,0,1,0,37.727156,-122.147888
 Santa Ana,Orange,Baker Street & Mcfadden Avenue,10,0,6,1,0,0,33.734495,-117.882915
 Santa Clara,Santa Clara,San Tomas Expy & Stevens Creek Blvd,10,0,6,0,0,0,37.323317,-121.964357
@@ -7099,6 +7221,7 @@ Unincorporated,Santa Cruz,Porter St & S Main St,10,0,6,0,0,0,36.984153,-121.9571
 Unincorporated,Sonoma,Llano Rd & Todd Rd,10,0,6,0,0,0,38.386093,-122.769289
 Unincorporated,Sonoma,Merced Ave & Occidental Rd,10,0,6,0,0,0,38.42374,-122.778733
 Unincorporated,Stanislaus,Moffett Road & Service Road,10,0,6,0,0,0,37.580254,-120.947797
+Unincorporated,Los Angeles,50TH St W & Avenue L-10,10,0,6,1,1,0,34.651089,-118.21857
 Vernon,Los Angeles,E 25TH St & S Alameda St,10,0,6,1,0,0,34.014712,-118.239531
 Walnut Creek,Contra Costa,Mount Diablo Bl & S Broadway,10,0,6,0,1,0,37.897886,-122.058198
 Walnut Creek,Contra Costa,Lawrence Wy & Parkside Dr,10,0,6,0,0,0,37.911901,-122.064408
@@ -7121,6 +7244,7 @@ Clovis,Fresno,Ashlan Av & Minnewawa Av,10,0,5,0,1,0,36.794434,-119.709131
 Clovis,Fresno,Nees Av & Willow Av,10,0,5,0,1,0,36.852151,-119.729719
 Concord,Contra Costa,Bailey Rd (w) & Clayton Rd,10,0,5,0,1,0,37.96121,-121.982693
 Corona,Riverside,Buena Vista Av & Ontario Av,10,0,5,0,0,0,33.857581,-117.580515
+Corona,Riverside,Fourth St & Main St,10,0,5,0,0,0,33.877736,-117.566419
 Costa Mesa,Orange,Newport Bl & W 19TH St,10,0,5,0,0,0,33.643408,-117.916642
 Daly City,San Mateo,Citrus Av & Mission St,10,0,5,2,1,0,37.697652,-122.464391
 Diamond Bar,Los Angeles,Golden Springs Dr & Prospectors Rd,10,0,5,1,1,0,34.016953,-117.811194
@@ -7199,6 +7323,7 @@ Unincorporated,Santa Cruz,Orchard St & Soquel Dr,10,0,5,0,2,0,36.987688,-121.946
 Unincorporated,Santa Cruz,Paul Sweet Rd & Soquel Dr,10,0,5,1,1,0,36.987851,-121.985247
 Unincorporated,Solano,Rockville Rd & Suisun Valley Rd,10,0,5,0,0,0,38.244136,-122.122161
 Unincorporated,Stanislaus,Central Avenue & West Main Street,10,0,5,0,0,0,37.492828,-120.958426
+Unincorporated,Tulare,Cartmill Ave & West Street,10,0,5,0,0,0,36.240155,-119.366802
 Ventura,Ventura,California St & Thompson Bl,10,0,5,2,0,0,34.278259,-119.293093
 Vernon,Los Angeles,E Vernon Ave & Seville Ave,10,0,5,0,0,0,34.005424,-118.222687
 Vernon,Los Angeles,E 38TH St & S Alameda St,10,0,5,0,0,0,34.008043,-118.239261
@@ -7218,6 +7343,7 @@ Cerritos,Los Angeles,Park Plaza Dr & Towne Center Dr,10,0,4,0,0,0,33.867553,-118
 Clovis,Fresno,Villa Av & W Bullard Av,10,0,4,0,0,0,36.823018,-119.713447
 Cupertino,Santa Clara,De Anza Bl & Lazaneo Dr,10,0,4,0,1,0,37.326496,-122.032359
 El Cerrito,Contra Costa,Potrero Av & San Pablo Av,10,0,4,1,1,0,37.920732,-122.315278
+Fairfield,Solano,Clay Bank Road & East Tabor Avenue,10,0,4,0,0,0,38.265181,-122.007228
 Fresno,Fresno,Clovis Ave & Kings Canyon Rd,10,0,4,0,1,0,36.735811,-119.700021
 Garden Grove,Orange,Lampson Av & Nelson St,10,0,4,0,1,0,33.781421,-117.945435
 Hawthorne,Los Angeles,Grevillea Av & Imperial Hwy,10,0,4,1,1,0,33.930943,-118.354774
@@ -7274,6 +7400,7 @@ West Hollywood,Los Angeles,Fountain Av & Hayworth Av,10,0,4,1,0,0,34.094441,-118
 Whittier,Los Angeles,Mar Vista St & Whittier Bl,10,0,4,0,2,0,33.973312,-118.045374
 Woodland,Yolo,E Gum Ave & East St,10,0,4,1,0,0,38.668319,-121.765537
 Yucaipa,San Bernardino,14TH St & Yucaipa Bl,10,0,4,0,1,0,34.033882,-117.095442
+Anaheim,Orange,East Street & Romneya Drive,10,0,3,0,0,0,33.850877,-117.906692
 Artesia,Los Angeles,186TH St & Pioneer Bl,10,0,3,0,2,0,33.862828,-118.082175
 Carson,Los Angeles,223RD St & Lucerne St,10,0,3,1,0,0,33.824182,-118.250593
 Cathedral City,Riverside,30TH Av & Date Palm Dr,10,0,3,1,0,0,33.830509,-116.458139
@@ -7344,6 +7471,7 @@ Unincorporated,Santa Cruz,17TH Ave & Rodriguez St,10,0,3,0,2,0,36.982275,-121.98
 Unincorporated,Tulare,Date Avenue & Leggett Street,10,0,3,0,0,0,36.058465,-118.999506
 Vacaville,Solano,Berryessa Dr & Peabody Rd,10,0,3,0,0,0,38.348995,-121.976087
 Victorville,San Bernardino,4TH St & D St,10,0,3,1,0,0,34.538362,-117.295475
+Victorville,San Bernardino,Dos Palmas Rd & Rt 395,10,0,3,1,0,0,34.499569,-117.399531
 Vista,San Diego,E Vista Wy & Warmlands Av,10,0,3,0,0,0,33.233224,-117.22619
 Watsonville,Santa Cruz,Lincoln St & Palm Av,10,0,3,2,0,0,36.917878,-121.756185
 Watsonville,Santa Cruz,Beach St & Rodriguez St,10,0,3,0,1,0,36.909418,-121.758026
@@ -7393,6 +7521,8 @@ Unincorporated,Los Angeles,Pioneer Boulevard & Saragosa St,10,0,2,0,0,0,33.97846
 Unincorporated,San Diego,Kenora Dr & Kenwood Dr,10,0,2,0,0,0,32.747438,-116.988942
 Unincorporated,San Joaquin,Delta Ave & Macarthur Drive,10,0,2,0,0,0,37.798021,-121.411929
 Unincorporated,Santa Cruz,41ST Ave & Cory St,10,0,2,0,1,0,36.984163,-121.964988
+Unincorporated,Los Angeles,Colorado Blvd. & Rosemead Blvd. (00 Block),10,0,2,1,0,0,34.146288,-118.073372
+Unincorporated,Los Angeles,Bonnie Beach Pl & Whittier Blvd (4100 Block),10,0,2,2,0,0,34.023942,-118.181257
 Watsonville,Santa Cruz,Palm Av & Sudden St,10,0,2,0,0,0,36.916609,-121.758476
 West Hollywood,Los Angeles,Flores St & Santa Monica Bl,10,0,2,0,1,0,34.090686,-118.371514
 Woodland,Yolo,East St & Main St,10,0,2,1,0,0,38.677453,-121.765362
@@ -7408,6 +7538,7 @@ La Puente,Los Angeles,Temple Av & Unruh Av,10,0,1,0,0,0,34.033693,-117.95856
 Moreno Valley,Riverside,Atwood Ave & Perris Blvd,10,0,1,0,0,0,33.930011,-117.22627
 Palm Desert,Riverside,Harris Ln & Washington St,10,0,1,0,0,0,33.756138,-116.303525
 Placentia,Orange,Bradford Avenue & Chapman Avenue,10,0,1,0,1,0,33.872161,-117.870432
+Rialto,San Bernardino,Alder Ave & Baseline Rd,10,0,1,0,0,0,34.121332,-117.418451
 Richmond,Contra Costa,Carl Av & Carlson Blvd,10,0,1,0,0,0,37.912504,-122.320305
 Santa Ana,Orange,3RD Street & Lacy Street,10,0,1,0,0,0,33.74713,-117.86056
 Stockton,San Joaquin,Filbert St & Marsh St,10,0,1,0,0,0,37.955848,-121.252109
