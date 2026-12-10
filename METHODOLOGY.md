@@ -19,7 +19,9 @@ needs no account, no key and no form.
 - Retrieved: 2026-09-02 for v1.0.0; 2026-11-10 for the county table from v1.1.0
   and for both tables from v2.0.0, including the three columns v2.1.0 adds and
   the rows v2.2.0, v2.3.0 and v2.4.0 add (the November files and their hashes are in
-  SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md)
+  SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md); 2026-12-10 for the
+  InjuredWitnessPassengers files behind v2.5.0's person-level columns (hashes
+  under "Two counts of people hurt", below)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
 The table below lists the 2026-09-02 files. Files used, as downloaded — byte counts, SHA-256 hashes and the portal
@@ -67,6 +69,64 @@ carry San Diego County city names.
 Records whose county code falls outside 1-58 are left out of the county tables
 and counted separately rather than being assigned to a county — 2 records in
 2023, 18 in 2024 and 39 in 2025. They remain in the statewide totals.
+
+## Two counts of people hurt in pedestrian and bicycle crashes (v2.5.0)
+
+v2.5.0 adds two measures to every junction row, each for pedestrians and for
+cyclists, 2023-2025:
+
+- **Deaths and injuries in pedestrian or bicycle crashes**
+  (`killed_in_pedestrian_crashes`, `injured_in_pedestrian_crashes`,
+  `killed_in_bicycle_crashes`, `injured_in_bicycle_crashes`): `NumberKilled`
+  and `NumberInjured` summed over the pairing's crashes flagged `B` or `G`.
+  This counts everyone killed or injured in those crashes, not only
+  pedestrians or cyclists. It is not the number of pedestrians or cyclists
+  killed or injured.
+- **The pedestrian or cyclist themselves killed or injured**
+  (`pedestrians_killed`, `pedestrians_injured`, `cyclists_killed`,
+  `cyclists_injured`): this counts only the pedestrian or cyclist, as listed on
+  the crash report, from the CCRS person-level records
+  (`InjuredWitnessPassengers`, joined on `CollisionId`), in any crash at the
+  pairing. Killed is `ExtentOfInjuryCode` `Fatal`; injured is any other
+  non-blank code. The CCRS layout lists four values; the files also carry
+  three it does not list (`ComplaintOfPainInactive`, `OtherVisibleInactive`,
+  `SevereInactive`), counted as injured. The crash file's `NumberInjured` is
+  the report's own count, not a tally of these codes; where the two disagree
+  the crash is listed, not adjusted.
+
+The two can differ: a death in a pedestrian crash can be a driver's, and a
+pedestrian can be hurt in a crash not flagged as a pedestrian crash. Both are
+counts of what the reports record: not adjusted for traffic, not a danger
+ranking, and not FARS counts.
+
+**Every crash was checked.** The build stops unless every junction reproduces
+its published `crashes`, `killed`, `injured`, `pedestrian_crashes` and
+`bicycle_crashes`, and unless, in every one of the 140,885 crashes at the 7,547
+junctions, the person file's deaths equal the crash file's `NumberKilled`. They
+are equal in every crash.
+
+**What is left out of the person-level counts, with the reason:**
+
+- 319 repeated person rows in 73 crashes, removed because the crash file shows
+  they are extra (a row is removed only then; two real passengers can share
+  every attribute).
+- 15 crashes whose person rows still list more pedestrians and cyclists than
+  the crash had people killed or injured. Their person record cannot be read,
+  so they add nothing to the person-level counts.
+- 2 crashes record an injury and have no person rows.
+
+Injuries differ between the two files in 70 crashes; they are listed in the
+build record, not adjusted.
+
+The person files were retrieved on 2026-12-10, a month after the Crashes files;
+the portal had replaced every InjuredWitnessPassengers resource that day. SHA-256
+of each file as downloaded:
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `injuredwitnesspassengers_2023.csv` | 65,326,962 | `cffafed68a30305bebc3bb9cb64fb28cf374484add454b7b45ea2079e1d7857c` |
+| `injuredwitnesspassengers_2024.csv` | 64,057,761 | `5c5df3b202814cd2a5501edb58dfb5a23b090e6b5585b111c3f7b75a8e2d89e5` |
+| `injuredwitnesspassengers_2025.csv` | 62,052,017 | `1a1725dd3663a9e6116b5764734be21da1348aab837aa4c730c2f1da4924c890` |
 
 ## SWITRS, SafeTREC and TIMS
 

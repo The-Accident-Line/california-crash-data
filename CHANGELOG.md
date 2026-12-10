@@ -1,11 +1,45 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.4.0 is current: the junction table gains 131 rows (7,547 in all), the
-pairings v2.2.0 and v2.3.0 rejected that pass the same check when it is run
-again, and no earlier row changed. The 174-row county table is as v2.0.0 built it. Both
+v2.5.0 is current: the junction table's 7,547 rows gain eight columns, two
+counts of people killed and injured in pedestrian and bicycle crashes, and no
+row or earlier value changed. The 174-row county table is as v2.0.0 built it. Both
 come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.5.0 — 2026-12-10: two counts of people hurt in pedestrian and bicycle crashes
+
+**No row is added and no published value changes.** Every v2.4.0 row is in
+v2.5.0 with the same values, in the same order. The junction table gains eight
+columns, after `bicycle_crashes`:
+
+| Columns | What they count |
+|---|---|
+| `killed_in_pedestrian_crashes`, `injured_in_pedestrian_crashes`, `killed_in_bicycle_crashes`, `injured_in_bicycle_crashes` | Everyone killed or injured in the junction's crashes involving a pedestrian (MotorVehicleInvolvedWithCode B) or a bicycle (G), as the crash file counts them. Drivers and passengers in those crashes are counted too. |
+| `pedestrians_killed`, `pedestrians_injured`, `cyclists_killed`, `cyclists_injured` | Only the people the CCRS person file (InjuredWitnessPassengers, joined on CollisionId) records as a Pedestrian or a Bicyclist, in any crash at the junction. |
+
+The two can differ: a death in a pedestrian crash can be a driver's, and a
+pedestrian can be hurt in a crash not flagged as a pedestrian crash.
+
+**Killed and injured.** Killed is ExtentOfInjuryCode Fatal. Injured is any other
+non-blank code, including possible injury and complaint of pain, the same
+breadth as the crash file's NumberInjured. The CCRS layout lists four values;
+the files also carry three it does not list (ComplaintOfPainInactive,
+OtherVisibleInactive, SevereInactive), counted as injured.
+
+**Every crash was checked.** The build stops unless every junction reproduces
+its published crashes, killed, injured, pedestrian_crashes and bicycle_crashes,
+and unless, in every crash, the person file's deaths equal the crash file's.
+They are equal in every crash. Injuries differ between the two files in 70
+crashes; they are listed, not adjusted. A repeated person row is removed only
+where the crash file shows it is extra (319 rows in 73 crashes). 15 crashes
+whose person rows still outnumber their casualties add nothing to the second
+set. 2 crashes record an injury and have no person rows. (140,885 crashes at
+the 7,547 junctions.)
+
+**Sources.** The 2026-11-10 Crashes files the table was built from, and the
+InjuredWitnessPassengers files retrieved 2026-12-10, a month later; SHA-256 in
+the site repository's research/mode-measures/SOURCE-MANIFEST.md.
 
 ## 2.4.0 — 2026-12-10: the near misses checked again, 131 junctions added
 

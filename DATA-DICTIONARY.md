@@ -18,6 +18,14 @@ One row per road pairing, per city, or per county for a pairing outside any city
 | `injured` | integer | Sum of `NumberInjured` over those records. |
 | `pedestrian_crashes` | integer | Count of those records where `MotorVehicleInvolvedWith` is `B - Pedestrian`, the crash-level field on the CHP report. Added in v2.1.0. |
 | `bicycle_crashes` | integer | Count of those records where `MotorVehicleInvolvedWith` is `G - Bicycle`. Added in v2.1.0. |
+| `killed_in_pedestrian_crashes` | integer | Sum of `NumberKilled` over the pairing's pedestrian-involved records (`B`). It counts everyone killed in those crashes, not only pedestrians: drivers and passengers too. It is not the number of pedestrians killed. Added in v2.5.0. |
+| `injured_in_pedestrian_crashes` | integer | Sum of `NumberInjured` over the same records. Everyone injured in those crashes, not only pedestrians. Added in v2.5.0. |
+| `killed_in_bicycle_crashes` | integer | Sum of `NumberKilled` over the pairing's bicycle-involved records (`G`). Everyone killed in those crashes, not only cyclists. It is not the number of cyclists killed. Added in v2.5.0. |
+| `injured_in_bicycle_crashes` | integer | Sum of `NumberInjured` over the same records. Everyone injured in those crashes, not only cyclists. Added in v2.5.0. |
+| `pedestrians_killed` | integer | People in the CCRS `InjuredWitnessPassengers` file, joined on `CollisionId`, whose `InjuredPersonType` is `Pedestrian` and whose `ExtentOfInjuryCode` is `Fatal`, in any crash at the pairing. Only the pedestrian, as listed on the crash report. Added in v2.5.0. |
+| `pedestrians_injured` | integer | The same, with any other non-blank `ExtentOfInjuryCode` (possible injury and complaint of pain included). Added in v2.5.0. |
+| `cyclists_killed` | integer | As `pedestrians_killed`, for `InjuredPersonType` `Bicyclist`. Added in v2.5.0. |
+| `cyclists_injured` | integer | As `pedestrians_injured`, for `InjuredPersonType` `Bicyclist`. Added in v2.5.0. |
 | `fatal_crashes` | integer | Count of those records where `NumberKilled` is greater than 0. It counts crashes, not people: `killed` counts people. Added in v2.1.0. |
 | `latitude` | decimal | Approximate coordinate for the junction. |
 | `longitude` | decimal | Approximate coordinate for the junction. |
