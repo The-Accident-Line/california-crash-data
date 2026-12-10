@@ -1,10 +1,73 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.2.0 is current: the junction table gains 1,388 rows (5,805 in all) and
-no earlier row changed. The 174-row county table is as v2.0.0 built it. Both
+v2.3.0 is current: the junction table gains 1,611 rows (7,416 in all), from
+every city and the unincorporated area of each county, and no earlier row
+changed. The 174-row county table is as v2.0.0 built it. Both
 come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.3.0 — 2026-12-10: every city and the unincorporated areas, 1,611 junctions added
+
+**No row published in v2.2.0 changed.** All 5,805 rows are in v2.3.0 with
+identical values in all eleven columns, and in the same order relative to each
+other. 1,611 rows are added, so `data/california-junctions.csv` has 7,416. The
+county table is byte-identical to v2.2.0, and its header still says v2.0.0, the
+version that last built it.
+
+**Why rows were missing.** Up to v2.2.0, the junction table read only the 193
+cities with at least ten junctions of ten or more reported crashes. Crashes in
+other cities, and crashes outside any city, were never read. v2.3.0 reads them,
+under the same floor of 10 crashes.
+
+**A junction outside any city.** CCRS gives such a crash the City Name
+"Unincorporated" and a County Code, and no place name. The `city` column says
+`Unincorporated` and the `county` column places it. No community name is
+given. 1,369 of the added rows are unincorporated, in 40 counties; 242 are in
+94 other cities.
+
+**How they were checked.** The rule every pairing has been checked under since
+v2.0.0: a US Census geocoder point, an echoed address naming the city and both roads, and
+the coordinate on the crash records within 50 metres. Google's geocoder was not
+called. A junction outside any city has no city to check against, so for those
+the Census match had to name both roads and fall in the same county as the
+crash records.
+
+| | Unincorporated | Other cities |
+|---|---|---|
+| Checked | 2,179 | 555 |
+| Published | 1,369 | 242 |
+| Census found no location | 348 | 107 |
+| The echoed address did not match | 135 | 55 |
+| Census's match was in another county | 36 | 0 |
+| The two sources more than 50 metres apart | 291 | 56 |
+| No coordinate on the crash records | 0 | 95 |
+
+All 133 pairings with no coordinate on the crash records were in other cities,
+and none of them could pass: that is the cost of the rule.
+
+The 1,611 added junctions have 10 to 123 crashes each, 29,409 in all, over
+2023-2025. Their two sources agree to a median of 8 metres. The three v2.1.0
+columns were computed for them the same way: the generator refused to write
+unless every one of the 7,416 junctions reproduced its published `crashes` and
+`killed` from the CCRS files, an unincorporated row by City Name
+"Unincorporated" and its County Code. All 7,416 did. 511 of the added
+junctions have at least one pedestrian-involved crash, 509 at least one
+bicycle-involved crash, and 200 at least one fatal crash.
+
+**A junction's count follows the road names.** Some crash records carry
+mistyped coordinates, such as a point moved by exactly a tenth of a degree. A
+junction's count is the records naming its two roads in its place, not the
+records whose coordinates fall near it.
+
+The crash files are the same 2026-11-10 CCRS files v2.0.0 was built from;
+their SHA-256 hashes are in SOURCE-MANIFEST.md.
+
+**Shared points.** 25 more points now carry two or more rows (127 in all,
+against 102 in v2.2.0). No row was merged.
+
+The junction CSV header names v2.3.0 and its generation date, 2026-12-10, and
+says what `Unincorporated` means.
 
 ## 2.2.0 — 2026-12-10: the per-city cap removed, 1,388 junctions added
 

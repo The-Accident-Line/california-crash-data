@@ -18,7 +18,7 @@ needs no account, no key and no form.
   Patrol Information Technology Section
 - Retrieved: 2026-09-02 for v1.0.0; 2026-11-10 for the county table from v1.1.0
   and for both tables from v2.0.0, including the three columns v2.1.0 adds and
-  the rows v2.2.0 adds (the November files and their hashes are in
+  the rows v2.2.0 and v2.3.0 add (the November files and their hashes are in
   SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
@@ -105,6 +105,21 @@ tie-breaker. CHANGELOG.md has the counts.
 From v2.0.0 to v2.1.1, only the 50 pairings with the most crashes in each city
 were checked. v2.2.0 removed that cap. The pairings it had kept out were checked
 under the same v2.0.0 rule, with no Google call, and 1,388 were published.
+
+Up to v2.2.0, only the 193 cities with at least ten junctions of ten or more
+crashes were read. v2.3.0 also reads every other city and the unincorporated
+part of each county, under the same floor, with no Google call, and
+1,611 were published. A junction outside any city has no city to check
+against: for it, the Census match had to name both roads and fall in the same
+county as the crash records, and still had to sit within 50 metres of the
+crash records' coordinate. CCRS gives such a crash the City Name
+"Unincorporated" and a County Code, so the row says `Unincorporated` with its
+county, and reproduces by those two fields.
+
+Some crash records carry mistyped coordinates, such as a point moved by exactly
+a tenth of a degree, so a junction's count follows the road names on the
+reports, not where each record's coordinates fall.
+
 Every published junction has at least 10 crashes over 2023-2025.
 
 Freeway and ramp pairings are excluded. A road name counts as a freeway only with

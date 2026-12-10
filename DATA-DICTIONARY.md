@@ -4,15 +4,15 @@ Two tables. Both are UTF-8 CSV with a leading comment block; lines beginning
 `#` are commentary and are not data. The column header is the first
 non-comment line.
 
-## `data/california-junctions.csv` — 5,805 rows
+## `data/california-junctions.csv` — 7,416 rows
 
-One row per road pairing, per city.
+One row per road pairing, per city, or per county for a pairing outside any city (v2.3.0).
 
 | Column | Type | Definition |
 |---|---|---|
-| `city` | text | City named on the CHP report. |
+| `city` | text | City named on the CHP report, or `Unincorporated` (the report's own value) for a junction outside any city, which the `county` column then places. `Unincorporated` from v2.3.0. |
 | `county` | text | County, resolved from the CCRS numeric county code — see METHODOLOGY.md. |
-| `roads` | text | The two roads in the pairing. A pairing counts crashes naming the same two roads in the same city, in either order. |
+| `roads` | text | The two roads in the pairing. A pairing counts crashes naming the same two roads in the same city (or, outside any city, the same county), in either order. |
 | `crashes` | integer | Count of CCRS crash records for the pairing. |
 | `killed` | integer | Sum of `NumberKilled` over those records. |
 | `injured` | integer | Sum of `NumberInjured` over those records. |

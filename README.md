@@ -10,8 +10,10 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 5,805 | CCRS retrieved 2026-11-10 | One row per road pairing, per city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
+| `data/california-junctions.csv` | 7,416 | CCRS retrieved 2026-11-10 | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
 | `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement. |
+
+**v2.3.0 covers every city and the unincorporated areas.** Up to v2.2.0, the junction table read only the 193 cities with at least ten junctions of ten or more crashes. v2.3.0 reads every other city and the unincorporated part of each county under the same floor, and adds the 1,611 that passed (1,369 outside any city, where `city` is `Unincorporated`). For an unincorporated junction the county check stands in for the city. No v2.2.0 row changed. The county table is byte-identical to v2.2.0. See [CHANGELOG.md](CHANGELOG.md).
 
 **v2.2.0 removes the per-city cap.** From v2.0.0 to v2.1.1, only the 50 pairings with the most crashes in each city were checked. v2.2.0 checks the rest with 10 or more crashes under the same rule and adds the 1,388 that passed; 43 of them were published in v1.x and left in v2.0.0. No v2.1.1 row changed. The county table is byte-identical to v2.1.1. See [CHANGELOG.md](CHANGELOG.md).
 
