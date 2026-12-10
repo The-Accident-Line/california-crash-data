@@ -10,8 +10,10 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 4,417 | CCRS retrieved 2026-11-10 | One row per road pairing, per city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
+| `data/california-junctions.csv` | 5,805 | CCRS retrieved 2026-11-10 | One row per road pairing, per city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, fatal crashes, and a coordinate. |
 | `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement. |
+
+**v2.2.0 removes the per-city cap.** From v2.0.0 to v2.1.1, only the 50 pairings with the most crashes in each city were checked. v2.2.0 checks the rest with 10 or more crashes under the same rule and adds the 1,388 that passed; 43 of them were published in v1.x and left in v2.0.0. No v2.1.1 row changed. The county table is byte-identical to v2.1.1. See [CHANGELOG.md](CHANGELOG.md).
 
 **v2.1.1 is a wording-only correction.** No data changed. METHODOLOGY.md takes the website's corrected wording on SWITRS, on where the junction locations come from, and on count noise; the junction CSV header no longer says "complete years only" beside "The most recent year is provisional". The county table is unchanged since v2.0.0, and its header still says v2.0.0: each file names the version that last built it. See [CHANGELOG.md](CHANGELOG.md).
 

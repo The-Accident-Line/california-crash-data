@@ -1,11 +1,62 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.1.1 is current: v2.1.0's tables with corrected wording and no data
-change. The 4,417-row junction table is as v2.1.0 built it, and the 174-row
-county table as v2.0.0 built it, both from the 2026-11-10 CCRS
-retrieval. A version may rebuild one table and not the other -- check each
+v2.2.0 is current: the junction table gains 1,388 rows (5,805 in all) and
+no earlier row changed. The 174-row county table is as v2.0.0 built it. Both
+come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.2.0 — 2026-12-10: the per-city cap removed, 1,388 junctions added
+
+**No row published in v2.1.1 changed.** All 4,417 rows are in v2.2.0 with
+identical values in all eleven columns, and in the same order relative to each
+other. 1,388 rows are added, so `data/california-junctions.csv` has 5,805. The
+county table is byte-identical to v2.1.1, header included, and its header
+still says v2.0.0, the version that last built it.
+
+**Why rows were missing.** From v2.0.0 to v2.1.1, only the 50 pairings with
+the most crashes in each city were checked. In 51 cities, 2,810 more pairings
+had 10 or more crashes and were not checked for those versions. v2.2.0 has no
+cap.
+
+**Not all of them are new to the dataset.** 43 of the 1,388 were published in
+v1.x and left in v2.0.0, when they fell below the cap. They return under
+v2.0.0's confirmation rule, not v1's.
+
+**How they were checked.** The same rule as every pairing checked since
+v2.0.0: a US Census geocoder point, an echoed address naming the city and both
+roads, and the coordinate on the crash records within 50 metres. Google's
+geocoder was not called. Of the 2,810:
+
+| | Pairings |
+|---|---|
+| Published | 1,388 |
+| Census found no location | 220 |
+| The echoed address did not match | 304 |
+| The two sources more than 50 metres apart | 185 |
+| No coordinate on the crash records | 713 |
+
+The 1,388 added junctions are in 47 cities and have 10 to 29 crashes each,
+18,586 in all, over 2023-2025. Their two sources agree to a median of 12
+metres. The three v2.1.0 columns were computed for them the same way: the
+generator refused to write unless every one of the 5,805 junctions reproduced
+its published `crashes` and `killed` from the CCRS files. All 5,805 did. 610
+of the new junctions have at least one pedestrian-involved crash, 494 at
+least one bicycle-involved crash, and 131 at least one fatal crash.
+
+The crash files are the same 2026-11-10 CCRS files v2.0.0 was built from;
+their SHA-256 hashes, checked again before this build, are in
+SOURCE-MANIFEST.md. The earlier manifest, which also covers the 2026-09-02
+files and the parties files the county table was built from, is kept as
+SOURCE-MANIFEST-HISTORY.md.
+
+**Shared points.** 23 more points now carry two or more rows (102 in all,
+against 79 in v2.1.1). Such a point is one corner written two ways in the
+crash records, for example with and without an E or W prefix, so its crashes
+are split between the rows. 19 of the 23 are new rows only; 4 add a new row
+beside a v2.1.1 row. No row was merged.
+
+The junction CSV header names v2.2.0 and its generation date, 2026-12-10.
 
 ## 2.1.1 — 2026-12-05: wording corrections, no data change
 

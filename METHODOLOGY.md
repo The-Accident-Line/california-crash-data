@@ -17,12 +17,13 @@ needs no account, no key and no form.
 - Field definitions: CCRS Raw Data Export Layout, 9/27/2024, California Highway
   Patrol Information Technology Section
 - Retrieved: 2026-09-02 for v1.0.0; 2026-11-10 for the county table from v1.1.0
-  and for both tables from v2.0.0, including the three columns v2.1.0 adds (the November files and their hashes are in
-  SOURCE-MANIFEST.md)
+  and for both tables from v2.0.0, including the three columns v2.1.0 adds and
+  the rows v2.2.0 adds (the November files and their hashes are in
+  SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
 The table below lists the 2026-09-02 files. Files used, as downloaded — byte counts, SHA-256 hashes and the portal
-resource URLs for all six are in [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md),
+resource URLs for all six are in [SOURCE-MANIFEST-HISTORY.md](SOURCE-MANIFEST-HISTORY.md),
 which also records the private R2 archive holding a copy of each:
 
 | File | Bytes |
@@ -100,6 +101,11 @@ the second source is the coordinate on the crash records themselves, and Google'
 geocoder was not called. Junctions carried over from v1 keep v1's confirmation,
 which used Google's geocoder where the crash records had no coordinate and as a
 tie-breaker. CHANGELOG.md has the counts.
+
+From v2.0.0 to v2.1.1, only the 50 pairings with the most crashes in each city
+were checked. v2.2.0 removed that cap. The pairings it had kept out were checked
+under the same v2.0.0 rule, with no Google call, and 1,388 were published.
+Every published junction has at least 10 crashes over 2023-2025.
 
 Freeway and ramp pairings are excluded. A road name counts as a freeway only with
 a route designator and a number, or an explicit freeway word such as ramp or
