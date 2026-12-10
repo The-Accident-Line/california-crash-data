@@ -51,7 +51,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.2.0. Zenodo. https://doi.org/10.5281/zenodo.25029596
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.3.0. Zenodo. https://doi.org/10.5281/zenodo.25031380
 
 | | DOI |
 |---|---|
@@ -63,6 +63,7 @@ To pin the exact version you used:
 | v2.1.0 | [10.5281/zenodo.24852827](https://doi.org/10.5281/zenodo.24852827) |
 | v2.1.1 | [10.5281/zenodo.24859159](https://doi.org/10.5281/zenodo.24859159) |
 | v2.2.0 | [10.5281/zenodo.25029596](https://doi.org/10.5281/zenodo.25029596) |
+| v2.3.0 | [10.5281/zenodo.25031380](https://doi.org/10.5281/zenodo.25031380) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -100,10 +101,10 @@ The human-facing pages built from the same data are at
 ## Provenance of this copy
 
 `data/california-junctions.csv` was regenerated from its source before
-publication and is byte-identical to the copy the website serves. v2.2.0 was
-published through the Zenodo API as a new version of the v2.1.1 record, as each
+publication and is byte-identical to the copy the website serves. v2.3.0 was
+published through the Zenodo API as a new version of the v2.2.0 record, as each
 version since v2.0.0 was, not from a GitHub release of this repository. It is
-identified by its release commit, 9e9e2f610e5d657ce8ba5d0e68def0ca850a7cba, not
+identified by its release commit, d31e5b7958f15e2f44c92ce59822bc7f8d775a12, not
 by a tag.
 
 `data/california-crash-data.csv` is the committed artifact, copied as-is. Its
