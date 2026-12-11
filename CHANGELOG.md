@@ -1,11 +1,43 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.5.0 is current: the junction table's 7,547 rows gain eight columns, two
-counts of people killed and injured in pedestrian and bicycle crashes, and no
-row or earlier value changed. The 174-row county table is as v2.0.0 built it. Both
+v2.6.0 is current: it adds a third file, california-junctions-under-10.csv,
+44,034 junctions with 1 to 9 reported crashes, not ranked, in the 193 cities
+read before v2.3.0. No row of any earlier file changed; the 7,547-row junction
+table is as v2.5.0 built it. The 174-row county table is as v2.0.0 built it. Both
 come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.6.0 — 2026-12-11: junctions with 1 to 9 reported crashes, not ranked
+
+**A new file; no published value changes.** `data/california-junctions-under-10.csv`
+lists 44,034 surface-street junctions with 1 to 9 reported crashes in
+2023-2025, in 191 of the 193 cities the dataset read before v2.3.0, in 30
+counties. `california-junctions.csv` and `california-crash-data.csv` are
+byte-identical to v2.5.0.
+
+**The same check.** Each row passed the rule every ranked junction passed: the
+Census geocoder's echoed address names the city and both roads, and the crash
+reports' own coordinate is within 50 metres; no Google geocoding. The two
+sources agreed to within 11 metres at the median junction and 35 metres at nine
+in ten. The rows were checked again against the v2.5.0 road-name library before
+publication: 24 that had passed under the older library fail under the current
+one and are left out.
+
+**The same columns.** Crashes, killed and injured, the v2.1.0 mode columns and
+the v2.5.0 person-level counts, each reproduced from the 2026-11-10 CCRS
+Crashes files and the 2026-12-10 InjuredWitnessPassengers files before it was
+written; the build stops if any figure does not reproduce. Two rows that
+passed the location check are left out: one whose road field names two roads,
+and one whose death in the crash file has no row in the person file, so its
+deaths do not reconcile.
+
+**Not ranked, and not complete.** Rows are listed by county, city and road
+names. Only the 193 cities read before v2.3.0: no unincorporated area and no
+other city. Pairings whose crash reports carried no map coordinate were not
+checked. Counts of pairings left out, by reason, are in the README. One corner
+can appear under more than one spelling, sometimes once in each junction file;
+the dataset does not merge them.
 
 ## 2.5.0 — 2026-12-10: two counts of people hurt in pedestrian and bicycle crashes
 

@@ -128,6 +128,22 @@ of each file as downloaded:
 | `injuredwitnesspassengers_2024.csv` | 64,057,761 | `5c5df3b202814cd2a5501edb58dfb5a23b090e6b5585b111c3f7b75a8e2d89e5` |
 | `injuredwitnesspassengers_2025.csv` | 62,052,017 | `1a1725dd3663a9e6116b5764734be21da1348aab837aa4c730c2f1da4924c890` |
 
+## Junctions with 1 to 9 reported crashes (v2.6.0)
+
+`data/california-junctions-under-10.csv` lists, unranked, the junctions with 1
+to 9 reported crashes in 2023-2025 that passed the same two-source check as the
+ranked table (the Census echo names the city and both roads; the crash reports'
+coordinate is within 50 metres). They come only from the 193 cities the
+dataset read before v2.3.0, so no junction this small in an unincorporated area
+or another city is included, and pairings whose crash reports carried no map
+coordinate were not checked. The counts of pairings left out, by reason, are
+in the README; no total and no share is given.
+
+A count this small is too noisy to rank: read the next section and the website
+methodology's "How precise the counts are" before comparing two rows. One
+corner can appear under more than one spelling, sometimes once in each
+junction file, and the dataset does not merge them.
+
 ## SWITRS, SafeTREC and TIMS
 
 Three names come up constantly in California crash data and they are not

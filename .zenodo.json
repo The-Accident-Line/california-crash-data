@@ -1,7 +1,7 @@
 {
   "title": "California crash data: surface-street junctions and county totals, 2023-2025",
   "upload_type": "dataset",
-  "description": "Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS), and statewide crash totals by county and year, for 2023 to 2025. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.",
+  "description": "Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS); a separate, unranked list of junctions with 1 to 9 reported crashes in the 193 cities read before version 2.3.0; and statewide crash totals by county and year, for 2023 to 2025. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.",
   "creators": [
     {
       "name": "The Accident Line",
@@ -10,7 +10,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "language": "eng",
   "keywords": [
     "California",

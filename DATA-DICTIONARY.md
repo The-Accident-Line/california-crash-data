@@ -1,6 +1,6 @@
 # Data dictionary
 
-Two tables. Both are UTF-8 CSV with a leading comment block; lines beginning
+Three tables. All are UTF-8 CSV with a leading comment block; lines beginning
 `#` are commentary and are not data. The column header is the first
 non-comment line.
 
@@ -31,6 +31,16 @@ One row per road pairing, per city, or per county for a pairing outside any city
 | `longitude` | decimal | Approximate coordinate for the junction. |
 
 Freeway and ramp pairings are excluded by design.
+
+## `data/california-junctions-under-10.csv` — 44,034 rows
+
+Added in v2.6.0. One row per road pairing, per city, for a pairing with 1 to 9
+reported crashes in 2023-2025 that passed the same location check as the
+junction table. Not ranked: rows are ordered by county, city and road names.
+Only the 193 cities the dataset read before v2.3.0; no row is outside a city.
+
+The columns, their order and their definitions are those of
+`data/california-junctions.csv` above, with `crashes` between 1 and 9.
 
 ## `data/california-crash-data.csv` — 174 rows
 

@@ -3,12 +3,14 @@ message: "If you use this dataset, please cite it as below."
 title: "California crash data: surface-street junctions and county totals, 2023-2025"
 abstract: >-
   Surface-street road pairings across California ranked by crashes reported to
-  the California Crash Reporting System, and statewide crash totals by county
+  the California Crash Reporting System, a separate, unranked list of
+  junctions with 1 to 9 reported crashes in the 193 cities read before
+  version 2.3.0; and statewide crash totals by county
   and year, for 2023 to 2025. Compiled from public-domain CCRS exports
   published by the California Highway Patrol. No figure is modelled or
   estimated.
 type: dataset
-version: 2.5.0
+version: 2.6.0
 doi: 10.5281/zenodo.22669152
 license: CC-BY-4.0
 url: "https://github.com/The-Accident-Line/california-crash-data"
