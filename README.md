@@ -69,7 +69,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.5.0. Zenodo. https://doi.org/10.5281/zenodo.25071840
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.6.1. Zenodo. https://doi.org/10.5281/zenodo.25077577
 
 | | DOI |
 |---|---|
@@ -84,6 +84,8 @@ To pin the exact version you used:
 | v2.3.0 | [10.5281/zenodo.25031380](https://doi.org/10.5281/zenodo.25031380) |
 | v2.4.0 | [10.5281/zenodo.25066957](https://doi.org/10.5281/zenodo.25066957) |
 | v2.5.0 | [10.5281/zenodo.25071840](https://doi.org/10.5281/zenodo.25071840) |
+| v2.6.0 | [10.5281/zenodo.25076894](https://doi.org/10.5281/zenodo.25076894) — its Zenodo record lacks `california-junctions-under-10.csv`; use v2.6.1 |
+| v2.6.1 | [10.5281/zenodo.25077577](https://doi.org/10.5281/zenodo.25077577) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -120,12 +122,13 @@ The human-facing pages built from the same data are at
 
 ## Provenance of this copy
 
-`data/california-junctions.csv` was regenerated from its source before
-publication and is byte-identical to the copy the website serves. v2.5.0 was
-published through the Zenodo API as a new version of the v2.4.0 record, as each
-version since v2.0.0 was, not from a GitHub release of this repository. It is
-identified by its release commit, 2e2c855a3713bafe1e01292fe25c57b5784bbf3f, not
-by a tag.
+`data/california-junctions.csv` and `data/california-junctions-under-10.csv`
+were regenerated from their sources before publication. Their data rows are
+identical to the copies the website serves; the website's copies name their own
+version DOI in the header once it exists. v2.6.1 was published through the
+Zenodo API as a new version of the v2.6.0 record, as each version since v2.0.0
+was, not from a GitHub release of this repository. It is identified by its
+release commit, 08020e3fb0b9705a469cdcee6c59ebd4586675db, not by a tag.
 
 `data/california-crash-data.csv` is the committed artifact, copied as-is. Its
 generator takes the raw multi-gigabyte CCRS exports as input, and those are
