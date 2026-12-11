@@ -10,7 +10,7 @@ abstract: >-
   published by the California Highway Patrol. No figure is modelled or
   estimated.
 type: dataset
-version: 2.6.0
+version: 2.6.1
 doi: 10.5281/zenodo.22669152
 license: CC-BY-4.0
 url: "https://github.com/The-Accident-Line/california-crash-data"
@@ -27,10 +27,13 @@ keywords:
   - road safety
   - open data
   - CCRS
-date-released: "2026-12-10"
+date-released: "2026-12-11"
 # doi above is the CONCEPT DOI — it always resolves to the newest version.
-# Version DOIs: v2.5.0 is 10.5281/zenodo.25071840; v2.4.0 is 10.5281/zenodo.25066957; v2.3.0 is 10.5281/zenodo.25031380; v2.2.0 is 10.5281/zenodo.25029596; v2.1.1 is 10.5281/zenodo.24859159; v2.1.0 is 10.5281/zenodo.24852827; v2.0.0 is 10.5281/zenodo.24840669; v1.1.1 is 10.5281/zenodo.24797887; v1.1.0 is 10.5281/zenodo.24145891; v1.0.0 is 10.5281/zenodo.22669154.
+# Version DOIs: v2.6.0 is 10.5281/zenodo.25076894 (its Zenodo record lacks the under-10 file; use v2.6.1); v2.5.0 is 10.5281/zenodo.25071840; v2.4.0 is 10.5281/zenodo.25066957; v2.3.0 is 10.5281/zenodo.25031380; v2.2.0 is 10.5281/zenodo.25029596; v2.1.1 is 10.5281/zenodo.24859159; v2.1.0 is 10.5281/zenodo.24852827; v2.0.0 is 10.5281/zenodo.24840669; v1.1.1 is 10.5281/zenodo.24797887; v1.1.0 is 10.5281/zenodo.24145891; v1.0.0 is 10.5281/zenodo.22669154.
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25076894
+    description: "Version DOI for v2.6.0 (its Zenodo record lacks california-junctions-under-10.csv; v2.6.1 adds it)"
   - type: doi
     value: 10.5281/zenodo.25071840
     description: "Version DOI for v2.5.0"

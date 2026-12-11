@@ -1,12 +1,28 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.6.0 is current: it adds a third file, california-junctions-under-10.csv,
-44,034 junctions with 1 to 9 reported crashes, not ranked, in the 193 cities
-read before v2.3.0. No row of any earlier file changed; the 7,547-row junction
+v2.6.1 is current. It deposits california-junctions-under-10.csv on Zenodo,
+which the v2.6.0 Zenodo record left out: 44,034 junctions with 1 to 9 reported
+crashes, not ranked, in the 193 cities read before v2.3.0. No row of any earlier file changed; the 7,547-row junction
 table is as v2.5.0 built it. The 174-row county table is as v2.0.0 built it. Both
 come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
 file's own header.
+
+## 2.6.1 — 2026-12-11: the under-10 file, as v2.6.0 meant to deposit it
+
+**A correction; no row changes.** The Zenodo record for v2.6.0
+(10.5281/zenodo.25076894) was published without
+`data/california-junctions-under-10.csv`, the file that version was released
+to add. The release script listed the files to upload before the release was
+committed, so a file new in that release was skipped. The script now lists
+files that are not yet committed as well. v2.6.1 deposits the file.
+
+Every data row of all three files is identical to v2.6.0 as published in this
+repository and on the Hugging Face and Kaggle mirrors. The under-10 file's
+header changes in two lines, to name v2.6.1, the first version on Zenodo to
+carry it. `california-junctions.csv` and `california-crash-data.csv` are
+byte-identical to v2.6.0. Use v2.6.1, or the concept DOI, for the under-10
+file; the v2.6.0 Zenodo record does not have it.
 
 ## 2.6.0 — 2026-12-11: junctions with 1 to 9 reported crashes, not ranked
 

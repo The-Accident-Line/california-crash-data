@@ -7,11 +7,11 @@
 # Not ranked: rows are listed by county, city and road names. Why counts this small are not ranked: "How precise the counts are" in the methodology.
 # One corner can appear under more than one spelling of its road names, sometimes once in this file and once in california-junctions.csv. The dataset does not merge them.
 # Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribute "The Accident Line".
-# Dataset version 2.6.0. The most recent year is provisional.
+# Dataset version 2.6.1. The most recent year is provisional.
 # Junctions generated 2026-12-10 from the CCRS retrieval of 2026-11-10.
 # A version may rebuild one table and not the other, so trust this date over the version number.
 # Cite the concept DOI: https://doi.org/10.5281/zenodo.22669152 - it always resolves to the newest version.
-# Version-specific: https://doi.org/10.5281/zenodo.25071840 pins v2.5.0, not this one. A DOI for 2.6.0 is minted by Zenodo on release.
+# Version-specific: https://doi.org/10.5281/zenodo.25076894 pins v2.6.0, not this one. A DOI for 2.6.1 is minted by Zenodo on release.
 # pedestrian_crashes: Crashes where MotorVehicleInvolvedWith is B — Pedestrian, the crash-level field on the CHP report.
 # bicycle_crashes: Crashes where MotorVehicleInvolvedWith is G — Bicycle.
 # fatal_crashes: Crashes where NumberKilled is greater than 0, at a junction. It counts crashes, not people: the killed column counts people.
