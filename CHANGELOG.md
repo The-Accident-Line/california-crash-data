@@ -1,12 +1,48 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.6.1 is current. It deposits california-junctions-under-10.csv on Zenodo,
-which the v2.6.0 Zenodo record left out: 44,034 junctions with 1 to 9 reported
-crashes, not ranked, in the 193 cities read before v2.3.0. No row of any earlier file changed; the 7,547-row junction
-table is as v2.5.0 built it. The 174-row county table is as v2.0.0 built it. Both
-come from the 2026-11-10 CCRS retrieval. A version may rebuild one table and not the other -- check each
-file's own header.
+v2.7.0 is current. It adds sixteen U.S. Census Bureau commuting and household
+columns to the county table and changes no row and no published value. The
+174-row county table is as v2.7.0 built it: its crash columns are as v2.0.0
+built them, and the `acs_*` columns are added after them. The 7,547-row
+junction table is as v2.5.0 built it, and the under-10 file is as v2.6.1
+deposited it. The crash counts come from the 2026-11-10 CCRS retrieval. A
+version may rebuild one table and not the other -- check each file's own
+header.
+
+## 2.7.0 — 2026-12-13: Census commuting and vehicle columns on the county table
+
+**No row is added and no published value changes.** Every v2.6.1 row of
+`data/california-crash-data.csv` is in v2.7.0 with the same values, in the same
+order. The county table gains sixteen columns, after
+`motorcycle_involved_crashes`: eight U.S. Census Bureau estimates and the
+margin of error of each.
+
+| Columns | What they count |
+|---|---|
+| `acs_workers_16_plus` | Workers 16 years and over (B08301, line 1). |
+| `acs_commute_car_truck_van`, `acs_commute_public_transit`, `acs_commute_motorcycle`, `acs_commute_bicycle`, `acs_commute_walked` | Of those workers, the ones whose means of transportation to work was car, truck or van (line 2), public transportation excluding taxicab (line 10), motorcycle (line 17), bicycle (line 18), or who walked (line 19). |
+| `acs_households`, `acs_households_no_vehicle` | Households, and households with no vehicle available (B08201, lines 1 and 2). Households, not vehicles: the table has no vehicle total and none is computed. |
+| each `_moe` | The published margin of error, at the Census Bureau's 90 percent level. |
+
+**Source.** American Community Survey 5-year estimates, 2020-2024 (the newest
+5-year release on 2026-12-13; the 2021-2025 release was not out), tables
+B08301 and B08201, from the Census Bureau's table-based Summary File,
+retrieved 2026-12-13. SHA-256 of every downloaded file in the site
+repository's research/sources/acs-2024-5yr/SOURCES.md.
+
+**One estimate per county, the same on each year's row.** The ACS columns
+describe 2020-2024 as a whole. They are not a count for the row's year, and
+the crash counts beside them are not adjusted by them. They are there so a
+user can build a denominator; the dataset builds none.
+
+**Joined by county FIPS code.** Each county's ACS row is found by its name and
+its FIPS code, which must equal 2 x the CCRS county code - 1. All 58 counties
+joined; no cell is blank. A cell the Census Bureau publishes no number for
+would be blank, never 0.
+
+`california-junctions.csv` and `california-junctions-under-10.csv` are
+byte-identical to v2.6.1.
 
 ## 2.6.1 — 2026-12-11: the under-10 file, as v2.6.0 meant to deposit it
 

@@ -11,3 +11,17 @@ The CCRS exports this release was built from, retrieved from https://data.ca.gov
 | `crashes_2026.csv` | 149,967,505 | `041638a87e758f90593d3519c6fc3439e77314c03e4284100863774a4faeff30` |
 
 Total: 728,795,948 bytes.
+
+## U.S. Census Bureau ACS Summary File — v2.7.0
+
+The `acs_*` columns of `data/california-crash-data.csv` (v2.7.0) come from the American Community Survey 2020-2024 5-year table-based Summary File, retrieved from https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/ on 2026-12-13. SHA-256 of each file as received:
+
+| File | SHA-256 |
+|---|---|
+| `acsdt5y2024-b08301.dat` (data/5YRData) | `552b24c135b6e7c566910914a861cda6fc798ba0cd47801b1eb64295a128c2ee` |
+| `acsdt5y2024-b08201.dat` (data/5YRData) | `2f64e698223ba83f97b67dde4a34961a02f230e0359ffc69b9657b89a3df6b4d` |
+| `Geos20245YR.txt` (documentation) | `b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344` |
+| `ACS20245YR_Table_Shells.txt` (documentation) | `5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d` |
+| `README.txt` (documentation) | `9ed1d170ab67a7f1038e07116b866f1ad670d682042cb7456ce6f0f2612485d8` |
+
+The CCRS table above is unchanged from v2.5.0; v2.7.0 reads no CCRS file.

@@ -13,7 +13,9 @@ earlier name.
 |---|---|---|---|
 | `data/california-junctions.csv` | 7,547 | CCRS retrieved 2026-11-10 (person-level columns: 2026-12-10) | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, and a coordinate. |
 | `data/california-junctions-under-10.csv` | 44,034 | CCRS retrieved 2026-11-10 (person-level columns: 2026-12-10) | Junctions with 1 to 9 reported crashes, not ranked, the same columns and the same location check as the junction table. Only the 193 cities the dataset read before v2.3.0: no unincorporated area and no other city. |
-| `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement. |
+| `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 (`acs_*` columns: Census ACS 2020-2024 5-year, retrieved 2026-12-13) | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement; then sixteen U.S. Census Bureau commuting and household columns, one estimate per county repeated on each year's row. |
+
+**v2.7.0 adds Census commuting and household columns to the county table.** Sixteen columns, no row: `acs_workers_16_plus`, five `acs_commute_*` counts of workers by means of transportation to work, `acs_households` and `acs_households_no_vehicle`, each with its margin of error, from the American Community Survey 2020-2024 5-year estimates (tables B08301 and B08201), joined by county FIPS code. Each is one estimate for 2020-2024, the same on each year's row, not a count for that year. No rate, ratio or share is computed from them. Every v2.6.1 value is unchanged; both junction files are byte-identical to v2.6.1. See [CHANGELOG.md](CHANGELOG.md), [DATA-DICTIONARY.md](DATA-DICTIONARY.md) and [METHODOLOGY.md](METHODOLOGY.md).
 
 **v2.6.1 deposits the under-10 file on Zenodo.** The v2.6.0 Zenodo record (10.5281/zenodo.25076894) was published without `data/california-junctions-under-10.csv` because of a fault in the release script. v2.6.1 adds it. No row of any file changed; the under-10 file's header names v2.6.1. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -123,14 +125,20 @@ The human-facing pages built from the same data are at
 ## Provenance of this copy
 
 `data/california-junctions.csv` and `data/california-junctions-under-10.csv`
-were regenerated from their sources before publication. Their data rows are
-identical to the copies the website serves; the website's copies name their own
-version DOI in the header once it exists. v2.6.1 was published through the
-Zenodo API as a new version of the v2.6.0 record, as each version since v2.0.0
-was, not from a GitHub release of this repository. It is identified by its
-release commit, 08020e3fb0b9705a469cdcee6c59ebd4586675db, not by a tag.
+are carried byte for byte from v2.6.1, where they were regenerated from their
+sources before publication. Their data rows are identical to the copies the
+website serves; the website's copies name their own version DOI in the header
+once it exists. v2.7.0 was published through the Zenodo API as a new version of
+the v2.6.1 record, as each version since v2.0.0 was, not from a GitHub release
+of this repository. It is identified by its release commit, not by a tag: the
+Zenodo record's isCompiledBy relation names that commit.
 
-`data/california-crash-data.csv` is the committed artifact, copied as-is. Its
-generator takes the raw multi-gigabyte CCRS exports as input, and those are
-retrieved by hand rather than committed, so it could not be regenerated as part
-of this publication. It is unchanged from the file the website serves.
+`data/california-crash-data.csv` is the committed artifact. Its crash columns
+are carried unchanged from v2.0.0. Their generator takes the raw
+multi-gigabyte CCRS exports as input, and those are retrieved by hand rather
+than committed, so they could not be regenerated as part of this publication.
+The sixteen `acs_*` columns were added to that file in v2.7.0 by
+`scripts/add-acs-county-columns.mjs` in the website repository, which refuses
+to write if any existing cell would change. Its data rows are identical to the
+copy the website serves; the website's copy names its own version DOI in the
+header once it exists.

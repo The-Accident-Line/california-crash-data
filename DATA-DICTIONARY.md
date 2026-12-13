@@ -57,6 +57,30 @@ One row per county per year.
 | `pedestrian_involved_crashes` | integer | Crashes where `MotorVehicleInvolvedWith` is `B - Pedestrian`. |
 | `bicycle_involved_crashes` | integer | Crashes where `MotorVehicleInvolvedWith` is `G - Bicycle`. |
 | `motorcycle_involved_crashes` | integer | Crashes with at least one party whose `Vehicle1TypeDesc` is exactly `Motorcycle`. Motor-driven cycles and scooters of 15hp or less are a separate CCRS category and are **not** included. |
+| `acs_workers_16_plus` | integer | U.S. Census Bureau, American Community Survey 2020-2024 5-year estimate, table B08301 line 1: workers 16 years and over. One estimate for the county, the same on each year's row. Joined by county FIPS code. Blank if no number is published. |
+| `acs_workers_16_plus_moe` | integer | Its published margin of error (90 percent). |
+| `acs_commute_car_truck_van` | integer | B08301 line 2: workers whose means of transportation to work was car, truck, or van. |
+| `acs_commute_car_truck_van_moe` | integer | Its margin of error. |
+| `acs_commute_public_transit` | integer | B08301 line 10: public transportation (excluding taxicab). |
+| `acs_commute_public_transit_moe` | integer | Its margin of error. |
+| `acs_commute_motorcycle` | integer | B08301 line 17: motorcycle. |
+| `acs_commute_motorcycle_moe` | integer | Its margin of error. |
+| `acs_commute_bicycle` | integer | B08301 line 18: bicycle. |
+| `acs_commute_bicycle_moe` | integer | Its margin of error. |
+| `acs_commute_walked` | integer | B08301 line 19: walked. |
+| `acs_commute_walked_moe` | integer | Its margin of error. |
+| `acs_households` | integer | Table B08201 line 1: households. |
+| `acs_households_moe` | integer | Its margin of error. |
+| `acs_households_no_vehicle` | integer | B08201 line 2: households with no vehicle available. |
+| `acs_households_no_vehicle_moe` | integer | Its margin of error. |
+
+The `acs_*` columns are commuting and household counts, not crash counts. Each
+is one 2020-2024 estimate, repeated on the county's three rows; it is not a
+figure for the row's year. They are included so a user can choose a
+denominator. The dataset computes no rate, ratio or share from them, and a
+commuting count is not a measure of how many people walk, cycle or ride for
+any purpose other than getting to work. Workers who worked from home and the
+other B08301 lines are not included.
 
 ## Two definitions worth reading before you use the junction table
 

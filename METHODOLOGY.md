@@ -144,6 +144,37 @@ methodology's "How precise the counts are" before comparing two rows. One
 corner can appear under more than one spelling, sometimes once in each
 junction file, and the dataset does not merge them.
 
+## Census commuting and household columns (v2.7.0)
+
+The county CSV and every city's file under `/data/cities/` end with sixteen
+`acs_*` columns. They come from the U.S. Census Bureau's American Community
+Survey 5-year estimates for 2020-2024, tables B08301 (means of transportation
+to work) and B08201 (household size by vehicles available), retrieved from the
+Census Summary File on December 13, 2026. A county joins by its county FIPS
+code; a city joins by its Census place FIPS code. Each value is one estimate
+for 2020-2024 as a whole, the same on every row of the county or city: it is
+not a count for a year or for a junction. Each column has a `_moe` twin, the
+margin of error the Census Bureau publishes. A blank cell means no published
+value, never zero. These are commuting and household counts, not crash counts.
+They are there so you can choose a denominator. The files compute no rate from
+them, and no page shows them.
+
+- `acs_workers_16_plus`: Workers 16 years and over.
+- `acs_commute_car_truck_van`, `acs_commute_public_transit`,
+  `acs_commute_motorcycle`, `acs_commute_bicycle`, `acs_commute_walked`: Of
+  those workers, the ones who got to work by car, truck or van; by public
+  transportation, not counting taxis; by motorcycle; by bicycle; or on foot. A
+  trip that is not the trip to work is not counted.
+- `acs_households`, `acs_households_no_vehicle`: Households, and households
+  with no vehicle. These count households, not vehicles.
+- Each `_moe` column: The margin of error of the column before it, at the
+  Census Bureau's 90 percent level.
+
+Each city's own file under `/data/cities/` holds that city's rows of the
+junction table, with the city's Census commuting and household columns added
+to the end of each row. The city files are on the website
+(https://theaccidentline.com/california-crash-data/), not in this deposit.
+
 ## SWITRS, SafeTREC and TIMS
 
 Three names come up constantly in California crash data and they are not
@@ -237,3 +268,4 @@ difference.
 - Safe Transportation Research and Education Center (SafeTREC), UC Berkeley
 - Transportation Injury Mapping System (TIMS)
 - California Secretary of State, California County Codes
+- U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B08301 and B08201 (table-based Summary File)
