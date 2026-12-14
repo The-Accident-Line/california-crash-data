@@ -73,7 +73,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.7.0. Zenodo. https://doi.org/10.5281/zenodo.25167462
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v2.8.0. Zenodo. https://doi.org/10.5281/zenodo.25172850
 
 | | DOI |
 |---|---|
@@ -91,6 +91,7 @@ To pin the exact version you used:
 | v2.6.0 | [10.5281/zenodo.25076894](https://doi.org/10.5281/zenodo.25076894) — its Zenodo record lacks `california-junctions-under-10.csv`; use v2.6.1 |
 | v2.6.1 | [10.5281/zenodo.25077577](https://doi.org/10.5281/zenodo.25077577) |
 | v2.7.0 | [10.5281/zenodo.25167462](https://doi.org/10.5281/zenodo.25167462) |
+| v2.8.0 | [10.5281/zenodo.25172850](https://doi.org/10.5281/zenodo.25172850) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -136,8 +137,8 @@ is carried byte for byte from v2.6.1. Their data rows are identical to the
 copies the website serves; the website's copies name their own version DOI in
 the header once it exists. v2.8.0 was published through the Zenodo API as a new
 version of the v2.7.0 record, as each version since v2.0.0 was, not from a
-GitHub release of this repository. It is identified by its release commit, not
-by a tag: the Zenodo record's isCompiledBy relation names that commit.
+GitHub release of this repository. It is identified by its release commit,
+62e78fc422754cdc03e1d9ecad06d7e9dd05e14c, not by a tag.
 
 `data/california-crash-data.csv` is the committed artifact. Its crash columns
 are carried unchanged from v2.0.0. Their generator takes the raw
