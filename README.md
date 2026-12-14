@@ -11,9 +11,11 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 7,547 | CCRS retrieved 2026-11-10 (person-level columns: 2026-12-10) | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, and a coordinate. |
+| `data/california-junctions.csv` | 7,585 | CCRS retrieved 2026-11-10 (person-level columns: 2026-12-10) | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, and a coordinate. |
 | `data/california-junctions-under-10.csv` | 44,034 | CCRS retrieved 2026-11-10 (person-level columns: 2026-12-10) | Junctions with 1 to 9 reported crashes, not ranked, the same columns and the same location check as the junction table. Only the 193 cities the dataset read before v2.3.0: no unincorporated area and no other city. |
 | `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-11-10 (`acs_*` columns: Census ACS 2020-2024 5-year, retrieved 2026-12-13) | One row per county per year. Crashes, killed, injured, and pedestrian, bicycle and motorcycle involvement; then sixteen U.S. Census Bureau commuting and household columns, one estimate per county repeated on each year's row. |
+
+**v2.8.0 adds 38 junctions in the city of Riverside under a named exception to the location check.** Riverside's crash reports place many junctions at one of two points, the second a rotation of the first by about 0.67 degrees, a median of 138 metres away. Where that second point carries the crash reports' median location, the two sources disagree by more than 50 metres although Census sits on the junction. 40 such junctions are on a named list, each with its Census point within 50 metres of where OpenStreetMap puts the junction (or, for the one with no OpenStreetMap node on both roads, within 50 metres of each road); 38 are added at the Census point, and 2 are held back as the same corner as a junction already in the table. No junction outside the city of Riverside is added this way. Every v2.7.0 value is unchanged; the under-10 file and the county table are byte-identical to v2.7.0. See [CHANGELOG.md](CHANGELOG.md) and [METHODOLOGY.md](METHODOLOGY.md).
 
 **v2.7.0 adds Census commuting and household columns to the county table.** Sixteen columns, no row: `acs_workers_16_plus`, five `acs_commute_*` counts of workers by means of transportation to work, `acs_households` and `acs_households_no_vehicle`, each with its margin of error, from the American Community Survey 2020-2024 5-year estimates (tables B08301 and B08201), joined by county FIPS code. Each is one estimate for 2020-2024, the same on each year's row, not a count for that year. No rate, ratio or share is computed from them. Every v2.6.1 value is unchanged; both junction files are byte-identical to v2.6.1. See [CHANGELOG.md](CHANGELOG.md), [DATA-DICTIONARY.md](DATA-DICTIONARY.md) and [METHODOLOGY.md](METHODOLOGY.md).
 
@@ -46,11 +48,11 @@ they do and do not support, is in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## What is included and what is not
 
-The junction table lists surface-street junctions with at least 10 reported crashes in 2023-2025, each at a location confirmed by two independent sources. It leaves out freeways and ramps (by design), junctions with fewer than 10 crashes (too few to rank; see below for the separate file), and junctions whose location could not be confirmed. Of the 11,376 pairings checked, 7,547 are published; 1,436 had no location from Census, 829 had an echoed address that did not match, 630 had two sources more than 50 metres apart, 891 had no coordinate on the crash records, 36 were matched in another county, and 7 are the same corner as a junction already in the table under another name. These are counts of road pairings, not of crashes. A pairing is two road names as the crash reports write them. Where the reports name one corner two ways, by a second spelling or because a road changes its name there, the table counts the corner under one pairing only, and the crashes filed under the other name are not in that row.
+The junction table lists surface-street junctions with at least 10 reported crashes in 2023-2025, each at a location confirmed by two independent sources, except 38 in the city of Riverside published under a named exception (v2.8.0; see [METHODOLOGY.md](METHODOLOGY.md)). It leaves out freeways and ramps (by design), junctions with fewer than 10 crashes (too few to rank; see below for the separate file), and junctions whose location could not be confirmed. Of the 11,376 pairings checked, 7,585 are published; 1,436 had no location from Census, 825 had an echoed address that did not match, 594 had two sources more than 50 metres apart, 891 had no coordinate on the crash records, 36 were matched in another county, and 9 are the same corner as a junction already in the table under another name. These are counts of road pairings, not of crashes. A pairing is two road names as the crash reports write them. Where the reports name one corner two ways, by a second spelling or because a road changes its name there, the table counts the corner under one pairing only, and the crashes filed under the other name are not in that row.
 
 The under-10 file (v2.6.0) lists junctions with 1 to 9 reported crashes, unranked, from the 193 cities the dataset read before v2.3.0 only. No junction with fewer than 10 crashes in an unincorporated area or in any other city is included, and pairings whose crash reports carried no map coordinate were not checked. Of the pairings that were checked and left out: 14,762 had no location from Census; 15,891 had an echoed address that did not name the city and both roads; 16,369 had two sources more than 50 metres apart; 6 were refused by Census for their road names; 24 passed under an older road-name library and failed under the current one; 1 had a road field naming two roads; and 1 had a death in the crash file that the person file does not record. These are counts of road pairings, by reason. Counts this small are not ranked; read "How precise the counts are" in the website methodology before comparing two rows. One corner can appear under more than one spelling, sometimes once in each junction file, and the dataset does not merge them.
 
-The person-level columns (v2.5.0) leave out, with the reason: 319 repeated person rows in 73 crashes, removed because the crash file shows they are extra; 15 crashes whose person rows list more pedestrians and cyclists than the crash had people killed or injured, which add nothing to those columns; and 2 crashes that record an injury and have no person rows. Injuries differ between the crash file and the person file in 70 crashes, which are listed, not adjusted.
+The person-level columns (v2.5.0) leave out, with the reason: 331 repeated person rows in 77 crashes, removed because the crash file shows they are extra; 16 crashes whose person rows list more pedestrians and cyclists than the crash had people killed or injured, which add nothing to those columns; and 2 crashes that record an injury and have no person rows. Injuries differ between the crash file and the person file in 74 crashes, which are listed, not adjusted.
 
 ## Nothing here is modelled
 
@@ -125,14 +127,17 @@ The human-facing pages built from the same data are at
 
 ## Provenance of this copy
 
-`data/california-junctions.csv` and `data/california-junctions-under-10.csv`
-are carried byte for byte from v2.6.1, where they were regenerated from their
-sources before publication. Their data rows are identical to the copies the
-website serves; the website's copies name their own version DOI in the header
-once it exists. v2.7.0 was published through the Zenodo API as a new version of
-the v2.6.1 record, as each version since v2.0.0 was, not from a GitHub release
-of this repository. It is identified by its release commit,
-fb449c4a5e8dc9f1460bfd97fb4af2cbc2ebf210, not by a tag.
+`data/california-junctions.csv` was regenerated from its sources for v2.8.0
+before publication: the 7,547 rows of v2.5.0 carried unchanged and in order,
+and the 38 Riverside rows added by `research/riverside-exception/merge-v280.mjs`
+in the website repository, which refuses any row not on the named list. Every
+row reproduces its counts from the CCRS files. `data/california-junctions-under-10.csv`
+is carried byte for byte from v2.6.1. Their data rows are identical to the
+copies the website serves; the website's copies name their own version DOI in
+the header once it exists. v2.8.0 was published through the Zenodo API as a new
+version of the v2.7.0 record, as each version since v2.0.0 was, not from a
+GitHub release of this repository. It is identified by its release commit, not
+by a tag: the Zenodo record's isCompiledBy relation names that commit.
 
 `data/california-crash-data.csv` is the committed artifact. Its crash columns
 are carried unchanged from v2.0.0. Their generator takes the raw

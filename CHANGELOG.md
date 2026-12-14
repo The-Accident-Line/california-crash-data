@@ -1,14 +1,48 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.7.0 is current. It adds sixteen U.S. Census Bureau commuting and household
-columns to the county table and changes no row and no published value. The
-174-row county table is as v2.7.0 built it: its crash columns are as v2.0.0
-built them, and the `acs_*` columns are added after them. The 7,547-row
-junction table is as v2.5.0 built it, and the under-10 file is as v2.6.1
-deposited it. The crash counts come from the 2026-11-10 CCRS retrieval. A
-version may rebuild one table and not the other -- check each file's own
-header.
+v2.8.0 is current. It adds 38 junctions in the city of Riverside to the
+junction table under a named exception to the location check, and changes no
+published value. The 7,585-row junction table is as v2.8.0 built it: its 7,547
+earlier rows are as v2.5.0 built them. The 174-row county table is as v2.7.0
+built it: its crash columns are as v2.0.0 built them, and the `acs_*` columns
+are added after them. The under-10 file is as v2.6.1 deposited it. The crash
+counts come from the 2026-11-10 CCRS retrieval. A version may rebuild one
+table and not the other -- check each file's own header.
+
+## 2.8.0 — 2026-12-14: 38 Riverside junctions under a named exception to the location check
+
+**38 rows are added to `data/california-junctions.csv`, all in the city of
+Riverside, and no published value changes.** Every v2.7.0 row is in v2.8.0 with
+the same values; the table grows from 7,547 to 7,585 rows.
+
+**Why.** Riverside's crash reports place many junctions at one of two points.
+The second is a rotation of the first by about 0.67 degrees, a median of 138 m
+away. Where that second point carries the crash reports' median location, the
+two sources disagree by more than 50 m although Census sits on the junction, so
+the check rejected them.
+
+**The exception is a named list, scoped to the city of Riverside.**
+- 41 junctions were named. Columbia Ave & E La Cadena Dr is left out: its Census
+  point matched W La Cadena Dr, 157 m from the junction. 40 are on the list.
+- On each, the Census point is within 50 m of where OpenStreetMap puts the
+  junction (median 4 m, largest 30 m). Indiana Ave & Mary St has no OpenStreetMap
+  node on both roads; its Census point is 0 m and 7 m from the two roads.
+- Two listed junctions have no crash-report point near the Census point, only
+  the far one: Hemet St & Tyler St and Indiana Ave (N) & Tyler St.
+- Two are not added because each is the same corner as a junction already in
+  the table under another name (within 10 m): Jackson St & Van Buren Blvd
+  (listed as Cypress Ave & Van Buren Blvd) and Hole Ave & La Sierra Ave (listed
+  as La Sierra Ave & Pierce St).
+- Each row sits at its Census point. No junction outside the city of Riverside
+  is added this way.
+
+Every added row reproduces its crashes, killed and injured from the CCRS files
+retrieved 2026-11-10, and its pedestrian and cyclist columns from the person
+files retrieved 2026-12-10; deaths reconcile crash by crash.
+
+`california-junctions-under-10.csv` and `california-crash-data.csv` are
+byte-identical to v2.7.0.
 
 ## 2.7.0 — 2026-12-13: Census commuting and vehicle columns on the county table
 

@@ -101,21 +101,21 @@ ranking, and not FARS counts.
 
 **Every crash was checked.** The build stops unless every junction reproduces
 its published `crashes`, `killed`, `injured`, `pedestrian_crashes` and
-`bicycle_crashes`, and unless, in every one of the 140,885 crashes at the 7,547
+`bicycle_crashes`, and unless, in every one of the 141,402 crashes at the 7,585
 junctions, the person file's deaths equal the crash file's `NumberKilled`. They
 are equal in every crash.
 
 **What is left out of the person-level counts, with the reason:**
 
-- 319 repeated person rows in 73 crashes, removed because the crash file shows
+- 331 repeated person rows in 77 crashes, removed because the crash file shows
   they are extra (a row is removed only then; two real passengers can share
   every attribute).
-- 15 crashes whose person rows still list more pedestrians and cyclists than
+- 16 crashes whose person rows still list more pedestrians and cyclists than
   the crash had people killed or injured. Their person record cannot be read,
   so they add nothing to the person-level counts.
 - 2 crashes record an injury and have no person rows.
 
-Injuries differ between the two files in 70 crashes; they are listed in the
+Injuries differ between the two files in 74 crashes; they are listed in the
 build record, not adjusted.
 
 The person files were retrieved on 2026-12-10, a month after the Crashes files;
@@ -202,6 +202,28 @@ Each junction's location comes from the US Census geocoder and is published only
 echoes back names the same city and both roads, and a second, independent source
 agrees within 50 metres. A location no second source confirms is dropped, never
 averaged.
+
+**There is one named exception, in the city of Riverside (v2.8.0).**
+Riverside's crash reports place many junctions at one of two points. The
+second is a copy of the first turned about 0.67 degrees, a median of
+138 metres away. Where that second point carries the crash reports' location,
+the two sources disagree by more than 50 metres even though Census sits on the
+junction. Version 2.8.0 publishes 38 such Riverside junctions at the Census
+point. Each is on a named list, and on each the Census point is within 50
+metres of where OpenStreetMap's street map puts the junction (median 4 metres,
+largest 30); the one listed junction with no OpenStreetMap node on both roads,
+Indiana Ave & Mary St, has its Census point 0 and 7 metres from the two roads.
+2 more on the list are the same corner as a junction already in the table
+under another name, so they are not listed twice. No junction outside the city
+of Riverside is published this way. The list, with the evidence for each
+junction, is `research/riverside-exception/exception-list.json` in the website
+repository.
+
+With the exception, the junction table's 11,376 checked pairings break down
+as 7,585 published; 1,436 with no location from Census; 825 with an echoed
+address that did not match; 594 with two sources more than 50 metres apart;
+891 with no coordinate on the crash records; 36 matched in another county; and
+9 the same corner as a junction already in the table.
 
 In v2.0.0, every pairing not already published in v1 was checked under one rule:
 the second source is the coordinate on the crash records themselves, and Google's
