@@ -128,16 +128,28 @@ of each file as downloaded:
 | `injuredwitnesspassengers_2024.csv` | 64,057,761 | `5c5df3b202814cd2a5501edb58dfb5a23b090e6b5585b111c3f7b75a8e2d89e5` |
 | `injuredwitnesspassengers_2025.csv` | 62,052,017 | `1a1725dd3663a9e6116b5764734be21da1348aab837aa4c730c2f1da4924c890` |
 
-## Junctions with 1 to 9 reported crashes (v2.6.0)
+## Junctions with 1 to 9 reported crashes (v2.6.0; extended in v2.9.0)
 
-`data/california-junctions-under-10.csv` lists, unranked, the junctions with 1
-to 9 reported crashes in 2023-2025 that passed the same two-source check as the
-ranked table (the Census echo names the city and both roads; the crash reports'
-coordinate is within 50 metres). They come only from the 193 cities the
-dataset read before v2.3.0, so no junction this small in an unincorporated area
-or another city is included, and pairings whose crash reports carried no map
-coordinate were not checked. The counts of pairings left out, by reason, are
-in the README; no total and no share is given.
+`data/california-junctions-under-10.csv` lists junctions with 1 to 9 reported
+crashes in 2023-2025. They are not ranked, and they are not in any ranked
+table.
+
+A junction in a city passed the same check as a ranked one: the Census echo
+names the city and both roads, and the crash reports' own coordinate is within
+50 metres. A junction outside any city passed the county check instead: the
+Census match names both roads, falls in the same county as the crash reports,
+and sits within 50 metres of their location.
+
+Since v2.9.0 they come from the same places as the ranked table, cities and
+unincorporated areas alike; v2.6.0 to v2.8.0 held only the 193 cities the
+dataset read before v2.3.0. Pairings whose crash reports carried no map
+coordinate were not checked, so they are not included. The counts of pairings
+left out, by reason, are in the README; no total and no share is given.
+
+The two sources agreed to within 12 metres at the median junction, and 38
+metres at nine in ten. The file carries the same columns as the ranked table,
+including the v2.5.0 pedestrian and cyclist counts, each reproduced from the
+State's files before it was written.
 
 A count this small is too noisy to rank: read the next section and the website
 methodology's "How precise the counts are" before comparing two rows. One

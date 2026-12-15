@@ -1,7 +1,7 @@
 {
   "title": "California crash data: surface-street junctions and county totals, 2023-2025",
   "upload_type": "dataset",
-  "description": "Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS); a separate, unranked list of junctions with 1 to 9 reported crashes in the 193 cities read before version 2.3.0; and statewide crash totals by county and year, for 2023 to 2025. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.",
+  "description": "<p>Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS); a separate, unranked list of junctions with 1 to 9 reported crashes from the same places, cities and unincorporated areas statewide; and statewide crash totals by county and year, for 2023 to 2025. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.</p><p>Data availability: the concept DOI 10.5281/zenodo.22669152 always resolves to the newest version, and each version has its own DOI. The compilation is published under CC BY 4.0; attribute it to The Accident Line. The underlying CCRS records are public domain as published by the State. Method and limitations: <a href=\"https://theaccidentline.com/california-crash-data/methodology/\">https://theaccidentline.com/california-crash-data/methodology/</a>. Code, changelog and release history: <a href=\"https://github.com/The-Accident-Line/california-crash-data\">https://github.com/The-Accident-Line/california-crash-data</a>.</p>",
   "creators": [
     {
       "name": "The Accident Line",
@@ -10,7 +10,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "language": "eng",
   "keywords": [
     "California",
@@ -19,6 +19,24 @@
     "open data",
     "CCRS",
     "transportation"
+  ],
+  "subjects": [
+    {
+      "term": "Traffic accidents",
+      "identifier": "http://id.loc.gov/authorities/subjects/sh85136758",
+      "scheme": "url"
+    },
+    {
+      "term": "Traffic safety",
+      "identifier": "http://id.loc.gov/authorities/subjects/sh85136774",
+      "scheme": "url"
+    }
+  ],
+  "locations": [
+    {
+      "place": "California, United States",
+      "description": "Statewide: surface-street junctions in California cities and unincorporated areas, and crash totals for all 58 counties."
+    }
   ],
   "related_identifiers": [
     {
@@ -29,6 +47,31 @@
     {
       "identifier": "https://data.ca.gov/dataset/ccrs",
       "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://theaccidentline.com/data/california-junctions.csv",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://theaccidentline.com/data/california-junctions-under-10.csv",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://theaccidentline.com/data/california-crash-data.csv",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/The-Accident-Line/california-crash-data",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/browse/origin/?origin_url=https%3A%2F%2Fgithub.com%2FThe-Accident-Line%2Fcalifornia-crash-data",
+      "relation": "isCompiledBy",
       "scheme": "url"
     }
   ]

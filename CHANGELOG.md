@@ -1,14 +1,46 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.8.0 is current. It adds 38 junctions in the city of Riverside to the
-junction table under a named exception to the location check, and changes no
-published value. The 7,585-row junction table is as v2.8.0 built it: its 7,547
-earlier rows are as v2.5.0 built them. The 174-row county table is as v2.7.0
-built it: its crash columns are as v2.0.0 built them, and the `acs_*` columns
-are added after them. The under-10 file is as v2.6.1 deposited it. The crash
-counts come from the 2026-11-10 CCRS retrieval. A version may rebuild one
-table and not the other -- check each file's own header.
+v2.9.0 is current. It extends the under-10 file to the same places as the
+junction table, every other city and the unincorporated areas, and changes no
+published value. The 81,820-row under-10 file is as v2.9.0 built it: its 44,034
+earlier rows are as v2.6.1 deposited them. The 7,585-row junction table is as
+v2.8.0 built it: its 7,547 earlier rows are as v2.5.0 built them. The 174-row
+county table is as v2.7.0 built it: its crash columns are as v2.0.0 built them,
+and the `acs_*` columns are added after them. The crash counts come from the
+2026-11-10 CCRS retrieval. A version may rebuild one table and not the other --
+check each file's own header.
+
+## 2.9.0 — 2026-12-15: the under-10 file extended to the same places as the junction table
+
+**37,786 rows are added to `data/california-junctions-under-10.csv`, and no
+published value changes.** Every v2.6.1 row of that file is in v2.9.0 with the
+same values; the file grows from 44,034 to 81,820 rows.
+
+Until this version the file held only the 193 cities the dataset read before
+v2.3.0. It now covers the same places as the junction table: 12,156 junctions
+are added in other cities and 25,630 in unincorporated areas, listed with city
+`Unincorporated` and their county. Each passed the same location check as the
+junction table; a junction outside any city passed the county check (the Census
+match names both roads, falls in the crash reports' county, and sits within 50
+metres of their location). Pairings whose crash reports carried no map
+coordinate were not checked.
+
+Pairings checked in this extension and left out, by reason: 23,651 had no
+location from Census; 20,920 had an echoed address that did not name both
+roads, or did not name the city for a junction in one; 1,492 were outside any
+city and Census's first match was in another county; 27,112 had two sources
+more than 50 metres apart; 9 were refused by Census for their road names; 1 was
+one spelling of a state-route junction whose other spellings were set aside;
+and 1 had deaths in the crash file that the person file does not match. No
+total and no share is given.
+
+Every added row reproduces its crashes, killed and injured from the CCRS files
+retrieved 2026-11-10, and its pedestrian and cyclist columns from the person
+files retrieved 2026-12-10; deaths reconcile crash by crash.
+
+`california-junctions.csv` and `california-crash-data.csv` are byte-identical
+to v2.8.0.
 
 ## 2.8.0 — 2026-12-14: 38 Riverside junctions under a named exception to the location check
 
