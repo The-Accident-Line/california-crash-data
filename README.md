@@ -79,7 +79,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v3.0.0. Zenodo. https://doi.org/10.5281/zenodo.25229413
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v3.1.0. Zenodo. https://doi.org/10.5281/zenodo.25248746
 
 | | DOI |
 |---|---|
@@ -100,6 +100,7 @@ To pin the exact version you used:
 | v2.8.0 | [10.5281/zenodo.25172850](https://doi.org/10.5281/zenodo.25172850) |
 | v2.9.0 | [10.5281/zenodo.25224819](https://doi.org/10.5281/zenodo.25224819) |
 | v3.0.0 | [10.5281/zenodo.25229413](https://doi.org/10.5281/zenodo.25229413) |
+| v3.1.0 | [10.5281/zenodo.25248746](https://doi.org/10.5281/zenodo.25248746) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -147,4 +148,6 @@ serves; the website's copies name their own version DOI in the header once it
 exists. v3.0.0 is published through the Zenodo API as a new version of the
 v2.9.0 record, as each version since v2.0.0 was, not from a GitHub release of
 this repository. It is identified by its release commit,
-e0faf6da68d27e11214287bfbff0ab6179e7be28, not by a tag.
+e0faf6da68d27e11214287bfbff0ab6179e7be28, not by a tag. v3.1.0 is published
+the same way, as a new version of the v3.0.0 record, and is identified by its
+release commit, 92fe8f64f4818d75b39512eea676d085150b8a7e.
