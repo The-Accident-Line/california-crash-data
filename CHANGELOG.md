@@ -1,12 +1,40 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v3.0.0 is current. It rebuilds all three tables on the CCRS files retrieved
-2026-12-15: the 7,589-row junction table, the 83,859-row under-10 file and
-the 174-row county table, whose `acs_*` columns are as v2.7.0 built them. Every
-junction published in v2.9.0 keeps its location; its counts are the new files'.
-A version may rebuild one table and not the other -- check each file's own
-header.
+v3.1.0 is current. It is v3.0.0 with one column added to each of the three
+tables, `injury_or_fatal_crashes`, from the same CCRS files retrieved
+2026-12-15. v3.0.0 rebuilt all three tables on those files: the 7,589-row
+junction table, the 83,859-row under-10 file and the 174-row county table,
+whose `acs_*` columns are as v2.7.0 built them. A version may rebuild one table
+and not the other -- check each file's own header.
+
+## 3.1.0 — 2026-12-15: crashes involving an injury or a death
+
+**No row is added or removed, and no value published in v3.0.0 changes.** All
+three tables keep their rows, in the same order, with identical values in every
+v3.0.0 column. Each gains one column, `injury_or_fatal_crashes`:
+
+- **Definition:** crashes involving an injury or a death, that is, crashes
+  where `NumberInjured` or `NumberKilled` is greater than 0. It counts crashes,
+  as `fatal_crashes` does, not the injured or the killed. The State publishes
+  a few rows with a negative count (v3.0.0's changelog lists them); a negative
+  count is not greater than 0.
+- **Where:** in both junction files, after `fatal_crashes` and before
+  `latitude`. In the county table, after `motorcycle_involved_crashes` and
+  before the `acs_*` columns.
+- **From:** the same 2026-12-15 CCRS Crashes files v3.0.0 was built from,
+  restored from the archive and checked against SOURCE-MANIFEST.md. The
+  generator refused to write unless, for every junction in both files, the
+  crashes it matched and the people killed in them equalled the published
+  `crashes` and `killed` exactly. All did.
+
+Statewide, crashes involving an injury or a death: 167,358 in 2023, 171,978 in
+2024 and 168,725 in 2025. The county rows sum to 167,358, 171,967 and 168,712:
+the difference is crashes whose county code is not usable, which no county row
+counts (11 in 2024, 13 in 2025). 2025 is provisional.
+
+7,551 of the 7,589 junctions, and 45,825 of the 83,859 under-10 junctions, have
+at least one such crash.
 
 ## 3.0.0 — 2026-12-15: every table rebuilt on the 2026-12-15 CCRS files
 

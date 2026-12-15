@@ -27,6 +27,7 @@ One row per road pairing, per city, or per county for a pairing outside any city
 | `cyclists_killed` | integer | As `pedestrians_killed`, for `InjuredPersonType` `Bicyclist`. Added in v2.5.0. |
 | `cyclists_injured` | integer | As `pedestrians_injured`, for `InjuredPersonType` `Bicyclist`. Added in v2.5.0. |
 | `fatal_crashes` | integer | Count of those records where `NumberKilled` is greater than 0. It counts crashes, not people: `killed` counts people. Added in v2.1.0. |
+| `injury_or_fatal_crashes` | integer | Crashes involving an injury or a death: count of those records where `NumberInjured` or `NumberKilled` is greater than 0. It counts crashes, as `fatal_crashes` does. A negative count is not greater than 0. Added in v3.1.0. |
 | `latitude` | decimal | Approximate coordinate for the junction. |
 | `longitude` | decimal | Approximate coordinate for the junction. |
 
@@ -62,6 +63,7 @@ One row per county per year.
 | `pedestrian_involved_crashes` | integer | Crashes where `MotorVehicleInvolvedWith` is `B - Pedestrian`. |
 | `bicycle_involved_crashes` | integer | Crashes where `MotorVehicleInvolvedWith` is `G - Bicycle`. |
 | `motorcycle_involved_crashes` | integer | Crashes with at least one party whose `Vehicle1TypeDesc` is exactly `Motorcycle`. Motor-driven cycles and scooters of 15hp or less are a separate CCRS category and are **not** included. |
+| `injury_or_fatal_crashes` | integer | Crashes involving an injury or a death: crashes where `NumberInjured` or `NumberKilled` is greater than 0. It counts crashes, as `crashes` does. A negative count is not greater than 0. A crash whose county code is not usable is in no county's row. Added in v3.1.0. |
 | `acs_workers_16_plus` | integer | U.S. Census Bureau, American Community Survey 2020-2024 5-year estimate, table B08301 line 1: workers 16 years and over. One estimate for the county, the same on each year's row. Joined by county FIPS code. Blank if no number is published. |
 | `acs_workers_16_plus_moe` | integer | Its published margin of error (90 percent). |
 | `acs_commute_car_truck_van` | integer | B08301 line 2: workers whose means of transportation to work was car, truck, or van. |
