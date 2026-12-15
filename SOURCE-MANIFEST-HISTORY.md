@@ -5,12 +5,14 @@ are far too large to commit (about 1.46 GB together), so this manifest records
 what they are precisely enough that a copy can be **verified**, not merely
 obtained.
 
-This file now covers **two** snapshots:
+This file covers **two** snapshots in full; the third, 2026-12-15 (dataset
+v3.0.0, all tables), is in [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md):
 
 | Snapshot | Builds | Section |
 |---|---|---|
 | **2026-09-02** | dataset v1.0.0 — the deposited, DOI-bearing version | below |
 | **2026-11-10** | dataset v1.1.0 (county table) and v2.0.0 (both tables) | [The 2026-11-10 inputs](#the-2026-11-10-inputs-dataset-v110) |
+| **2026-12-15** | dataset v3.0.0 (all three tables) | [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md) |
 
 ## Why this file exists
 

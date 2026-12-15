@@ -1,15 +1,77 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v2.9.0 is current. It extends the under-10 file to the same places as the
-junction table, every other city and the unincorporated areas, and changes no
-published value. The 81,820-row under-10 file is as v2.9.0 built it: its 44,034
-earlier rows are as v2.6.1 deposited them. The 7,585-row junction table is as
-v2.8.0 built it: its 7,547 earlier rows are as v2.5.0 built them. The 174-row
-county table is as v2.7.0 built it: its crash columns are as v2.0.0 built them,
-and the `acs_*` columns are added after them. The crash counts come from the
-2026-11-10 CCRS retrieval. A version may rebuild one table and not the other --
-check each file's own header.
+v3.0.0 is current. It rebuilds all three tables on the CCRS files retrieved
+2026-12-15: the 7,589-row junction table, the 83,859-row under-10 file and
+the 174-row county table, whose `acs_*` columns are as v2.7.0 built them. Every
+junction published in v2.9.0 keeps its location; its counts are the new files'.
+A version may rebuild one table and not the other -- check each file's own
+header.
+
+## 3.0.0 — 2026-12-15: every table rebuilt on the 2026-12-15 CCRS files
+
+**All three tables are rebuilt on the CCRS files the State re-published on
+2026-12-15.** This is the refresh earlier versions held back: the counts of
+2023 to 2026 moved in the State's files, so every published count can move,
+and the major version says so. The capture is archived with its SHA-256 sums
+(SOURCE-MANIFEST.md). Complete years: 2023 to 2025. The partial year, 2026,
+now runs through November.
+
+**No published junction moves.** Every junction in v2.9.0 is in v3.0.0 at its
+published location (the same latitude and longitude) and the same location check; its
+counts are the new files'. In the junction table 14 junctions' counts
+changed and 7,571 did not; in the under-10 file 34 changed and 81,785 did not.
+
+**The junction table grows from 7,585 to 7,589 rows.** 3 junctions reached
+10 crashes and move up from the under-10 file. 1 is a pairing with
+10 or more crashes that passes the location check from the same Census answer
+it had before, and was never published. Held back, and not listed: 6 pairings
+that are each the same corner as a junction already in the table (the v2.4.0
+rule), and 2 in Corona where the State spells one road two ways ("Py" and
+"Pkwy"), which this version does not yet join: "Hidden Valley Py & Via Blairo"
+and "Foothill Py & Rimpau Av". The fix to the road-name matching waits for its
+own version.
+
+**The under-10 file grows from 81,820 to 83,859 rows.** 81,816 rows are carried;
+3 moved up to the junction table and 1 is gone because its crash is no longer
+in the State's files.
+
+- **2,031 rows are added because they pass under the current road-name
+  library**. 3 pairings with 10 or more crashes pass for the same reason: the
+  one added to the junction table, and the two Corona pairings held back above.
+  They are not new crashes: each passes the location check from the same Census
+  answer, on the old files as on the new, and earlier versions re-judged only
+  the pairings that had passed. This is a reason of its own, not part of the
+  refresh.
+- 12 rows are new in the State's files.
+- One junction's most-used spelling changed in the State's files: it was
+  "N Nopal St & Union Av" and is now "N Nopal St & Union Ave".
+
+Left out of the under-10 file, by name, with the reason: two state-route
+spellings whose other spellings were set aside, so their counts would be too
+low; and three junctions with a death in the crash file that the person file
+does not match, one of them new (Beverly Hills, where the 2026-12-15 file gives
+`NumberKilled` as -1).
+
+**The State's sums are kept.** A few crash rows carry a number killed or
+injured below zero: 1 `NumberInjured` row in 2024, 2 `NumberKilled` rows in 2025 and 2 `NumberInjured` rows in 2025. They count as the State published them, county
+totals included.
+
+**The person-level columns.** The State re-issued its 2025 Parties file
+(a new resource on the portal); this version reads it, and the earlier copy
+stays archived. At 16 crashes in the junction table and 24 in the
+under-10 file, the person file does not yet match the crash file, so they are
+left out of the person columns, and those columns at their junctions may count
+too few until the State files the missing person rows. Their Collision Ids are
+listed in the website repository (`research/e0/person-check/`).
+
+**Duplicate records.** The State's files can hold more than one record for
+what looks like one crash. This version counts every record as published and
+merges none. No count is given until the rule for spotting a pair is written
+out in full.
+
+`california-crash-data.csv`: every county's crash columns are rebuilt on the
+new files; the `acs_*` columns are carried unchanged from v2.7.0.
 
 ## 2.9.0 — 2026-12-15: the under-10 file extended to the same places as the junction table
 

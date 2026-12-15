@@ -4,7 +4,7 @@ Three tables. All are UTF-8 CSV with a leading comment block; lines beginning
 `#` are commentary and are not data. The column header is the first
 non-comment line.
 
-## `data/california-junctions.csv` — 7,585 rows
+## `data/california-junctions.csv` — 7,589 rows
 
 One row per road pairing, per city, or per county for a pairing outside any city (v2.3.0).
 
@@ -32,7 +32,7 @@ One row per road pairing, per city, or per county for a pairing outside any city
 
 Freeway and ramp pairings are excluded by design.
 
-## `data/california-junctions-under-10.csv` — 81,820 rows
+## `data/california-junctions-under-10.csv` — 83,859 rows
 
 Added in v2.6.0; extended in v2.9.0 to the same places as the junction
 table. One row per road pairing, per city, or per county for a pairing outside

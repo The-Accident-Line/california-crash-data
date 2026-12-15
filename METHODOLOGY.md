@@ -21,7 +21,11 @@ needs no account, no key and no form.
   the rows v2.2.0, v2.3.0 and v2.4.0 add (the November files and their hashes are in
   SOURCE-MANIFEST.md and SOURCE-MANIFEST-HISTORY.md); 2026-12-10 for the
   InjuredWitnessPassengers files behind v2.5.0's person-level columns (hashes
-  under "Two counts of people hurt", below)
+  under "Two counts of people hurt", below); **2026-12-15 for every table and
+  column from v3.0.0** (the Crashes, Parties and InjuredWitnessPassengers files
+  for 2023 to 2026, including the State's re-issued Parties_2025; Crashes and
+  Parties hashes in SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under
+  "v3.0.0", below)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
 The table below lists the 2026-09-02 files. Files used, as downloaded — byte counts, SHA-256 hashes and the portal
@@ -101,7 +105,7 @@ ranking, and not FARS counts.
 
 **Every crash was checked.** The build stops unless every junction reproduces
 its published `crashes`, `killed`, `injured`, `pedestrian_crashes` and
-`bicycle_crashes`, and unless, in every one of the 141,402 crashes at the 7,585
+`bicycle_crashes`, and unless, in every one of the 141,469 crashes at the 7,589
 junctions, the person file's deaths equal the crash file's `NumberKilled`. They
 are equal in every crash.
 
@@ -110,15 +114,18 @@ are equal in every crash.
 - 331 repeated person rows in 77 crashes, removed because the crash file shows
   they are extra (a row is removed only then; two real passengers can share
   every attribute).
-- 16 crashes whose person rows still list more pedestrians and cyclists than
-  the crash had people killed or injured. Their person record cannot be read,
-  so they add nothing to the person-level counts.
+- 16 crashes whose person rows do not match the crash file. Their person
+  record cannot be read, so they add nothing to the person-level counts, and
+  those counts at their junctions may be too low until the State files the
+  missing person rows.
 - 2 crashes record an injury and have no person rows.
 
 Injuries differ between the two files in 74 crashes; they are listed in the
 build record, not adjusted.
 
-The person files were retrieved on 2026-12-10, a month after the Crashes files;
+From v3.0.0 the person files are those retrieved on 2026-12-15 with the
+Crashes files (hashes under "v3.0.0", below). Before v3.0.0: the person files were
+retrieved on 2026-12-10, a month after the Crashes files;
 the portal had replaced every InjuredWitnessPassengers resource that day. SHA-256
 of each file as downloaded:
 
@@ -231,11 +238,12 @@ of Riverside is published this way. The list, with the evidence for each
 junction, is `research/riverside-exception/exception-list.json` in the website
 repository.
 
-With the exception, the junction table's 11,376 checked pairings break down
-as 7,585 published; 1,436 with no location from Census; 825 with an echoed
+With the exception, the junction table's 11,382 checked pairings break down
+as 7,589 published; 1,436 with no location from Census; 825 with an echoed
 address that did not match; 594 with two sources more than 50 metres apart;
-891 with no coordinate on the crash records; 36 matched in another county; and
-9 the same corner as a junction already in the table.
+891 with no coordinate on the crash records; 36 matched in another county;
+9 the same corner as a junction already in the table; and 2 held back in
+v3.0.0 where the State spells one road two ways (Corona, "Py" and "Pkwy").
 
 In v2.0.0, every pairing not already published in v1 was checked under one rule:
 the second source is the coordinate on the crash records themselves, and Google's
@@ -303,3 +311,27 @@ difference.
 - Transportation Injury Mapping System (TIMS)
 - California Secretary of State, California County Codes
 - U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B08301 and B08201 (table-based Summary File)
+
+## v3.0.0: the refresh on the 2026-12-15 files
+
+Every table is rebuilt on the CCRS files retrieved 2026-12-15. Each junction
+published in v2.9.0 keeps its published coordinate and its confirmation; its
+counts come from the new files. Pairings not published before were judged
+again under the same location check, from the Census answers already on file;
+no Census call was needed for a pairing with 10 or more crashes. The State's
+sums are kept as published, including the few rows with a number killed or
+injured below zero (CHANGELOG.md gives them by year and column). The State's
+files can hold more than one record for what looks like one crash; this
+version counts every record and merges none, and gives no count of such pairs
+until the rule for spotting one is written out in full. The partial year, 2026,
+runs through November.
+
+The InjuredWitnessPassengers files read for v3.0.0, as downloaded on
+2026-12-15:
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `injuredwitnesspassengers_2023.csv` | 65,326,962 | `cffafed68a30305bebc3bb9cb64fb28cf374484add454b7b45ea2079e1d7857c` |
+| `injuredwitnesspassengers_2024.csv` | 64,057,761 | `5c5df3b202814cd2a5501edb58dfb5a23b090e6b5585b111c3f7b75a8e2d89e5` |
+| `injuredwitnesspassengers_2025.csv` | 62,057,449 | `37c7bb7627ae020cb79b7d18d40923781976ec73b407da6f92b21cbf9fd1fb79` |
+| `injuredwitnesspassengers_2026.csv` | 54,282,547 | `07b7f5d68f2c3868e116c543be3c73a6d753f91a97d7d797df66c5df282007b2` |
