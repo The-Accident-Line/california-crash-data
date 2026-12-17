@@ -28,6 +28,9 @@ One row per road pairing, per city, or per county for a pairing outside any city
 | `cyclists_injured` | integer | As `pedestrians_injured`, for `InjuredPersonType` `Bicyclist`. Added in v2.5.0. |
 | `fatal_crashes` | integer | Count of those records where `NumberKilled` is greater than 0. It counts crashes, not people: `killed` counts people. Added in v2.1.0. |
 | `injury_or_fatal_crashes` | integer | Crashes involving an injury or a death: count of those records where `NumberInjured` or `NumberKilled` is greater than 0. It counts crashes, as `fatal_crashes` does. A negative count is not greater than 0. Added in v3.1.0. |
+| `crashes_2023` | integer | Of `crashes`, the records read from the CCRS Crashes file for 2023. Added in v3.2.0. |
+| `crashes_2024` | integer | The same, for 2024. Added in v3.2.0. |
+| `crashes_2025` | integer | The same, for 2025, which is provisional. The three year columns add up to `crashes`. Added in v3.2.0. |
 | `latitude` | decimal | Approximate coordinate for the junction. |
 | `longitude` | decimal | Approximate coordinate for the junction. |
 

@@ -1,12 +1,41 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v3.1.0 is current. It is v3.0.0 with one column added to each of the three
-tables, `injury_or_fatal_crashes`, from the same CCRS files retrieved
-2026-12-15. v3.0.0 rebuilt all three tables on those files: the 7,589-row
-junction table, the 83,859-row under-10 file and the 174-row county table,
-whose `acs_*` columns are as v2.7.0 built them. A version may rebuild one table
-and not the other -- check each file's own header.
+v3.2.0 is current. It is v3.1.0 with three columns added to both junction
+files, `crashes_2023`, `crashes_2024` and `crashes_2025`: each junction's
+crashes split by year, from the same CCRS files retrieved 2026-12-15. v3.0.0
+rebuilt all three tables on those files: the 7,589-row junction table, the
+83,859-row under-10 file and the 174-row county table, whose `acs_*` columns
+are as v2.7.0 built them. A version may rebuild one table and not the other --
+check each file's own header.
+
+## 3.2.0 — 2026-12-17: each junction's crashes by year
+
+**No row is added or removed, and no value published in v3.1.0 changes.** Both
+junction files keep their rows, in the same order, with identical values in
+every v3.1.0 column. Each gains three columns, `crashes_2023`, `crashes_2024`
+and `crashes_2025`:
+
+- **Definition:** the junction's `crashes`, split by the year of the CCRS
+  Crashes file each crash was read from. The three add up to `crashes` in
+  every row. No crash at a published junction has a crash date in a year other
+  than its file's. 2025 is provisional, as everywhere in the dataset.
+- **Where:** in both junction files, after `injury_or_fatal_crashes` and
+  before `latitude`.
+- **From:** the same 2026-12-15 CCRS Crashes files v3.0.0 was built from,
+  checked against SOURCE-MANIFEST.md. The generator refused to write unless,
+  for every junction in both files, the crashes it matched and the people
+  killed in them equalled the published `crashes` and `killed` exactly, and
+  the years added up to `crashes`. All did.
+- **Why:** these are the per-year counts the publisher's intersection tables
+  show. They are now in the deposit, so the DOI covers them.
+
+`data/california-crash-data.csv` is byte-identical to v3.1.0; it already
+carries one row per county per year.
+
+In `data/california-junctions.csv`: 48,142 crashes in 2023, 48,493 in 2024 and
+44,834 in 2025. In `data/california-junctions-under-10.csv`: 62,272, 62,025
+and 57,531.
 
 ## 3.1.0 — 2026-12-15: crashes involving an injury or a death
 
