@@ -6,7 +6,7 @@
 # city: the city on the CHP report, or "Unincorporated" for a junction outside any city; the county column places it.
 # Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribute "The Accident Line".
 # Dataset version 3.2.0. The most recent year is provisional.
-# Junction rankings generated 2026-12-15 from the CCRS retrieval of that date.
+# Junction rankings generated 2026-12-17 from the CCRS retrieval of that date.
 # A version may rebuild one table and not the other, so trust this date over the version number.
 # Cite the concept DOI: https://doi.org/10.5281/zenodo.22669152 - it always resolves to the newest version.
 # Version-specific: https://doi.org/10.5281/zenodo.25248746 pins v3.1.0, not this one. A DOI for 3.2.0 is minted by Zenodo on release.
@@ -6092,6 +6092,7 @@ Irvine,Orange,Jamboree Rd & Mcgaw Ave,11,0,9,1,1,0,1,0,1,0,1,0,1,0,7,1,6,4,33.68
 La Habra,Orange,Idaho St & Las Lomas Dr,11,0,9,4,0,0,4,0,0,0,4,0,0,0,8,6,4,1,33.921508,-117.959172
 Lakewood,Los Angeles,Candlewood St & Graywood Av,11,0,9,1,0,0,1,0,0,0,1,0,0,0,7,4,2,5,33.853817,-118.138076
 Lodi,San Joaquin,Cherokee Ln & Kettleman Ln,11,0,9,1,0,0,1,0,0,0,0,0,0,0,4,2,5,4,38.116265,-121.26044
+Long Beach,Los Angeles,Alamitos Av & Anaheim St,11,0,9,1,0,0,1,0,0,0,1,0,1,0,6,2,4,5,33.782601,-118.177924
 Long Beach,Los Angeles,Bonito Av & E Broadway,11,0,9,1,1,0,1,0,1,0,0,0,2,0,7,3,6,2,33.768919,-118.180403
 Long Beach,Los Angeles,E Wardlow Rd & Norwalk Bl,11,0,9,0,2,0,0,0,2,0,0,0,2,0,6,8,3,0,33.817624,-118.071806
 Long Beach,Los Angeles,Long Beach Bl & Market St,11,0,9,1,0,0,2,0,0,0,0,0,0,0,7,5,6,0,33.854273,-118.196599
@@ -6543,6 +6544,7 @@ Maywood,Los Angeles,60TH St & Atlantic Bl,11,0,3,1,0,0,0,0,0,0,0,0,0,0,3,6,4,1,3
 Milpitas,Santa Clara,Landess Ave & S Park Victoria Dr,11,0,3,1,0,0,1,0,0,0,1,0,0,0,3,3,2,6,37.41601,-121.875044
 Monterey,Monterey,Calle Principal & Franklin St,11,0,3,0,0,0,0,0,0,0,0,0,0,0,1,5,1,5,36.600058,-121.895069
 Rialto,San Bernardino,Foothill Blvd (e) & Riverside Ave,11,0,3,0,1,0,0,0,1,0,0,0,1,0,3,4,4,3,34.106769,-117.370264
+Riverside,Riverside,Magnolia Ave & Ramona Dr,11,0,3,1,0,0,0,0,0,0,0,0,0,0,2,4,2,5,33.970609,-117.38526
 Riverside,Riverside,Mission Inn Ave & Pine St,11,0,3,0,0,0,0,0,0,0,0,0,0,0,3,2,6,3,33.98674,-117.381933
 Santa Ana,Orange,4TH Street & Lacy Street,11,0,3,0,0,0,0,0,0,0,0,0,0,0,3,5,2,4,33.748,-117.86058
 Santa Monica,Los Angeles,11TH St & Pico Blvd,11,0,3,0,1,0,0,0,1,0,0,0,2,0,3,4,2,5,34.014106,-118.479546
@@ -6914,7 +6916,6 @@ Glendale,Los Angeles,Chevy Chase Drive & Verdugo Road,10,0,9,1,0,0,1,0,0,0,1,0,0
 Irvine,Orange,Jamboree Rd & Kelvin Ave,10,0,9,0,2,0,0,0,2,0,0,0,1,0,5,1,6,3,33.683449,-117.836907
 Jurupa Valley,Riverside,Archer St & Limonite Av,10,0,9,0,0,0,0,0,0,0,0,0,0,0,6,5,4,1,33.97555,-117.478722
 Long Beach,Los Angeles,7TH St & Obispo Av,10,0,9,0,1,0,0,0,1,0,0,0,1,0,5,5,4,1,33.77534,-118.154583
-Long Beach,Los Angeles,Alamitos Av & Anaheim St,10,0,9,1,0,0,1,0,0,0,1,0,1,0,6,2,4,4,33.782601,-118.177924
 Long Beach,Los Angeles,Atlantic Av & E Wardlow Rd,10,0,9,1,0,0,1,0,0,0,1,0,0,0,8,4,5,1,33.81891,-118.185015
 Long Beach,Los Angeles,E Broadway & Redondo Av,10,0,9,1,0,0,1,0,0,0,1,0,0,0,5,1,5,4,33.764449,-118.152418
 Long Beach,Los Angeles,Redondo Av & Willow St,10,0,9,1,0,0,1,0,0,0,1,0,0,0,4,2,6,2,33.804427,-118.151346
@@ -7481,7 +7482,6 @@ Pomona,Los Angeles,Dudley St & Orange Grove Ave,10,0,3,0,1,0,0,0,1,0,0,0,1,0,3,4
 Porterville,Tulare,2ND St & Olive Av,10,0,3,2,0,0,2,0,0,0,2,0,0,0,3,4,6,0,36.065119,-119.015241
 Richmond,Contra Costa,23RD St & Clinton Av,10,0,3,2,0,0,2,0,0,0,2,0,0,0,3,2,4,4,37.942249,-122.347485
 Riverside,Riverside,Gould St & Tyler St,10,0,3,1,0,0,1,0,0,0,1,0,0,0,3,5,1,4,33.94495,-117.477874
-Riverside,Riverside,Magnolia Ave & Ramona Dr,10,0,3,1,0,0,0,0,0,0,0,0,0,0,2,4,2,4,33.970609,-117.38526
 Riverside,Riverside,Orange St & Russell St,10,0,3,0,0,0,0,0,0,0,0,0,0,0,3,4,1,5,33.994535,-117.364332
 Riverside,Riverside,Orange St & Spruce St,10,0,3,1,1,0,1,0,1,0,1,0,1,0,3,3,3,4,33.993742,-117.364871
 San Luis Obispo,San Luis Obispo,Higuera St & Marsh St,10,0,3,0,2,0,0,0,2,0,0,0,0,0,2,6,4,0,35.274775,-120.669301

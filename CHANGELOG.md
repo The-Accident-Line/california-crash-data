@@ -2,18 +2,40 @@
 
 Versions follow the scheme recorded in the project's retrieval strategy.
 v3.2.0 is current. It is v3.1.0 with three columns added to both junction
-files, `crashes_2023`, `crashes_2024` and `crashes_2025`: each junction's
-crashes split by year, from the same CCRS files retrieved 2026-12-15. v3.0.0
-rebuilt all three tables on those files: the 7,589-row junction table, the
+files, `crashes_2023`, `crashes_2024` and `crashes_2025` (each junction's
+crashes split by year), and all three tables rebuilt on the CCRS files the
+State re-published and this release retrieved on 2026-12-17. v3.0.0 rebuilt
+all three tables on the files retrieved 2026-12-15: the 7,589-row junction table, the
 83,859-row under-10 file and the 174-row county table, whose `acs_*` columns
 are as v2.7.0 built them. A version may rebuild one table and not the other --
 check each file's own header.
 
-## 3.2.0 — 2026-12-17: each junction's crashes by year
+## 3.2.0 — 2026-12-17: each junction's crashes by year, on the 2026-12-17 files
 
-**No row is added or removed, and no value published in v3.1.0 changes.** Both
-junction files keep their rows, in the same order, with identical values in
-every v3.1.0 column. Each gains three columns, `crashes_2023`, `crashes_2024`
+**No row is added or removed, and no junction moves.** Every table is rebuilt
+on the CCRS files retrieved from data.ca.gov on 2026-12-17: the State
+re-published all twelve 2023 to 2026 Crashes, Parties and
+InjuredWitnessPassengers files after the 2026-12-15 capture v3.0.0 and v3.1.0
+were built from (each file's size and SHA-256 changed; Crashes and Parties
+hashes in SOURCE-MANIFEST.md, the 2026-12-15 ones moved to
+SOURCE-MANIFEST-HISTORY.md, InjuredWitnessPassengers hashes in METHODOLOGY.md
+under "v3.2.0"). The v3.0.0 pipeline ran unchanged; the one pairing new to the
+Census cache took one Census call and was rejected. What the new files move,
+each by late reports:
+
+- `data/california-junctions.csv`: two crash counts, Long Beach, Alamitos Av &
+  Anaheim St, and Riverside, Magnolia Ave & Ramona Dr, 10 to 11 each (one 2025
+  crash each). No other value changes; the rows below them shift down one
+  place in the ranking.
+- `data/california-junctions-under-10.csv`: one crash count, Long Beach, 4TH St
+  & Atlantic Av, 5 to 6.
+- `data/california-crash-data.csv`: 23 cells in 10 county-years. Statewide,
+  crashes 409,838 to 409,839 in 2023, 417,177 to 417,178 in 2024 and 402,717
+  to 402,731 in 2025; people killed 4,272 to 4,273 in 2023 and 3,490 to 3,491
+  in 2025; people injured 232,097 to 232,109 in 2025. The `acs_*` columns are
+  unchanged.
+
+Both junction files also gain three columns, `crashes_2023`, `crashes_2024`
 and `crashes_2025`:
 
 - **Definition:** the junction's `crashes`, split by the year of the CCRS
@@ -22,20 +44,20 @@ and `crashes_2025`:
   than its file's. 2025 is provisional, as everywhere in the dataset.
 - **Where:** in both junction files, after `injury_or_fatal_crashes` and
   before `latitude`.
-- **From:** the same 2026-12-15 CCRS Crashes files v3.0.0 was built from,
-  checked against SOURCE-MANIFEST.md. The generator refused to write unless,
+- **From:** the 2026-12-17 CCRS Crashes files, checked against
+  SOURCE-MANIFEST.md. The generator refused to write unless,
   for every junction in both files, the crashes it matched and the people
   killed in them equalled the published `crashes` and `killed` exactly, and
   the years added up to `crashes`. All did.
 - **Why:** these are the per-year counts the publisher's intersection tables
   show. They are now in the deposit, so the DOI covers them.
 
-`data/california-crash-data.csv` is byte-identical to v3.1.0; it already
-carries one row per county per year.
+`data/california-crash-data.csv` gains no column; it already carries one row
+per county per year.
 
 In `data/california-junctions.csv`: 48,142 crashes in 2023, 48,493 in 2024 and
-44,834 in 2025. In `data/california-junctions-under-10.csv`: 62,272, 62,025
-and 57,531.
+44,836 in 2025. In `data/california-junctions-under-10.csv`: 62,272, 62,025
+and 57,532.
 
 ## 3.1.0 — 2026-12-15: crashes involving an injury or a death
 

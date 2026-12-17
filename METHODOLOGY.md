@@ -25,7 +25,9 @@ needs no account, no key and no form.
   column from v3.0.0** (the Crashes, Parties and InjuredWitnessPassengers files
   for 2023 to 2026, including the State's re-issued Parties_2025; Crashes and
   Parties hashes in SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under
-  "v3.0.0", below)
+  "v3.0.0", below); **2026-12-17 for every table and column from v3.2.0**
+  (the State re-published all twelve files; Crashes and Parties hashes in
+  SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under "v3.2.0", below)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
 The table below lists the 2026-09-02 files. Files used, as downloaded — byte counts, SHA-256 hashes and the portal
@@ -123,8 +125,9 @@ are equal in every crash.
 Injuries differ between the two files in 74 crashes; they are listed in the
 build record, not adjusted.
 
-From v3.0.0 the person files are those retrieved on 2026-12-15 with the
-Crashes files (hashes under "v3.0.0", below). Before v3.0.0: the person files were
+From v3.2.0 the person files are those retrieved on 2026-12-17 with the
+Crashes files (hashes under "v3.2.0", below); for v3.0.0 and v3.1.0, those
+retrieved on 2026-12-15 (hashes under "v3.0.0"). Before v3.0.0: the person files were
 retrieved on 2026-12-10, a month after the Crashes files;
 the portal had replaced every InjuredWitnessPassengers resource that day. SHA-256
 of each file as downloaded:
@@ -311,6 +314,27 @@ difference.
 - Transportation Injury Mapping System (TIMS)
 - California Secretary of State, California County Codes
 - U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B08301 and B08201 (table-based Summary File)
+
+## v3.2.0: the refresh on the 2026-12-17 files
+
+The State re-published every 2023 to 2026 Crashes, Parties and
+InjuredWitnessPassengers file after the 2026-12-15 capture; each file's size
+and SHA-256 changed. v3.2.0 rebuilds every table on the files retrieved
+2026-12-17 with the v3.0.0 pipeline, unchanged: each junction published in
+v2.9.0 keeps its coordinate and confirmation, and pairings not published were
+judged again from the Census answers on file (one pairing new to them took one
+Census call and was rejected). Deaths reconcile crash by crash at every
+junction, as in v3.0.0. CHANGELOG.md lists every value that moved.
+
+The InjuredWitnessPassengers files read for v3.2.0, as downloaded on
+2026-12-17:
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `injuredwitnesspassengers_2023.csv` | 65,327,180 | `39950a4f779f9fb138acc480ce0c5e39a47ff516ee889d0dbd67d74b287eaaa0` |
+| `injuredwitnesspassengers_2024.csv` | 64,057,819 | `f8c210aecd4a1ab58b03fc6a2f8c255c3264865caa954896438386be4ed263ba` |
+| `injuredwitnesspassengers_2025.csv` | 62,059,963 | `f3adfc5f586ad6066ffea70ecaf4fab95028a12d05872edc44eb8a2c3f0fce0f` |
+| `injuredwitnesspassengers_2026.csv` | 54,756,065 | `9c29e002210a6b3f9bd2ab90bbbd625bc07335a1b19d7d4da9e825572ce5c784` |
 
 ## v3.0.0: the refresh on the 2026-12-15 files
 

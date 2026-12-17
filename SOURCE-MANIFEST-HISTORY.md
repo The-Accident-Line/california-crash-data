@@ -5,14 +5,15 @@ are far too large to commit (about 1.46 GB together), so this manifest records
 what they are precisely enough that a copy can be **verified**, not merely
 obtained.
 
-This file covers **two** snapshots in full; the third, 2026-12-15 (dataset
-v3.0.0, all tables), is in [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md):
+This file covers **three** snapshots in full; the fourth, 2026-12-17 (dataset
+v3.2.0, all tables), is in [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md):
 
 | Snapshot | Builds | Section |
 |---|---|---|
 | **2026-09-02** | dataset v1.0.0 — the deposited, DOI-bearing version | below |
 | **2026-11-10** | dataset v1.1.0 (county table) and v2.0.0 (both tables) | [The 2026-11-10 inputs](#the-2026-11-10-inputs-dataset-v110) |
-| **2026-12-15** | dataset v3.0.0 (all three tables) | [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md) |
+| **2026-12-15** | dataset v3.0.0 and v3.1.0 (all three tables) | [The 2026-12-15 inputs](#the-2026-12-15-inputs-dataset-v300-and-v310) |
+| **2026-12-17** | dataset v3.2.0 (all three tables) | [SOURCE-MANIFEST.md](SOURCE-MANIFEST.md) |
 
 ## Why this file exists
 
@@ -219,3 +220,20 @@ The 2026 exports are listed, because they are. An earlier version of this
 section grouped them with 2021 and 2022 and said none of the three was an input.
 `crashes_2026.csv` is one, and leaving it out of the archive made the archive
 unrestorable — the ingest exits on the missing file before it writes anything.
+
+## The 2026-12-15 inputs (dataset v3.0.0 and v3.1.0)
+
+The Crashes and Parties exports v3.0.0 and v3.1.0 were built from, retrieved from https://data.ca.gov/dataset/ccrs on 2026-12-15, as SOURCE-MANIFEST.md listed them until v3.2.0 (the InjuredWitnessPassengers files are in METHODOLOGY.md under "v3.0.0"):
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `crashes_2023.csv` | 193,738,004 | `f68e0095cf08d6692f21b94d5d9864301bfdf1907ba7426e418ef00e1439087f` |
+| `crashes_2024.csv` | 197,644,298 | `0f084f4bb05cff190e6387fe6aa585cf913c0bbab7f93795dc7f8f110c05b5d1` |
+| `crashes_2025.csv` | 187,562,039 | `220e07a3431f02656dd6fa6adc2b64c4cf44d5ddc9be7b4540486a63306a105d` |
+| `crashes_2026.csv` | 169,010,522 | `d6ed06943cf71fe4e7de90e100fdb1d680158b8bd9cf288a5cfa15878897fce6` |
+| `parties_2023.csv` | 211,658,782 | `a0fdd0783651b5c077c588ec5f3b9e8d3525a13ff3e635fe1105d6ec991d97f4` |
+| `parties_2024.csv` | 217,116,033 | `1e2d385df6ab694eca13de53ee70f057dd61c6699ad1ffe735323fc85ff5facd` |
+| `parties_2025.csv` | 211,278,593 | `547457e9a2fe9011ddb6940233e346220a2c4cbb2f6a5da921c377149ba6ab70` |
+| `parties_2026.csv` | 187,820,731 | `07e816d8f67fd146df644479519eeba94fdba71d1a8f2befe8a241d4df99aecd` |
+
+Total: 1,575,829,002 bytes.

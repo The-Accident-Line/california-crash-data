@@ -11,11 +11,11 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 7,589 | CCRS retrieved 2026-12-15 (person-level columns too) | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, crashes involving an injury or a death, crashes in each year, and a coordinate. |
-| `data/california-junctions-under-10.csv` | 83,859 | CCRS retrieved 2026-12-15 (person-level columns too) | Junctions with 1 to 9 reported crashes, not ranked, the same columns and the same location check as the junction table, from the same places: cities and unincorporated areas statewide. A junction outside any city has city `Unincorporated` and its county. |
-| `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-12-15 (`acs_*` columns: Census ACS 2020-2024 5-year, retrieved 2026-12-13) | One row per county per year. Crashes, killed, injured, pedestrian, bicycle and motorcycle involvement, and crashes involving an injury or a death; then sixteen U.S. Census Bureau commuting and household columns, one estimate per county repeated on each year's row. |
+| `data/california-junctions.csv` | 7,589 | CCRS retrieved 2026-12-17 (person-level columns too) | One row per road pairing, per city, or per county outside any city. Crashes, killed, injured, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, crashes involving an injury or a death, crashes in each year, and a coordinate. |
+| `data/california-junctions-under-10.csv` | 83,859 | CCRS retrieved 2026-12-17 (person-level columns too) | Junctions with 1 to 9 reported crashes, not ranked, the same columns and the same location check as the junction table, from the same places: cities and unincorporated areas statewide. A junction outside any city has city `Unincorporated` and its county. |
+| `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-12-17 (`acs_*` columns: Census ACS 2020-2024 5-year, retrieved 2026-12-13) | One row per county per year. Crashes, killed, injured, pedestrian, bicycle and motorcycle involvement, and crashes involving an injury or a death; then sixteen U.S. Census Bureau commuting and household columns, one estimate per county repeated on each year's row. |
 
-**v3.2.0 adds each junction's crashes by year to both junction files: `crashes_2023`, `crashes_2024` and `crashes_2025`.** They split `crashes` by the year of the CCRS Crashes file each crash was read from and add up to it in every row. They are computed from the same 2026-12-15 CCRS files as v3.0.0; no row is added or removed, every v3.1.0 value is unchanged, and the county table is byte-identical to v3.1.0. See [CHANGELOG.md](CHANGELOG.md) and [DATA-DICTIONARY.md](DATA-DICTIONARY.md).
+**v3.2.0 adds each junction's crashes by year to both junction files: `crashes_2023`, `crashes_2024` and `crashes_2025`.** They split `crashes` by the year of the CCRS Crashes file each crash was read from and add up to it in every row. All three tables are rebuilt on the CCRS files the State re-published, retrieved 2026-12-17: no row is added or removed and no junction moves; two junction crash counts and one under-10 count go up by one, and 23 county-table cells change by a few crashes. See [CHANGELOG.md](CHANGELOG.md) and [DATA-DICTIONARY.md](DATA-DICTIONARY.md).
 
 **v3.1.0 adds one column to every table: `injury_or_fatal_crashes`,** crashes involving an injury or a death (`NumberInjured` or `NumberKilled` greater than 0). It counts crashes, as `fatal_crashes` does. It is computed from the same 2026-12-15 CCRS files as v3.0.0; no row is added or removed and every v3.0.0 value is unchanged. See [CHANGELOG.md](CHANGELOG.md) and [DATA-DICTIONARY.md](DATA-DICTIONARY.md).
 
@@ -139,9 +139,10 @@ The human-facing pages built from the same data are at
 
 ## Provenance of this copy
 
-All three files were regenerated from their sources for v3.0.0, from the CCRS
-files retrieved 2026-12-15 (SOURCE-MANIFEST.md), by the pipeline in
-PIPELINE.md and `research/e0/` in the website repository. Its writer refuses if
+All three files were regenerated from their sources for v3.2.0, from the CCRS
+files retrieved 2026-12-17 (SOURCE-MANIFEST.md), by the v3.0.0 pipeline in
+PIPELINE.md (`research/e0/` and `research/dataset-releases/v3.2.0-refresh/` in
+the website repository). Its writer refuses if
 any junction published in v2.9.0 changes its location or the check that
 confirmed it, and every row reproduces its counts from the CCRS files. The
 `acs_*` columns of `data/california-crash-data.csv` are carried unchanged from

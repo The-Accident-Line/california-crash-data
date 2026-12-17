@@ -3,14 +3,23 @@
 
 The commands that built this release, in the order they ran, and the steps of the usual pipeline that did not run for it. Each script is named with the commit of the site repository it ran from.
 
-v3.2.0 adds three columns to california-junctions.csv and california-junctions-under-10.csv: crashes_2023, crashes_2024 and crashes_2025, each junction's crashes split by the year of the CCRS Crashes file each crash was read from (Nick, 2026-12-17: "I told you to put them in the published dataset"). They are the per-year figures the site's intersection tables show. They are computed from the same CCRS Crashes files v3.0.0 was built from (retrieved 2026-12-15, SHA-256 in SOURCE-MANIFEST.md). No row is added or removed and no v3.1.0 value changes: research/dataset-releases/diff-v320.mjs compares every cell of the three v3.1.0 files with the new ones and checks that each row's years add up to its crashes. scripts/add-junction-modes.mjs refuses to write unless every junction in both files reproduces its published crashes and killed from these files and its years add up to its crashes. The county table is not rewritten: the ingest ran under --release and wrote california-crash-data.csv byte for byte as v3.1.0 deposited it. No geocoder ran.
+v3.2.0 adds three columns to california-junctions.csv and california-junctions-under-10.csv: crashes_2023, crashes_2024 and crashes_2025, each junction's crashes split by the year of the CCRS Crashes file each crash was read from (Nick, 2026-12-17: "I told you to put them in the published dataset"). It also rebuilds all three tables on the CCRS files the State re-published and this release downloaded on 2026-12-17 (Nick, 2026-12-17: "I thought we downloaded the updated data"; SHA-256 in SOURCE-MANIFEST.md; archived and restore-checked, research/dataset-releases/v3.2.0-refresh/README.md). The v3.0.0 pipeline ran unchanged on the new files: every junction published in v2.9.0 is carried at its published coordinate; pairings not published were judged again by geocode-wide.mjs (G2, --no-google) from the v3.0.0 Census cache, and the one pairing new to the cache took one Census call (rejected). No row is added or removed in any table and no junction's location changes: research/dataset-releases/diff-v320.mjs --refresh matches every row by key and lists every changed cell (two junction crash counts, one under-10 crash count, 23 county cells). scripts/add-junction-modes.mjs refuses to write unless every junction in both files reproduces its crashes and killed from these files and its years add up to its crashes.
 
 | # | Command | Ran | Script commit |
 |---|---|---|---|
-| 1 | `node --max-old-space-size=6144 scripts/add-junction-modes.mjs /home/user/ccrs/2026-12-15` | yes | `36bc49766` |
-| 2 | `node --max-old-space-size=6144 scripts/add-junction-modes.mjs /home/user/ccrs/2026-12-15 --file src/data/junctions-under-10.json` | yes | `36bc49766` |
-| 3 | `node scripts/ingest-crash-data.mjs /home/user/ccrs/2026-12-15 --release 3.2.0` | yes | `36bc49766` |
-| 4 | `node scripts/build-junctions-csv.mjs --release 3.2.0` | yes | `36bc49766` |
-| 5 | `node research/dataset-releases/diff-v320.mjs <v3.1.0 data dir> public/data research/dataset-releases/diff-v3.1.0-to-v3.2.0.json` | yes | `36bc49766` |
-| 6 | `npm run build` | yes | `36bc49766` |
-| 7 | `node scripts/build-methodology-report.mjs` | yes | `36bc49766` |
+| 1 | `node --max-old-space-size=8192 scripts/crash-qualifying-cities.mjs /home/user/ccrs/2026-12-17 <cities-file>` | yes | `4901bc936` |
+| 2 | `node --max-old-space-size=8192 scripts/crash-pairings-extract.mjs /home/user/ccrs/2026-12-17 <cities-file> <new-all.json> 1000000000 1 --rule=corrected --coverage=all` | yes | `4901bc936` |
+| 3 | `node research/e0/build-cache.mjs --no-google <new-all.json> <cache-prior.json> <new-ccrs-worklist.json> <v3.0.0 cache-all.json>` | yes | `4901bc936` |
+| 4 | `node research/e0/classify.mjs <new-ccrs-worklist.json> <v3.0.0 cache-all.json> <old-all.json> <lookup-worklist.json> <classes.json> --no-google` | yes | `4901bc936` |
+| 5 | `node research/tech60-phase6/geocode-wide.mjs <lookup-worklist.json> <lookup-geocoded.json> --no-google` | yes | `4901bc936` |
+| 6 | `node research/tech60-phase6/geocode-wide.mjs <replay-worklist.json> <replay-geocoded.json> --no-google --cache=<cache-all.json>` | yes | `4901bc936` |
+| 7 | `research/e0/build-v300.sh steps (build-draft.mjs, add-junction-modes.mjs and add-junction-person-modes.mjs on both drafts)` | yes | `4901bc936` |
+| 8 | `node research/e0/write-site-files.mjs <e-dir> --no-google` | yes | `4901bc936` |
+| 9 | `node --max-old-space-size=8000 scripts/add-junction-modes.mjs /home/user/ccrs/2026-12-17` | yes | `4901bc936` |
+| 10 | `node --max-old-space-size=8000 scripts/add-junction-modes.mjs /home/user/ccrs/2026-12-17 --file src/data/junctions-under-10.json` | yes | `4901bc936` |
+| 11 | `node research/dataset-releases/v3.2.0-refresh/restamp-meta.mjs <staged under-10 file>` | yes | `4901bc936` |
+| 12 | `node scripts/ingest-crash-data.mjs /home/user/ccrs/2026-12-17 --release 3.2.0` | yes | `4901bc936` |
+| 13 | `node scripts/build-junctions-csv.mjs --release 3.2.0` | yes | `4901bc936` |
+| 14 | `node research/dataset-releases/diff-v320.mjs <v3.1.0 data dir> public/data research/dataset-releases/diff-v3.1.0-to-v3.2.0.json --refresh` | yes | `4901bc936` |
+| 15 | `npm run build` | yes | `4901bc936` |
+| 16 | `node scripts/build-methodology-report.mjs` | yes | `4901bc936` |
