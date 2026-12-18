@@ -84,7 +84,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v3.2.0. Zenodo. https://doi.org/10.5281/zenodo.25323386
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v4.0.0. Zenodo. https://doi.org/10.5281/zenodo.25399283
 
 | | DOI |
 |---|---|
@@ -107,6 +107,7 @@ To pin the exact version you used:
 | v3.0.0 | [10.5281/zenodo.25229413](https://doi.org/10.5281/zenodo.25229413) |
 | v3.1.0 | [10.5281/zenodo.25248746](https://doi.org/10.5281/zenodo.25248746) |
 | v3.2.0 | [10.5281/zenodo.25323386](https://doi.org/10.5281/zenodo.25323386) |
+| v4.0.0 | [10.5281/zenodo.25399283](https://doi.org/10.5281/zenodo.25399283) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
@@ -159,4 +160,6 @@ e0faf6da68d27e11214287bfbff0ab6179e7be28, not by a tag. v3.1.0 is published
 the same way, as a new version of the v3.0.0 record, and is identified by its
 release commit, 92fe8f64f4818d75b39512eea676d085150b8a7e. v3.2.0 is published
 the same way, as a new version of the v3.1.0 record, and is identified by its
-release commit, ce55492c4eaf3356e68979b41795f9006017b631.
+release commit, ce55492c4eaf3356e68979b41795f9006017b631. v4.0.0 is published
+the same way, as a new version of the v3.2.0 record, and is identified by its
+release commit, df7023def6448bb4c8144047064a8d5ff5cf2e0c.
