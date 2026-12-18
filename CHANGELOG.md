@@ -1,7 +1,9 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v3.2.0 is current. It is v3.1.0 with three columns added to both junction
+v4.0.0 is current. It is v3.2.0 with the rows that name one corner merged in
+both junction files, on the same 2026-12-17 CCRS files; the county table does
+not change. v3.2.0 was v3.1.0 with three columns added to both junction
 files, `crashes_2023`, `crashes_2024` and `crashes_2025` (each junction's
 crashes split by year), and all three tables rebuilt on the CCRS files the
 State re-published and this release retrieved on 2026-12-17. v3.0.0 rebuilt
@@ -9,6 +11,42 @@ all three tables on the files retrieved 2026-12-15: the 7,589-row junction table
 83,859-row under-10 file and the 174-row county table, whose `acs_*` columns
 are as v2.7.0 built them. A version may rebuild one table and not the other --
 check each file's own header.
+
+## 4.0.0 — 2026-12-18
+
+Rows that name one corner are merged, in both junction
+tables. Two rows are one corner when they are in the same city and county, at
+the same published point, and name the same two roads once one leading N, S, E
+or W is set aside (`W Jackson St` and `Jackson St`); a road whose name is a
+letter (`E St`) keeps its letter. Rows whose directions differ (`W` and `E`)
+are merged too, because the point is the same. Rows in two different cities
+are not merged, even at one point. A merged row keeps the name, city, point,
+`agreementM` and second source of its row with the most crashes, and every
+count column is summed: a CCRS crash carries one road pair, so no crash is in
+two rows.
+
+Before merging, each group was checked against the CCRS reports' own
+coordinates: a group is not merged when two of its rows each carry 3 or more
+report coordinates whose medians are more than 150 m apart. The check blocked
+0 of 2,789 groups. 5 groups were merged with a row that has no report
+coordinate, on the published point alone.
+
+The result is **274 more ranked junctions**: california-junctions.csv goes from
+7,589 to 7,863 rows. 338 corners reach 10 crashes once their rows are merged
+and move up from the under-10 file, and 64 ranked rows are merged into another
+ranked row. california-junctions-under-10.csv goes from 83,859 to 80,413 rows.
+In all, 3,172 rows are merged into 2,789. No crash is added or removed: the
+source files are v3.2.0's, the CCRS capture of 2026-12-17. The county table
+does not change.
+
+Ranks move, and rows leave both files, so this is a major version.
+**california-junctions-v3-to-v4.csv** lists every v3.2.0 row of both files
+with the v4.0.0 row it became, its crashes, and its rank and county rank in
+each version. Every derived column (modes, people, injury-or-fatal, the three
+year columns) was recomputed from the raw CCRS files for the merged rows and
+reproduces the summed values exactly. The rule, the guard and the hand check:
+`research/bl38-merge-proposal.md` §§ 7, 12 and 14; the build:
+`research/dataset-releases/v4.0.0-pipeline.json`.
 
 ## 3.2.0 — 2026-12-17: each junction's crashes by year, on the 2026-12-17 files
 

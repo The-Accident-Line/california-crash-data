@@ -107,7 +107,7 @@ ranking, and not FARS counts.
 
 **Every crash was checked.** The build stops unless every junction reproduces
 its published `crashes`, `killed`, `injured`, `pedestrian_crashes` and
-`bicycle_crashes`, and unless, in every one of the 141,469 crashes at the 7,589
+`bicycle_crashes`, and unless, in every one of the 146,595 crashes at the 7,863
 junctions, the person file's deaths equal the crash file's `NumberKilled`. They
 are equal in every crash.
 
@@ -162,9 +162,10 @@ including the v2.5.0 pedestrian and cyclist counts, each reproduced from the
 State's files before it was written.
 
 A count this small is too noisy to rank: read the next section and the website
-methodology's "How precise the counts are" before comparing two rows. One
-corner can appear under more than one spelling, sometimes once in each
-junction file, and the dataset does not merge them.
+methodology's "How precise the counts are" before comparing two rows. From
+v4.0.0, rows in one city at the same published point whose road names differ
+only by a leading compass direction are one row, in either junction file
+("Rows that name one corner", below).
 
 ## Census commuting and household columns (v2.7.0)
 
@@ -282,6 +283,38 @@ name, so they are not listed twice.
 Where the crash reports name one corner two ways, by a second spelling or
 because a road changes its name there, the table counts the corner under one
 pairing only, and the crashes filed under the other name are not in that row.
+v4.0.0 merges one such case, a leading compass direction ("Rows that name one
+corner", below); other differences still split a corner.
+
+### Rows that name one corner (v4.0.0)
+
+Two rows of either junction file are one corner when they are in the same city
+and county, at the same published point, and name the same two roads once one
+leading N, S, E or W is set aside. A road whose name is a letter (`E St`) keeps
+its letter. Rows whose directions differ (`W` and `E`) are merged too, because
+the point is the same. Rows in two cities are not merged, even at one point:
+a city line can run through a corner, and the city column is the report's.
+
+A merged row keeps the name, city, point, `agreementM` and second source of its
+row with the most crashes (ties: most killed, then most injured), and every
+count column is summed. A CCRS crash carries one road pair, so no crash is in
+two rows. The derived columns (modes, people, injury-or-fatal, the year
+columns) were recomputed from the raw CCRS files for each merged row and equal
+the sums; deaths reconcile crash by crash.
+
+Before merging, each group was checked against the CCRS reports' own
+coordinates. A group is not merged when two of its rows each carry 3 or more
+report coordinates and their medians are more than 150 metres apart; a row with
+no coordinate never blocks a merge. The check blocked 0 of 2,789 groups. 5
+groups were merged with a row that has no report coordinate, on the published
+point alone. A hand check of five samples of the merged groups against the raw
+CCRS records found no wrong merge.
+
+3,172 rows are merged into 2,789. The junction table grows from 7,589 to 7,863
+rows: 338 corners reach 10 crashes once their rows are merged, and 64 ranked
+rows are merged into another ranked row. The under-10 file goes from 83,859 to
+80,413 rows. `data/california-junctions-v3-to-v4.csv` lists every v3.2.0 row of
+both files, the v4.0.0 row it became, and both ranks.
 
 Some crash records carry mistyped coordinates, such as a point moved by exactly
 a tenth of a degree, so a junction's count follows the road names on the
