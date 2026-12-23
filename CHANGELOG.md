@@ -1,9 +1,10 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v4.0.0 is current. It is v3.2.0 with the rows that name one corner merged in
-both junction files, on the same 2026-12-17 CCRS files; the county table does
-not change. v3.2.0 was v3.1.0 with three columns added to both junction
+v4.1.0 is current. It is v4.0.0 with more junctions confirmed, on the same
+2026-12-17 CCRS files, and one column added to both junction files; the county
+table does not change. v4.0.0 was v3.2.0 with the rows that name one corner
+merged in both junction files, on the same CCRS files. v3.2.0 was v3.1.0 with three columns added to both junction
 files, `crashes_2023`, `crashes_2024` and `crashes_2025` (each junction's
 crashes split by year), and all three tables rebuilt on the CCRS files the
 State re-published and this release retrieved on 2026-12-17. v3.0.0 rebuilt
@@ -11,6 +12,80 @@ all three tables on the files retrieved 2026-12-15: the 7,589-row junction table
 83,859-row under-10 file and the 174-row county table, whose `acs_*` columns
 are as v2.7.0 built them. A version may rebuild one table and not the other --
 check each file's own header.
+
+## 4.1.0 — 2026-12-23: more junctions confirmed, in San Jose and where the State gives no coordinate
+
+No published junction moves, changes its name or leaves. Two changes are made
+in this one version, and each is counted apart. The source files are v4.0.0's,
+the CCRS capture of 2026-12-17. The county table does not change. The floor,
+the Census check and the 50 m rule are as before, and Google was not asked.
+
+| | v4.0.0 | Change 1, San Jose | Change 2, OpenStreetMap | v4.1.0 |
+|---|---|---|---|---|
+| `california-junctions.csv` | 7,863 | +3 | +795 | 8,661 |
+| `california-junctions-under-10.csv` | 80,413 | +464 | 0 | 80,877 |
+
+**Change 1. San Jose police coordinates are read in the format they were
+written in.** Most San Jose police reports write degrees, minutes and seconds
+into a field the rest of CCRS fills with decimal degrees. Read as decimals they
+land about 33 km away, so most San Jose pairings failed the 50 m rule. The
+digits of some reports can be read two ways. Only a report whose digits give
+one place inside San Jose lends its coordinate, because a reading chosen by a
+corner cannot then confirm that corner. Junctions in the parts of the city
+where the digits read two ways are therefore confirmed less often. 483 more
+pairings pass and none is lost. Six published San Jose junctions, all in the
+under-10 file, gain the crashes of another spelling of the same corner, by
+v4.0.0's merge rule:
+
+| Junction | Crashes in v4.0.0 | In v4.1.0 | Spelling added (crashes) |
+|---|---|---|---|
+| E San Carlos St & S 3RD St | 5 | 7 | 3RD St & San Carlos St (2) |
+| Coleman Av & Taylor St | 4 | 8 | Coleman Av & W Taylor St (4) |
+| Forest Av & Monroe St | 3 | 6 | Forest Av & N Monroe St (3) |
+| Hedding St & Monroe St | 1 | 2 | N Monroe St & W Hedding St (1) |
+| 19TH St & Julian St | 1 | 3 | E Julian St & N 19TH St (2) |
+| Floyd St & S Almaden Av | 1 | 5 | Almaden Av & Floyd St (4) |
+
+**Change 2. Junctions the State's files give no coordinate for are checked
+against OpenStreetMap.** Some pairings with 10 or more crashes have no
+coordinate on any crash report, so nothing could confirm the Census point. They
+are now checked against OpenStreetMap. The two roads must meet at one place on
+that map, inside the city the reports name, within 50 m of the Census point.
+Many of OpenStreetMap's California streets began as a copy of Census street
+files, so a junction no one has edited since that copy fails: it is not a
+second source. 805 pairings passed and 795 rows are added. Two of the pairings
+name one corner and are one row (Oakland: Broadway & Grand Av (12) + Broadway & W Grand Av (12)).
+**The latitude and longitude are the Census point. No OpenStreetMap coordinate
+or other OpenStreetMap value is in any file.** Street map used for the check:
+© OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright.
+
+**A new last column, `second_source`, in both junction files.** It says what
+each location was checked against, so the rows of change 2 can be told apart:
+`ccrs`, `google`, `openstreetmap` or `ccrs_riverside`. DATA-DICTIONARY.md
+defines each.
+
+**Passed and not listed.** Nine pairings that passed name a corner the
+files already list under another name. Their crashes are not added to that row.
+v4.0.0's merge rule covers two of them. Merging those would rename a published row
+(Redding) or take one out of the under-10 file (Claremont), which is a major
+version. The other seven are outside that rule: the roads differ by more than a
+leading N, S, E or W. All nine are left for a major version to settle:
+
+| Place | Pairing held | Crashes | The corner is listed as (crashes) |
+|---|---|---|---|
+| Sacramento | La Mancha Way & Mack Rd | 22 | Mack Rd & Valley Hi Dr (41) |
+| Sacramento | Arden Way & Blumenfeld Dr | 15 | Arden Way & Harvard St (15), new in this version |
+| Rancho Cucamonga | Archibald Av & Base Line Rd | 15 | Archibald Av & Baseline Rd (15) |
+| Redding | E Cypress Avenue & Hilltop Drive | 14 | Cypress Ave & Hilltop Drive (10) |
+| Sacramento | Franklin Blvd & Sutterville Rd | 12 | 12TH Ave & Franklin Blvd (12) |
+| Madera | Tozer St & Yosemite Av | 11 | Tozer St & Yosemite Av E (16), new in this version |
+| Claremont | Foothill Bl & Mountain Av | 10 | Foothill Bl & N Mountain Ave (1), in the under-10 file |
+| Downey | Florence Av & Vultee Av | 10 | Arrington Av & Florence Av (10), new in this version |
+| Rancho Cucamonga | Baseline Rd & Carnelian St | 10 | Base Line Rd & Carnelian St (13), new in this version |
+
+The build, its counts and the list of what was left out:
+`research/dataset-releases/v4.1.0/` and
+`research/county-search/second-source-2026-12-23/` in the website repository.
 
 ## 4.0.0 — 2026-12-18
 

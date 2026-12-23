@@ -242,18 +242,20 @@ of Riverside is published this way. The list, with the evidence for each
 junction, is `research/riverside-exception/exception-list.json` in the website
 repository.
 
-With the exception, the junction table's 11,382 checked pairings break down
-as 7,589 published; 1,436 with no location from Census; 825 with an echoed
-address that did not match; 594 with two sources more than 50 metres apart;
-891 with no coordinate on the crash records; 36 matched in another county;
-9 the same corner as a junction already in the table; and 2 held back in
-v3.0.0 where the State spells one road two ways (Corona, "Py" and "Pkwy").
+With the exception, the junction table's 11,383 checked pairings break down
+as 7,591 confirmed by the crash records or by Google's version 1 check;
+796 confirmed by OpenStreetMap (v4.1.0, below); 1,436 with no location from
+Census; 810 with an echoed address that did not match; 592 with two sources
+more than 50 metres apart; 102 with no second source; 36 matched in another
+county; 18 the same corner as a junction already in the table; and 2 held back
+in v3.0.0 where the State spells one road two ways (Corona, "Py" and "Pkwy").
 
 In v2.0.0, every pairing not already published in v1 was checked under one rule:
 the second source is the coordinate on the crash records themselves, and Google's
 geocoder was not called. Junctions carried over from v1 keep v1's confirmation,
 which used Google's geocoder where the crash records had no coordinate and as a
-tie-breaker. CHANGELOG.md has the counts.
+tie-breaker. CHANGELOG.md has the counts. From v4.1.0 a pairing with no
+coordinate on the crash records can be confirmed by OpenStreetMap (below).
 
 From v2.0.0 to v2.1.1, only the 50 pairings with the most crashes in each city
 were checked. v2.2.0 removed that cap. The pairings it had kept out were checked
@@ -319,6 +321,42 @@ both files, the v4.0.0 row it became, and both ranks.
 Some crash records carry mistyped coordinates, such as a point moved by exactly
 a tenth of a degree, so a junction's count follows the road names on the
 reports, not where each record's coordinates fall.
+
+### Two more ways to confirm a junction (v4.1.0)
+
+**San Jose police coordinates.** Most San Jose police reports write degrees,
+minutes and seconds into a field the rest of CCRS fills with decimal degrees.
+Up to v4.0.0 they were read as decimals and landed about 33 km away, so most
+San Jose pairings failed the 50 metre rule. v4.1.0 reads them in the format
+they were written in. The digits of some reports can be read two ways. Only a
+report whose digits give one place inside the rectangle bounding San Jose lends
+its coordinate; the others lend none, because a reading chosen by a corner
+cannot then confirm that corner. Junctions in the parts of the city where the
+digits read two ways are confirmed less often. 483 more pairings pass: 3 new
+rows in the junction table, 464 in the under-10 file, and the rest spellings of
+a corner merged by the v4.0.0 rule.
+
+**Pairings with no coordinate in the State's files.** A pairing with 10 or more
+crashes and no coordinate on any crash report had nothing to confirm its Census
+point, and up to v4.0.0 it was not published. v4.1.0 checks it against
+OpenStreetMap. The Census match must name the city and both roads, as for any
+other junction. On OpenStreetMap the two roads must meet at one place inside
+the city's boundary, within 50 metres of the Census point. Many of
+OpenStreetMap's California streets were first copied from the Census Bureau's
+TIGER street files, the source the Census geocoder also reads, so a junction
+whose point no one has edited since that import is not independent and fails.
+805 pairings passed and 795 rows were added.
+
+The published point is the Census point. No OpenStreetMap coordinate, and no
+other OpenStreetMap value, is in any file; `second_source` is `openstreetmap`
+on the rows that rest on this check. Street map used:
+© OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright.
+
+Nine pairings that passed name a corner the files already list under another
+name. Their crashes are not added to that row. CHANGELOG.md lists each.
+
+The under-10 file is still confirmed by the crash records' own coordinates
+alone.
 
 Every published junction has at least 10 crashes over 2023-2025.
 

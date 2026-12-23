@@ -1,10 +1,10 @@
 # Data dictionary
 
-Three tables. All are UTF-8 CSV with a leading comment block; lines beginning
+Three tables and one crosswalk. All are UTF-8 CSV with a leading comment block; lines beginning
 `#` are commentary and are not data. The column header is the first
 non-comment line.
 
-## `data/california-junctions.csv` — 7,589 rows
+## `data/california-junctions.csv` — 8,661 rows
 
 One row per road pairing, per city, or per county for a pairing outside any city (v2.3.0).
 
@@ -31,25 +31,35 @@ One row per road pairing, per city, or per county for a pairing outside any city
 | `crashes_2023` | integer | Of `crashes`, the records read from the CCRS Crashes file for 2023. Added in v3.2.0. |
 | `crashes_2024` | integer | The same, for 2024. Added in v3.2.0. |
 | `crashes_2025` | integer | The same, for 2025, which is provisional. The three year columns add up to `crashes`. Added in v3.2.0. |
-| `latitude` | decimal | Approximate coordinate for the junction. |
-| `longitude` | decimal | Approximate coordinate for the junction. |
+| `latitude` | decimal | Approximate coordinate for the junction, from the US Census geocoder. |
+| `longitude` | decimal | Approximate coordinate for the junction, from the US Census geocoder. |
+| `second_source` | text | What the Census location was checked against. `ccrs`: the crash records' own coordinates. `google`: Google's geocoder, checked for version 1. `openstreetmap`: OpenStreetMap's street map, for a pairing whose crash records carry no coordinate; no OpenStreetMap value is in the file. `ccrs_riverside`: the crash records' point is more than 50 metres away, and the row is published under the named Riverside exception (METHODOLOGY.md). Added in v4.1.0. |
 
 Freeway and ramp pairings are excluded by design.
 
-## `data/california-junctions-under-10.csv` — 83,859 rows
+## `data/california-junctions-under-10.csv` — 80,877 rows
 
 Added in v2.6.0; extended in v2.9.0 to the same places as the junction
 table. One row per road pairing, per city, or per county for a pairing outside
 any city, for a pairing with 1 to 9 reported crashes in
-2023-2025 that passed the same location check as the junction table. Not
+2023-2025 whose location the crash records' own coordinates confirmed. Not
 ranked: rows are ordered by county, city and road names.
 
 The columns, their order and their definitions are those of
-`data/california-junctions.csv` above, with `crashes` between 1 and 9.
+`data/california-junctions.csv` above, with `crashes` between 1 and 9 and
+`second_source` always `ccrs`.
 `city` is `Unincorporated` for a junction outside any city, as in that table;
 the `county` column places it, and no community name is given. Through v2.8.0
 the file held only the 193 cities the dataset read before v2.3.0, and no row
 was outside a city.
+
+## `data/california-junctions-v3-to-v4.csv` — 91,448 rows
+
+Added in v4.0.0 and unchanged since. Every v3.2.0 row of both junction files,
+with the v4.0.0 row it became, its crashes, and its rank and county rank in
+v3.2.0 and in v4.0.0. The file's own header defines its columns. v4.1.0 removes
+and renames no row, so a v4.0.0 name in this file is in v4.1.0 too; the ranks
+are v4.0.0's.
 
 ## `data/california-crash-data.csv` — 174 rows
 
