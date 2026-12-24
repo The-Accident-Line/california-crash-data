@@ -1,7 +1,7 @@
 {
   "title": "California crash data: surface-street junctions and county totals, 2023-2025",
   "upload_type": "dataset",
-  "description": "<p>Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS); a separate, unranked list of junctions with 1 to 9 reported crashes from the same places, cities and unincorporated areas statewide; and statewide crash totals by county and year, for 2023 to 2025. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.</p><p>Data availability: the concept DOI 10.5281/zenodo.22669152 always resolves to the newest version, and each version has its own DOI. The compilation is published under CC BY 4.0; attribute it to The Accident Line. The underlying CCRS records are public domain as published by the State. Some locations were checked against OpenStreetMap; no OpenStreetMap data is in the files (© OpenStreetMap contributors, ODbL 1.0, <a href=\"https://www.openstreetmap.org/copyright\">https://www.openstreetmap.org/copyright</a>). Method and limitations: <a href=\"https://theaccidentline.com/california-crash-data/methodology/\">https://theaccidentline.com/california-crash-data/methodology/</a>. Code, changelog and release history: <a href=\"https://github.com/The-Accident-Line/california-crash-data\">https://github.com/The-Accident-Line/california-crash-data</a>.</p>",
+  "description": "<p>Surface-street road pairings across California ranked by crashes reported to the California Crash Reporting System (CCRS); a separate, unranked list of junctions with 1 to 9 reported crashes from the same places, cities and unincorporated areas statewide; and statewide crash totals by county and year, for 2023 to 2025. The two junction files also give each junction's crashes in each year from 2016. Compiled from public-domain CCRS exports published by the California Highway Patrol. No figure is modelled, estimated or imputed: every number is a count of rows or a sum of a column in the source files. Freeway and ramp pairings are excluded by design.</p><p>Data availability: the concept DOI 10.5281/zenodo.22669152 always resolves to the newest version, and each version has its own DOI. The compilation is published under CC BY 4.0; attribute it to The Accident Line. The underlying CCRS records are public domain as published by the State. Some locations were checked against OpenStreetMap; no OpenStreetMap data is in the files (© OpenStreetMap contributors, ODbL 1.0, <a href=\"https://www.openstreetmap.org/copyright\">https://www.openstreetmap.org/copyright</a>). Method and limitations: <a href=\"https://theaccidentline.com/california-crash-data/methodology/\">https://theaccidentline.com/california-crash-data/methodology/</a>. Code, changelog and release history: <a href=\"https://github.com/The-Accident-Line/california-crash-data\">https://github.com/The-Accident-Line/california-crash-data</a>.</p>",
   "creators": [
     {
       "name": "The Accident Line",
@@ -10,7 +10,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "language": "eng",
   "keywords": [
     "California",
@@ -61,6 +61,11 @@
     },
     {
       "identifier": "https://theaccidentline.com/data/california-crash-data.csv",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://theaccidentline.com/data/california-junctions-older-names.csv",
       "relation": "hasPart",
       "scheme": "url"
     },

@@ -27,7 +27,9 @@ needs no account, no key and no form.
   Parties hashes in SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under
   "v3.0.0", below); **2026-12-17 for every table and column from v3.2.0**
   (the State re-published all twelve files; Crashes and Parties hashes in
-  SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under "v3.2.0", below)
+  SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under "v3.2.0", below).
+  v5.0.0 reads the same files, and for the junction files' columns for 2016 to 2022
+  the State's files of those years, retrieved 2026-12-22 (hashes under "v5.0.0", below)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
 The table below lists the 2026-09-02 files. Files used, as downloaded — byte counts, SHA-256 hashes and the portal
@@ -52,12 +54,18 @@ in the files above. No figure is estimated, imputed or interpolated.
 
 - **A crash** — one record in the CCRS Crashes file. Rows flagged `IsDeleted`
   are excluded.
-- **People killed** — sum of `NumberKilled` over those records.
-- **People injured** — sum of `NumberInjured` over those records.
+- **People killed** and **people injured** — sums of `NumberKilled` and
+  `NumberInjured` over those records. From v5.0.0, where a record counts nobody
+  killed or injured and the report lists a person with an injury, the people it
+  lists are counted. A count below zero adds nobody.
+- **Seriously injured** — people the report lists with `ExtentOfInjuryCode`
+  `SuspectSerious` or `SevereInactive`.
 - **Pedestrian-involved** — crashes where `MotorVehicleInvolvedWith` is
-  `B - Pedestrian`, the crash-level field on the CHP report.
+  `B - Pedestrian`, the crash-level field on the CHP report, or, from v5.0.0,
+  whose report lists a pedestrian among the parties or the people injured.
 - **Bicycle-involved** — crashes where `MotorVehicleInvolvedWith` is
-  `G - Bicycle`.
+  `G - Bicycle`, or, from v5.0.0, whose report lists a bicyclist, a bicycle or an
+  electric bicycle among the parties or the people injured.
 - **Motorcycle-involved** — crashes with at least one party in the CCRS Parties
   file whose `Vehicle1TypeDesc` is exactly "Motorcycle". Motor-driven cycles
   and scooters of 15hp or less are a separate CCRS category and are not
@@ -84,7 +92,8 @@ cyclists, 2023-2025:
 - **Deaths and injuries in pedestrian or bicycle crashes**
   (`killed_in_pedestrian_crashes`, `injured_in_pedestrian_crashes`,
   `killed_in_bicycle_crashes`, `injured_in_bicycle_crashes`): `NumberKilled`
-  and `NumberInjured` summed over the pairing's crashes flagged `B` or `G`.
+  and `NumberInjured`, as defined above, summed over the junction's pedestrian or
+  bicycle crashes.
   This counts everyone killed or injured in those crashes, not only
   pedestrians or cyclists. It is not the number of pedestrians or cyclists
   killed or injured.
@@ -97,33 +106,22 @@ cyclists, 2023-2025:
   non-blank code. The CCRS layout lists four values; the files also carry
   three it does not list (`ComplaintOfPainInactive`, `OtherVisibleInactive`,
   `SevereInactive`), counted as injured. The crash file's `NumberInjured` is
-  the report's own count, not a tally of these codes; where the two disagree
-  the crash is listed, not adjusted.
+  the report's own count, not a tally of these codes. Where the two disagree the
+  report's count stands, with one exception: a report that counts nobody killed or
+  injured, and lists a person with an injury, takes the people it lists.
 
-The two can differ: a death in a pedestrian crash can be a driver's, and a
-pedestrian can be hurt in a crash not flagged as a pedestrian crash. Both are
+The two can differ: a death in a pedestrian crash can be a driver's. Both are
 counts of what the reports record: not adjusted for traffic, not a danger
 ranking, and not FARS counts.
 
-**Every crash was checked.** The build stops unless every junction reproduces
-its published `crashes`, `killed`, `injured`, `pedestrian_crashes` and
-`bicycle_crashes`, and unless, in every one of the 146,595 crashes at the 7,863
-junctions, the person file's deaths equal the crash file's `NumberKilled`. They
-are equal in every crash.
+**Every crash was checked.** All 473,601 crashes at a published junction were
+read against the person file, one by one. The build stops unless every junction
+reproduces its published figures.
 
-**What is left out of the person-level counts, with the reason:**
-
-- 331 repeated person rows in 77 crashes, removed because the crash file shows
-  they are extra (a row is removed only then; two real passengers can share
-  every attribute).
-- 16 crashes whose person rows do not match the crash file. Their person
-  record cannot be read, so they add nothing to the person-level counts, and
-  those counts at their junctions may be too low until the State files the
-  missing person rows.
-- 2 crashes record an injury and have no person rows.
-
-Injuries differ between the two files in 74 crashes; they are listed in the
-build record, not adjusted.
+**A person listed twice.** The person file sometimes lists the same person more
+than once. Where a report lists more people hurt than it counts, a repeated row is
+counted once. The pedestrians and cyclists counted in a crash are never more than
+the people killed or injured in it.
 
 From v3.2.0 the person files are those retrieved on 2026-12-17 with the
 Crashes files (hashes under "v3.2.0", below); for v3.0.0 and v3.1.0, those
@@ -145,19 +143,21 @@ crashes in 2023-2025. They are not ranked, and they are not in any ranked
 table.
 
 A junction in a city passed the same check as a ranked one: the Census echo
-names the city and both roads, and the crash reports' own coordinate is within
-50 metres. A junction outside any city passed the county check instead: the
+names both roads, and it names the city or, where the reports give no coordinate,
+its point is inside the city's boundary. The crash reports' own coordinate is
+within 50 metres or, where they give none, OpenStreetMap shows the two streets
+meeting at one place in the city, within 50 metres of the Census point (from
+v5.0.0). A junction outside any city passed the county check instead: the
 Census match names both roads, falls in the same county as the crash reports,
 and sits within 50 metres of their location.
 
 Since v2.9.0 they come from the same places as the ranked table, cities and
 unincorporated areas alike; v2.6.0 to v2.8.0 held only the 193 cities the
-dataset read before v2.3.0. Pairings whose crash reports carried no map
-coordinate were not checked, so they are not included. The counts of pairings
-left out, by reason, are in the README; no total and no share is given.
+dataset read before v2.3.0. Through v4.1.0, pairings whose crash reports carried
+no map coordinate were not checked, so they were not included.
 
-The two sources agreed to within 12 metres at the median junction, and 38
-metres at nine in ten. The file carries the same columns as the ranked table,
+The two sources agreed to within 12 metres at the median junction, and
+37 metres at nine in ten. The file carries the same columns as the ranked table,
 including the v2.5.0 pedestrian and cyclist counts, each reproduced from the
 State's files before it was written.
 
@@ -165,7 +165,8 @@ A count this small is too noisy to rank: read the next section and the website
 methodology's "How precise the counts are" before comparing two rows. From
 v4.0.0, rows in one city at the same published point whose road names differ
 only by a leading compass direction are one row, in either junction file
-("Rows that name one corner", below).
+("Rows that name one corner", below), and from v5.0.0 more ways of writing one
+corner are ("v5.0.0", below).
 
 ## Census commuting and household columns (v2.7.0)
 
@@ -221,9 +222,11 @@ download anyone can make without an account.
 ## How the junction locations were confirmed (v2.0.0)
 
 The crash records carry the officer's coordinates, but those can be wrong.
-Each junction's location comes from the US Census geocoder and is published only if the address Census
-echoes back names the same city and both roads, and a second, independent source
-agrees within 50 metres. A location no second source confirms is dropped, never
+Most locations come from the US Census Bureau's address service, its geocoder. Each
+of those is published only if the address Census echoes back names the same city and
+both roads, and a second, independent source agrees within 50 metres. In v5.0.0,
+1,946 pairings were placed on the Census Bureau's street map instead, under a
+second rule ("v5.0.0", below). A location no second source confirms is dropped, never
 averaged.
 
 **There is one named exception, in the city of Riverside (v2.8.0).**
@@ -242,13 +245,8 @@ of Riverside is published this way. The list, with the evidence for each
 junction, is `research/riverside-exception/exception-list.json` in the website
 repository.
 
-With the exception, the junction table's 11,383 checked pairings break down
-as 7,591 confirmed by the crash records or by Google's version 1 check;
-796 confirmed by OpenStreetMap (v4.1.0, below); 1,436 with no location from
-Census; 810 with an echoed address that did not match; 592 with two sources
-more than 50 metres apart; 102 with no second source; 36 matched in another
-county; 18 the same corner as a junction already in the table; and 2 held back
-in v3.0.0 where the State spells one road two ways (Corona, "Py" and "Pkwy").
+With the exception, the junction table's 12,797 checked pairings break down as
+7,831 confirmed; 2,399 confirmed against OpenStreetMap; 1,032 rejected, no location found at all; 511 rejected, the returned address did not match; 562 rejected, the two sources disagreed; 134 rejected, no second source available; 36 rejected, outside any city, the match was in another county; 292 rejected, the Census street map did not confirm one corner.
 
 In v2.0.0, every pairing not already published in v1 was checked under one rule:
 the second source is the coordinate on the crash records themselves, and Google's
@@ -277,16 +275,16 @@ because the address it echoed did not match, where the crash records carry a
 coordinate. The rule did not change; the table of written forms the echoed
 address is matched with gained more forms of the same kind (written-out
 ordinals, route and county-road numbers, names written joined or split, and six
-misspellings checked by hand), and where Census had found no location it was
+misspellings read one by one), and where Census had found no location it was
 asked once more, its first answer counting. 131 were published. Seven more
 passed but are the same corner as a junction already in the table under another
 name, so they are not listed twice.
 
 Where the crash reports name one corner two ways, by a second spelling or
-because a road changes its name there, the table counts the corner under one
-pairing only, and the crashes filed under the other name are not in that row.
-v4.0.0 merges one such case, a leading compass direction ("Rows that name one
-corner", below); other differences still split a corner.
+because a road changes its name there, versions up to v3.2.0 counted the corner under
+one pairing only. v4.0.0 merged one such case, a leading compass direction ("Rows that
+name one corner", below). v5.0.0 counts a corner under every name its reports give it
+("v5.0.0", below).
 
 ### Rows that name one corner (v4.0.0)
 
@@ -309,8 +307,8 @@ coordinates. A group is not merged when two of its rows each carry 3 or more
 report coordinates and their medians are more than 150 metres apart; a row with
 no coordinate never blocks a merge. The check blocked 0 of 2,789 groups. 5
 groups were merged with a row that has no report coordinate, on the published
-point alone. A hand check of five samples of the merged groups against the raw
-CCRS records found no wrong merge.
+point alone. Five samples of the merged groups were read against the raw CCRS
+records, and none was a wrong merge.
 
 3,172 rows are merged into 2,789. The junction table grows from 7,589 to 7,863
 rows: 338 corners reach 10 crashes once their rows are merged, and 64 ranked
@@ -352,11 +350,9 @@ other OpenStreetMap value, is in any file; `second_source` is `openstreetmap`
 on the rows that rest on this check. Street map used:
 © OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright.
 
-Nine pairings that passed name a corner the files already list under another
-name. Their crashes are not added to that row. CHANGELOG.md lists each.
-
-The under-10 file is still confirmed by the crash records' own coordinates
-alone.
+Nine pairings that passed named a corner the files already listed under another
+name. v4.1.0 did not add their crashes to that row; v5.0.0 does. CHANGELOG.md lists
+each.
 
 Every published junction has at least 10 crashes over 2023-2025.
 
@@ -366,8 +362,8 @@ connector. A road named Highway with no number is a surface street.
 
 ## How to read a ranking
 
-Read it as a ranking of busy places before you read it as a ranking of dangerous
-ones. Exposure is not in this data: there is no traffic volume, no pedestrian
+Read it as a ranking by the number of crash reports. It does not rank danger, and it
+does not measure traffic. Exposure is not in this data: there is no traffic volume, no pedestrian
 count, no signal inventory. A junction that carries more people will tend to
 record more crashes.
 
@@ -385,6 +381,96 @@ difference.
 - Transportation Injury Mapping System (TIMS)
 - California Secretary of State, California County Codes
 - U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B08301 and B08201 (table-based Summary File)
+
+## v5.0.0: one row for one corner, every year from 2016, and people counted from the report's own list
+
+**One corner, one row.** Police reports write one corner many ways. v5.0.0 counts
+each corner once, under every name its reports give it: 6,331 rows are each made
+from two or more, and 140,064 more reports of 2023 to 2025 are counted at the corner
+they name. `data/california-junctions-older-names.csv` lists each v4.1.0 row that
+changed, the row it is in now, and every other name counted at a corner.
+
+- Two names are one corner when their two streets are alike once a street type or a
+  direction that one of them leaves out is set aside, and they are at one published
+  point, or up to 50 metres apart where the reports' own coordinates put both at one
+  place. They are not joined where those coordinates are more than 150 metres apart, or
+  where the reports point to a second corner with the same names.
+- Two different street types are two streets when the place has both, such as 1st St
+  and 1st Pl. When the Census Bureau's 2024 street file has only one of the two there,
+  rows at one point are joined.
+- Where a street changes its name at a corner, both names had to meet there in that
+  street file.
+- A side of the road, a block or a route number written beside a street's name is not
+  part of the name. A report that gives a street address in place of a street is
+  counted at no corner.
+- One list of spellings covers every year from 2016.
+
+**Corners with ten or more reports, checked a second way.** Earlier versions left out
+many pairings with ten or more crash reports. Often the Census Bureau's address service
+had found nothing, given another place, or named another city, such as the one used for
+mail. Some pairings had not been checked. v5.0.0 checked them against the Census
+Bureau's street map, and 1,946 pairings passed. The rest are still left out.
+To pass, two independent sources must put the corner within 50 metres of the same spot:
+
+- The Census Bureau. Its street map shows the two streets meeting. For
+  760 pairings its address service also gives that corner. For the
+  other 1,186, the service found nothing, gave another place, or wrote a
+  street another way.
+- A second source. For 1,882 pairings it is OpenStreetMap. A point last
+  edited in 2011 or earlier does not count, because it may be a copy of the Census map.
+  For 64 it is the locations on the crash reports, which are the same
+  reports the table counts. At least three reports, from three different days, must be
+  within 50 metres of the corner, and at least two thirds of the reports that give a
+  location within 150 metres.
+
+The pairing must also pass these tests:
+
+- The corner is in the city the reports name, or within 50 metres of its boundary. For a
+  corner outside the cities, the same goes for the county's unincorporated area.
+- The two streets meet at only one place there. Meeting points up to 150 metres apart
+  count as one place, as on a divided road. Where nearly all the reports give one street
+  type, only streets of that type count.
+- Where three or more reports give a location, at least half of them, and their middle
+  point, are within 150 metres of the corner. With fewer, this test cannot be made.
+
+The published point comes from the Census Bureau's street map. Junctions with 1 to 9
+crashes were not checked this way.
+
+**Rows taken out.** 541 rows of v4.1.0 are gone: rows named with a street address,
+rows where half or more of the reports give names that did not pass the checks, and rows
+whose two streets meet at two places, where the reports do not say which. The older
+names file gives the reason for each row.
+
+**Every year from 2016.** `crashes_2016` to `crashes_2022` count the reports of those
+years by the same names. No other column includes them. A blank is not a zero: the
+State's files have almost no local police reports for the place that year, or some of
+that year's reports may name the streets in a way the count could not place.
+
+The files read for those years, as downloaded on 2026-12-22:
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `crashes_2016.csv` | 209,047,747 | `dedbdadb004265b345b9b3a8f9e2adf9ca4ec47d4821d1ff99e1d6677fbec583` |
+| `parties_2016.csv` | 246,075,779 | `a45d0cb1bf45af331c14427cdf9efdc4479eba49e016e8e3b18eb4261a21e7f4` |
+| `injuredwitnesspassengers_2016.csv` | 79,763,681 | `d532f1d4213442a925262c628c3ee9fac551112678de7351424bbbb0c80f619d` |
+| `crashes_2017.csv` | 208,248,064 | `009a9e86be7c5de8e233360052e8e3c22e7b3bcff636081a77fca60a588af61f` |
+| `parties_2017.csv` | 245,475,712 | `b7738742139dd12e55ff40910ba614ba1c7608b33cefad1053346a53e2b39f50` |
+| `injuredwitnesspassengers_2017.csv` | 78,202,881 | `722e6fa9a9ce33aa4137d78f7074e08f35a50ccbecd58f119b7d8a1d10f58bde` |
+| `crashes_2018.csv` | 207,038,002 | `20776cdda11d487863a1529484ddb07fae2cb6d4187365674182c7ef4ba87140` |
+| `parties_2018.csv` | 244,447,633 | `b648afd4c241361e4736c4c57e336c2ae4dcf4f6f57d3047188c11482ab11f86` |
+| `injuredwitnesspassengers_2018.csv` | 75,964,088 | `6f6b503914c8e374592bb35b2225b9c258bae14bff5a435c221791ada2525902` |
+| `crashes_2019.csv` | 203,104,338 | `434a130d3fe02ff774a5f76ee3c7f6cce1c9e1992523f39c77a828f48abfb57c` |
+| `parties_2019.csv` | 238,413,363 | `974fa80eadec8aab72c53ae1ad9ed613c5b94bc242d5fc2d87dda478a104e7bc` |
+| `injuredwitnesspassengers_2019.csv` | 74,673,331 | `76d6c7eaadec5084aa54a3fb75cb0fbecd8ee497b40ffc155c9de601f415af6d` |
+| `crashes_2020.csv` | 159,649,554 | `8ae10ed3f81fb16b543767fa44f984fc25c162953f9c2e2383065a7ca425ef85` |
+| `parties_2020.csv` | 180,343,669 | `fa6e293d7616d613f9101a2e345046f631bb73c5320915448dadb037571f949e` |
+| `injuredwitnesspassengers_2020.csv` | 54,095,023 | `0347836bc5bfae5f765a3f767d3b5ab01ff4fd2c2b036bff5cf550eb99197000` |
+| `crashes_2021.csv` | 188,458,116 | `32372259b26704cac6d8ae14df0b1d627f35065661a62e8ca7a96babd1196cec` |
+| `parties_2021.csv` | 213,637,443 | `c88ecc679c10c9e0ae4b1a90d4b13c944df8f6687f34ce4f19b422e4d461135d` |
+| `injuredwitnesspassengers_2021.csv` | 65,379,311 | `b6fb6f2a45c16f5f8e7890a42e9fb8ad599d497431c8ace88f9ce246a099b2d2` |
+| `crashes_2022.csv` | 185,052,322 | `37f9b7dac5bf84b8846b2725b3aa6c19e378589fb273a4be21e92125265f69d3` |
+| `parties_2022.csv` | 208,397,682 | `a5340c7d98b5d77d9efa22d5673e5af8dd6f69c17d00e1e89940ad6e3d956f77` |
+| `injuredwitnesspassengers_2022.csv` | 64,875,068 | `737d285cda9597b6d000cb7ba9a0a0acd03d97ccf22638ab7c52ed61786c1550` |
 
 ## v3.2.0: the refresh on the 2026-12-17 files
 

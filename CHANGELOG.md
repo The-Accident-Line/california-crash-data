@@ -1,17 +1,188 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v4.1.0 is current. It is v4.0.0 with more junctions confirmed, on the same
-2026-12-17 CCRS files, and one column added to both junction files; the county
-table does not change. v4.0.0 was v3.2.0 with the rows that name one corner
-merged in both junction files, on the same CCRS files. v3.2.0 was v3.1.0 with three columns added to both junction
-files, `crashes_2023`, `crashes_2024` and `crashes_2025` (each junction's
-crashes split by year), and all three tables rebuilt on the CCRS files the
-State re-published and this release retrieved on 2026-12-17. v3.0.0 rebuilt
-all three tables on the files retrieved 2026-12-15: the 7,589-row junction table, the
-83,859-row under-10 file and the 174-row county table, whose `acs_*` columns
-are as v2.7.0 built them. A version may rebuild one table and not the other --
-check each file's own header.
+v5.0.0 is current. It is v4.1.0 on the same 2023 to 2025 files, with the rows
+that name one corner joined, corners added and taken out, the years 2016 to 2022
+added, and people counted from the report's own list. A version may rebuild one
+table and not the other: check the notes beside each file.
+
+## 5.0.0 — 2026-12-24: one row for one corner, every year from 2016, and people counted from the report's own list
+
+Rows are joined, renamed, added and taken out, so this is a major version. The
+2023 to 2025 figures come from the same State files as v4.1.0, downloaded
+December 17, 2026. The 2016 to 2022 figures come from the files downloaded
+December 22, 2026.
+
+| | v4.1.0 | v5.0.0 |
+|---|---|---|
+| `california-junctions.csv`, rows | 8,661 | 11,693 |
+| `california-junctions-under-10.csv`, rows | 80,877 | 110,893 |
+| Reported crashes in the two files, 2023 to 2025 | 334,729 | 473,601 |
+
+The two junction files together, and each city's and county's part of them, go
+up by exactly the reports added below, less the ones on rows taken out: 140,064
+added and 1,192 taken out. The totals of all reported crashes in a city, in a
+county and in the State do not move at all.
+
+**1. A corner is one row, under every name its reports give it.** Reports write
+one corner many ways: with or without St or Ave, with or without North, with
+the block, with a route number. Earlier versions counted some of those
+spellings as corners of their own and left others out. 6,331 rows are now each
+made from two or more, and 140,064 more reports are counted at the corner they
+name. One list of spellings covers every year from 2016.
+
+- Two names are joined at one point, or up to 50 meters apart when the reports'
+  own coordinates put both at one place. They are not joined when those
+  coordinates are more than 150 meters apart.
+- Two different street types are two streets when the place has both, such as 1st St and
+  1st Pl. When the Census Bureau's 2024 street file has only one of the two there, rows at
+  one point are joined unless another check keeps them apart: Howe Ave & Hurley Ave is now
+  counted at Howe Ave & Hurley Way.
+  2,363 rows with 2,595 reports were joined that way.
+- Where a street changes its name at a corner, both names had to meet there in a
+  2024 street file of the Census Bureau. 82 corners were joined this way, and
+  `other_street_names` gives the second name.
+- A joined row usually keeps the name and the point of the row with the most crashes.
+- `california-junctions-older-names.csv` is new. It gives every row of v4.1.0
+  whose name or number of crashes changed, the row it is in now, and every other
+  name counted at each corner.
+
+**2. A correction: the side of the road, the block and the route number.** Three
+things that officers write beside a street's name were misread in every version
+from 1.0.0 to 4.1.0. The methodology page listed "roadway direction" among the
+exclusions. For ordinary streets that was our mistake.
+
+- The side of the road. "Watt Ave N/B", the northbound side of Watt Ave, was taken
+  for a freeway and left out. "Watt Avenue Northbound" was counted, but as a
+  separate corner.
+- The State route number after the name. "Beach Boulevard (SR 39)" was left out.
+- The block. "Whittier Blvd (4400 Block)" was counted, but as a separate corner.
+
+All are now read as the street they name. The test also missed some freeways and
+ramps, such as "U.S. 101 Southbound". Reports naming those are now left out.
+
+| Reports of 2023 to 2025 | Reports |
+|---|---|
+| Left out before, a direction | 7,117 |
+| Left out before, a route number after the name | 1,899 |
+| Left out before, a street named after a freeway, such as Freeway Dr in Napa | 125 |
+| Counted as a separate corner, the block | 12,934 |
+| Counted as a separate corner, a direction or a route number | 2,673 |
+| Counted before, now left out as naming a freeway or a ramp | 1,161 |
+
+Of the 9,141 left out before, 3,096 are from unincorporated Sacramento County
+and 1,298 from unincorporated Los Angeles County. Fair Oaks Blvd & Watt Ave in
+Sacramento County was published at 65 crashes for 2023 to 2025 in version 4.1.0
+and is 109 in this version. A freeway with a direction, such as "SR-99 N/B", is
+still left out. In most cases a numbered state route is left out even where it is
+a city street: El Camino Real is counted when the report gives that name, and not
+when it says only "SR-82".
+
+**3. The corner listed first was wrong in some places.** In 160 cities and counties
+another corner has the most reported crashes for 2023 to 2025 once every name is
+added up. Berkeley is one: v4.1.0 had
+Ashby Av & College Av (13) first, and this version has
+Frontage Rd & University Av (33). In 55 more, a tie for first is new or broken.
+
+**4. Corners added.** 1,006 corners of the under-10 file have 10 or more crashes once
+every name is counted, and are ranked. 2,126 ranked corners were in neither file:
+
+- 1,623 were placed on the Census Bureau's street map, and OpenStreetMap or the crash records' own coordinates put them within 50 meters of the same point.
+- 355 reach 10 crashes only when every name is counted.
+- 82 had passed an earlier check and not been listed.
+- 55 were found with the small corners, and have 10 or more once every name is counted.
+- 11 had failed on distance alone, and pass with the reports that name the block, a side of the road or a route number.
+
+39,718 smaller corners are new in the under-10 file.
+
+Of these 2,126, 231 were checked against the crash records' own coordinates and
+1,895 against OpenStreetMap. An OpenStreetMap point last edited in 2011 or earlier does
+not count, because it may be a copy of the Census map. Corners that version 4.1.0
+published stay if a person edited them in 2009 or 2010. The methodology page gives
+the test for the corners placed on the street map:
+https://theaccidentline.com/california-crash-data/methodology/#second-way
+
+**5. Rows taken out.** 541 rows of v4.1.0, with 1,192 reports, are gone. 212 were
+named with a street address, such as "1200 Main St". An address is a place along
+a block, not a corner, and reports that give one are counted at no corner. At
+others, half or more of the reports give names that did not pass the checks. At
+the rest, the two streets meet at two places, and the reports do not say which.
+The ranked corners among these:
+Church St & Elm Ave in Rancho Cucamonga; Blacow Rd & Mowry Ave in Fremont; Howe
+Ave & University Ave (n) in Sacramento; Callen St & Monte Vista Ave in
+Vacaville; Monier Cir & Sunrise Blvd in Rancho Cordova; Orange Dr & Orange Tree
+Cir in Vacaville; Buckingham Way & Winston Dr in San Francisco; Poway Rd & Sabre
+Springs Pkwy in San Diego; Paseo Padre Pkwy & Thornton Ave in Fremont; Brea
+Canyon Rd & Pathfinder Rd in Diamond Bar; Evora Rd & Willow Pass Rd in Contra
+Costa County; E M St & S Mt Vernon Ave in Colton; Bradshaw Rd & Goethe Rd in
+Sacramento County; City Center Dr & Foothill Blvd in Hayward; Henry Rd & Santa
+Fe Rd in San Joaquin County; N Pennsylvania Ave & W Mill St in Colton; Olde
+Highway 80 & Pecan Park Ln in San Diego County; Fulton Ave & Loma Vista Dr in
+Sacramento County; Benita Dr & Coloma Rd in Rancho Cordova; Garfield Ave &
+Verner Ave in Sacramento County; Folsom Blvd & Norcade Cir in Sacramento County;
+Herndon Ave & Temperance Ave in Clovis; Park Plaza Dr & Towne Center Dr in
+Cerritos; Barranca Ave & Garvey Ave N in West Covina.
+The names file gives the reason for each row.
+
+The map point of Park Ave & W 18th St in Costa Mesa moved: it was that
+of a street with a like name. No count changed.
+
+9 rows of v4.1.0 with few crashes moved by 5 to 119 meters, to the point
+where two sources put their corner, and each is now part of that corner's row.
+
+**6. Every year from 2016.** Seven columns, `crashes_2016` to `crashes_2022`, are new
+in both junction files. No other column includes those years. A blank is not
+known. The State's files have almost no local police reports for that year, or some
+of that year's reports may name the streets in a way the count could not place. A
+blank is not a zero.
+
+**7. People are counted from the report's own list where its totals leave them
+out.** A crash now counts as an injury or fatal crash when the report's own number
+says so, or when the report lists a person with an injury. A crash now counts as
+a bicycle or a pedestrian crash when its report lists a bicyclist, a bicycle, an
+e-bike or a pedestrian, even where the crash code says something else or is
+blank. The same reports, by the two rules, in the junction files:
+
+| 2023 to 2025, the junctions of this version | v4.1.0's rule | v5.0.0's rule |
+|---|---|---|
+| People killed | 3,983 | 3,984 |
+| People injured | 309,795 | 309,813 |
+| Injury or fatal crashes | 223,123 | 223,135 |
+| Pedestrian crashes | 24,440 | 25,709 |
+| Bicycle crashes | 18,935 | 22,046 |
+| Pedestrians injured | 23,128 | 23,171 |
+| Cyclists injured | 18,793 | 18,820 |
+
+The county table follows the same rule. Its counts of all crashes do not change.
+
+| County table, 2023 to 2025 | v4.1.0 | v5.0.0 |
+|---|---|---|
+| Reported crashes | 1,229,689 | 1,229,689 |
+| People killed | 11,823 | 11,826 |
+| People injured | 699,945 | 700,058 |
+| Injury or fatal crashes | 508,042 | 508,118 |
+| Pedestrian crashes | 39,459 | 42,185 |
+| Bicycle crashes | 29,032 | 34,823 |
+
+Two columns are new in both junction files: `suspected_serious_injuries`, the
+people a report lists with a serious injury, and `fatal_or_serious_injury_crashes`.
+
+**8. The layout of the files changed.** The column names are now the first line of
+every CSV. The notes that stood above them are in a text file beside it, named
+`<the file's name>-readme.txt`. Code that skipped lines starting with `#` still
+works. No column was moved, renamed or taken out, and the new ones are at the end.
+`roads_standard` gives the two streets in one style of spelling. `roads` keeps the
+spelling of the reports.
+
+**9. On the website only: a blank box is no longer read as an answer.** Where an
+officer left a coded box blank, the crash lists and the map had shown the first
+answer on that box's list. 3,698 crashes of 2023 to 2025 with no collision type
+were shown as head-on. They now say "Not stated". No figure in the deposited files
+came from those boxes. Weather written as "unknown" is now read as not recorded
+too, in 10 crashes.
+
+The build and its counts: `research/dataset-releases/v5.0.0/` in the website
+repository.
 
 ## 4.1.0 — 2026-12-23: more junctions confirmed, in San Jose and where the State gives no coordinate
 
@@ -119,7 +290,7 @@ Ranks move, and rows leave both files, so this is a major version.
 with the v4.0.0 row it became, its crashes, and its rank and county rank in
 each version. Every derived column (modes, people, injury-or-fatal, the three
 year columns) was recomputed from the raw CCRS files for the merged rows and
-reproduces the summed values exactly. The rule, the guard and the hand check:
+reproduces the summed values exactly. The rule, the guard and the samples read:
 `research/bl38-merge-proposal.md` §§ 7, 12 and 14; the build:
 `research/dataset-releases/v4.0.0-pipeline.json`.
 
@@ -466,7 +637,8 @@ echoed address is matched with gained more forms of the same kind as Vista and
 Vis: written-out ordinals (Seventh and 7th), numbered routes (Rt 46, State Rte
 46, US Hwy 395), county roads (County Road 27 and Co Rd 27), names written
 joined or split (Baseline and Base Line, Mc Henry and McHenry), Paseo and Pso, a
-road named only East or North, and six misspellings checked by hand. A
+road named only East or North, and six
+misspellings read one by one. A
 neighborhood or postal name in place of the city still does not match. Where
 Census had found no location, it was asked once more, with the roads in the
 other order and in the other spellings the crash records use, and its first
