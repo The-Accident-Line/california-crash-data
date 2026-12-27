@@ -95,7 +95,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v5.0.0. Zenodo. https://doi.org/10.5281/zenodo.25608008 (the DOI of v6.0.0 is minted by Zenodo on release)
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v6.0.0. Zenodo. https://doi.org/10.5281/zenodo.25685318
 
 | | DOI |
 |---|---|
@@ -121,6 +121,7 @@ To pin the exact version you used:
 | v4.0.0 | [10.5281/zenodo.25399283](https://doi.org/10.5281/zenodo.25399283) |
 | v4.1.0 | [10.5281/zenodo.25557560](https://doi.org/10.5281/zenodo.25557560) |
 | v5.0.0 | [10.5281/zenodo.25608008](https://doi.org/10.5281/zenodo.25608008) |
+| v6.0.0 | [10.5281/zenodo.25685318](https://doi.org/10.5281/zenodo.25685318) |
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
