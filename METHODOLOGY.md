@@ -28,7 +28,7 @@ needs no account, no key and no form.
   "v3.0.0", below); **2026-12-17 for every table and column from v3.2.0**
   (the State re-published all twelve files; Crashes and Parties hashes in
   SOURCE-MANIFEST.md, InjuredWitnessPassengers hashes under "v3.2.0", below).
-  v5.0.0 reads the same files, and for the junction files' columns for 2016 to 2022
+  v5.0.0 and v6.0.0 read the same files, and for the junction files' columns for 2016 to 2022
   the State's files of those years, retrieved 2026-12-22 (hashes under "v5.0.0", below)
 - Portal: <https://data.ca.gov/dataset/ccrs>
 
@@ -114,7 +114,7 @@ The two can differ: a death in a pedestrian crash can be a driver's. Both are
 counts of what the reports record: not adjusted for traffic, not a danger
 ranking, and not FARS counts.
 
-**Every crash was checked.** All 473,601 crashes at a published junction were
+**Every crash was checked.** All 487,582 crashes at a published junction were
 read against the person file, one by one. The build stops unless every junction
 reproduces its published figures.
 
@@ -156,7 +156,7 @@ unincorporated areas alike; v2.6.0 to v2.8.0 held only the 193 cities the
 dataset read before v2.3.0. Through v4.1.0, pairings whose crash reports carried
 no map coordinate were not checked, so they were not included.
 
-The two sources agreed to within 12 metres at the median junction, and
+In v5.0.0 the two sources agreed to within 12 metres at the median junction, and
 37 metres at nine in ten. The file carries the same columns as the ranked table,
 including the v2.5.0 pedestrian and cyclist counts, each reproduced from the
 State's files before it was written.
@@ -245,8 +245,8 @@ of Riverside is published this way. The list, with the evidence for each
 junction, is `research/riverside-exception/exception-list.json` in the website
 repository.
 
-With the exception, the junction table's 12,797 checked pairings break down as
-7,831 confirmed; 2,399 confirmed against OpenStreetMap; 1,032 rejected, no location found at all; 511 rejected, the returned address did not match; 562 rejected, the two sources disagreed; 134 rejected, no second source available; 36 rejected, outside any city, the match was in another county; 292 rejected, the Census street map did not confirm one corner.
+With the exception, the junction table's 12,803 checked pairings break down as
+7,831 confirmed; 2,416 confirmed against OpenStreetMap; 1,029 rejected, no location found at all; 507 rejected, the returned address did not match; 561 rejected, the two sources disagreed; 134 rejected, no second source available; 34 rejected, outside any city, the match was in another county; 291 rejected, the Census street map did not confirm one corner.
 
 In v2.0.0, every pairing not already published in v1 was checked under one rule:
 the second source is the coordinate on the crash records themselves, and Google's
@@ -284,7 +284,7 @@ Where the crash reports name one corner two ways, by a second spelling or
 because a road changes its name there, versions up to v3.2.0 counted the corner under
 one pairing only. v4.0.0 merged one such case, a leading compass direction ("Rows that
 name one corner", below). v5.0.0 counts a corner under every name its reports give it
-("v5.0.0", below).
+("v5.0.0", below), and v6.0.0 counts more reports ("v6.0.0", below).
 
 ### Rows that name one corner (v4.0.0)
 
@@ -382,6 +382,48 @@ difference.
 - California Secretary of State, California County Codes
 - U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B08301 and B08201 (table-based Summary File)
 
+## v6.0.0: corners added, and reports that give a number or the wrong kind of street
+
+**Reports with a house or block number.** Some reports write a street with a number, such
+as "3700 Camino del Rio West". Such a report counts at the corner its two streets name if
+it puts the crash 250 feet or less from the cross street, or gives no distance. Its own map
+location, if it has one, must be within 150 metres of the corner. If it has none, the
+number must fit the block at the corner or the next one on the Census Bureau's street map
+(TIGER/Line 2024 address ranges). Where that map gives no numbers, the report must state a
+distance. Other reports with a number are not counted at a corner.
+
+**Reports with the wrong kind of street**, such as Avenue for Boulevard, count under the
+same distance and location limits, only where the Census Bureau's map has no street of the
+written kind in the county and one kind of that name, and only where one of the two streets
+is written that way. Where three or more such reports at a corner give a location, at least
+half of them, and their middle point, must be within 150 metres of it, or none count.
+
+A report counted in one of these two ways does not make a corner, move one or give it a
+name. A report with the same department, number, date and time as another at the corner
+counts once. The rules cover every year from 2016.
+
+**Corners added.** 3,551 corners are new. For 3,150 of them the Census Bureau's
+2024 street map gives the point, and OpenStreetMap puts the same two streets' meeting point
+within 50 metres. For 392, in San Diego, the second map is the City of San Diego's
+street file. That file and the Census Bureau's often agree to the metre in San Diego, and
+the Census Bureau's lines there may come from the City's, so the two are not fully separate
+sources. In every case the two streets meet at one place in the city on both maps. The
+other 9 are corners whose two streets meet at two places, where the reports'
+own locations show which one is meant. A corner was left out where three or more reports
+gave a location and their middle point was elsewhere.
+
+**Corners that reach ten.** A corner of the under-10 file that has ten crashes for the first
+time in this version is ranked when the reports' middle location is within 50 metres of
+its point, or when OpenStreetMap puts the corner there.
+
+**Rows joined.** 680 rows were a second name for a corner with a row of its own, and
+are part of it now. For 583 of them, both rows were at one point and one street was the
+same. The other street differed only in its type, its direction, a letter or two, or a
+highway's number in place of its name. Those are joined only where the Census Bureau's street
+map shows one such corner and OpenStreetMap shows no other.
+4,206 more names in the reports count at the corner they name, most of them one letter
+wrong or a short form. Each was accepted by two programs written apart, or read one by one.
+
 ## v5.0.0: one row for one corner, every year from 2016, and people counted from the report's own list
 
 **One corner, one row.** Police reports write one corner many ways. v5.0.0 counts
@@ -401,8 +443,8 @@ changed, the row it is in now, and every other name counted at a corner.
 - Where a street changes its name at a corner, both names had to meet there in that
   street file.
 - A side of the road, a block or a route number written beside a street's name is not
-  part of the name. A report that gives a street address in place of a street is
-  counted at no corner.
+  part of the name. A report that gives a street address in place of a street was
+  counted at no corner; v6.0.0 counts some of them ("v6.0.0", above).
 - One list of spellings covers every year from 2016.
 
 **Corners with ten or more reports, checked a second way.** Earlier versions left out
@@ -433,8 +475,8 @@ The pairing must also pass these tests:
 - Where three or more reports give a location, at least half of them, and their middle
   point, are within 150 metres of the corner. With fewer, this test cannot be made.
 
-The published point comes from the Census Bureau's street map. Junctions with 1 to 9
-crashes were not checked this way.
+The published point comes from the Census Bureau's street map. In v5.0.0, junctions with
+1 to 9 crashes were not checked this way.
 
 **Rows taken out.** 541 rows of v4.1.0 are gone: rows named with a street address,
 rows where half or more of the reports give names that did not pass the checks, and rows

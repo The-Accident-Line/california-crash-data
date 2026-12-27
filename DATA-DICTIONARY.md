@@ -1,10 +1,10 @@
 # Data dictionary
 
-Three tables and two crosswalks, all UTF-8 CSV. In v5.0.0 the column names are the
+Three tables and two crosswalks, all UTF-8 CSV. From v5.0.0 the column names are the
 first line of each file, and its notes are beside it, in `<the file's name>-readme.txt`.
 Through v4.1.0 the notes stood above the column names, on lines beginning `#`.
 
-## `data/california-junctions.csv` — 11,693 rows
+## `data/california-junctions.csv` — 11,966 rows
 
 One row per corner, per city, or per county for a corner outside any city (v2.3.0).
 From v5.0.0 a corner is one row under every name its reports give it.
@@ -34,7 +34,7 @@ From v5.0.0 a corner is one row under every name its reports give it.
 | `crashes_2025` | integer | The same, for 2025, which is provisional. The three year columns add up to `crashes`. Added in v3.2.0. |
 | `latitude` | decimal | Approximate coordinate for the junction, from the US Census Bureau: its address service (the geocoder) or, for corners added in v5.0.0, its street map. |
 | `longitude` | decimal | Approximate coordinate for the junction, from the US Census Bureau: its address service (the geocoder) or, for corners added in v5.0.0, its street map. |
-| `second_source` | text | What the Census location was checked against. `ccrs`: the crash records' own coordinates. `google`: Google's geocoder, checked for version 1. `openstreetmap`: OpenStreetMap's street map, for a pairing whose crash records carry no coordinate and, from v5.0.0, for most corners placed on the Census Bureau's street map; no OpenStreetMap value is in the file. `ccrs_riverside`: the crash records' point is more than 50 metres away, and the row is published under the named Riverside exception (METHODOLOGY.md). Added in v4.1.0. |
+| `second_source` | text | What the Census location was checked against. `ccrs`: the crash records' own coordinates. `google`: Google's geocoder, checked for version 1. `openstreetmap`: OpenStreetMap's street map, for a pairing whose crash records carry no coordinate and, from v5.0.0, for most corners placed on the Census Bureau's street map; no OpenStreetMap value is in the file. `city`: the City of San Diego's own street file, for San Diego corners added in v6.0.0; no value of the City's is in the file. `ccrs_riverside`: the crash records' point is more than 50 metres away, and the row is published under the named Riverside exception (METHODOLOGY.md). Added in v4.1.0. |
 | `suspected_serious_injuries` | integer | Of `injured`, the people the report lists with a serious injury: `ExtentOfInjuryCode` `SuspectSerious`, or `SevereInactive`, the State's older code. Added in v5.0.0. |
 | `fatal_or_serious_injury_crashes` | integer | Count of those records with someone killed or listed with a serious injury. It counts crashes, not people. Added in v5.0.0. |
 | `crashes_2016` to `crashes_2022` | integer | Seven columns. Crashes in each of those years, which no other column includes. Blank: not known. The State's files have almost no local police reports for that year, or some of that year's reports may name the streets in a way the count could not place. A blank is not a zero. Added in v5.0.0. |
@@ -44,7 +44,7 @@ From v5.0.0 a corner is one row under every name its reports give it.
 Freeways and ramps are left out by design. A crash is counted when its report names the two
 streets. There is no limit on how far from the corner it happened.
 
-## `data/california-junctions-under-10.csv` — 110,893 rows
+## `data/california-junctions-under-10.csv` — 113,491 rows
 
 Added in v2.6.0; extended in v2.9.0 to the same places as the junction
 table. One row per corner with 1 to 9 reported crashes in 2023-2025, each at a
@@ -58,25 +58,27 @@ the `county` column places it, and no community name is given. Through v2.8.0
 the file held only the 193 cities the dataset read before v2.3.0, and no row
 was outside a city.
 
-## `data/california-junctions-older-names.csv` — 114,697 rows
+## `data/california-junctions-older-names.csv` — 128,525 rows
 
-Added in v5.0.0. For each v4.1.0 row whose name or number of crashes changed, and for
-each name in the reports that was never a row of its own, the row it is counted in now.
+Added in v5.0.0. For each row of v4.1.0 or v5.0.0 whose name or number of crashes changed,
+and for each name in the reports that was never a row of its own, the row it is counted
+in now.
 
 | Column | Type | Definition |
 |---|---|---|
 | `county`, `city` | text | As in the junction files. |
-| `older_name` | text | A row of v4.1.0, or a name the reports use. |
-| `older_file` | text | The v4.1.0 file the row was in. Empty for a name that was never a row. |
-| `older_crashes` | integer | Its crashes of 2023 to 2025 in v4.1.0. Empty for a name that was never a row. |
-| `file` | text | The v5.0.0 file the corner is in. Empty where the row was taken out. |
+| `older_name` | text | A row of v4.1.0 or v5.0.0, or a name the reports use. |
+| `older_file` | text | The file the row was in. Empty for a name that was never a row. |
+| `older_crashes` | integer | Its crashes of 2023 to 2025 in the version `older_version` names. Empty for a name that was never a row. |
+| `file` | text | The v6.0.0 file the corner is in. Empty where the row was taken out. |
 | `roads`, `roads_standard` | text | The corner, as those columns of that file give it. |
-| `joined_crashes` | integer | The corner's crashes of 2023 to 2025 once the v4.1.0 rows that name it are added together. |
-| `crashes` | integer | Its crashes in v5.0.0, with the reports that give it another name. |
+| `joined_crashes` | integer | The crashes of 2023 to 2025 of that version's rows that are now in the corner's row, added together. For a name that was never a row, those of the version that was current when the name was added. |
+| `crashes` | integer | The corner's crashes in v6.0.0. |
 | `change` | text | What happened: `now part of roads`, `same name, other figures`, `a name counted at roads`, or why the row was taken out. |
+| `older_version` | text | `4.1.0` or `5.0.0`, the version the row is of. Empty for a name that was never a row. Added in v6.0.0. |
 
-68,302 rows of v4.1.0 are not in this file. They have the same name and the same number of
-crashes in v5.0.0.
+116,143 rows of v5.0.0 are not in this file. They have the same name and the same number of
+crashes in v6.0.0. The same is true of a row of v4.1.0 that is not in it.
 
 ## `data/california-junctions-v3-to-v4.csv` — 91,448 rows
 
@@ -84,7 +86,7 @@ Added in v4.0.0. Its rows have not changed since. Every v3.2.0 row of both junct
 with the v4.0.0 row it became, its crashes, and its rank and county rank in
 v3.2.0 and in v4.0.0. The notes beside the file define its columns. v4.1.0 removed
 and renamed no row, so a v4.0.0 name in this file is in v4.1.0 too, and
-`california-junctions-older-names.csv` takes it from there to v5.0.0. The ranks
+`california-junctions-older-names.csv` takes it from there to v6.0.0. The ranks
 are v4.0.0's.
 
 ## `data/california-crash-data.csv` — 174 rows

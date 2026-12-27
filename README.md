@@ -11,11 +11,13 @@ earlier name.
 
 | File | Rows | Generated from | What it is |
 |---|---|---|---|
-| `data/california-junctions.csv` | 11,693 | CCRS retrieved 2026-12-17; 2016 to 2022 retrieved 2026-12-22 | One row per corner, per city, or per county outside any city, under every name the crash reports give the corner. Crashes, killed, injured, people listed with a serious injury, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, crashes involving an injury or a death, crashes in each year from 2016, a coordinate, and what the location was checked against. |
-| `data/california-junctions-under-10.csv` | 110,893 | the same files | Junctions with 1 to 9 reported crashes in 2023-2025, not ranked, with the same columns, from the same places: cities and unincorporated areas statewide. A junction outside any city has city `Unincorporated` and its county. |
-| `data/california-junctions-older-names.csv` | 114,697 | v4.1.0 and v5.0.0 of the two junction files | Every row of v4.1.0 whose name or number of crashes changed, and every other name a corner has in the reports, with the row it is counted in now. |
+| `data/california-junctions.csv` | 11,966 | CCRS retrieved 2026-12-17; 2016 to 2022 retrieved 2026-12-22 | One row per corner, per city, or per county outside any city, under every name the crash reports give the corner. Crashes, killed, injured, people listed with a serious injury, crashes involving a pedestrian or a bicycle, people killed and injured in those crashes, the pedestrians and cyclists themselves killed and injured, fatal crashes, crashes involving an injury or a death, crashes in each year from 2016, a coordinate, and what the location was checked against. |
+| `data/california-junctions-under-10.csv` | 113,491 | the same files | Junctions with 1 to 9 reported crashes in 2023-2025, not ranked, with the same columns, from the same places: cities and unincorporated areas statewide. A junction outside any city has city `Unincorporated` and its county. |
+| `data/california-junctions-older-names.csv` | 128,525 | v4.1.0, v5.0.0 and v6.0.0 of the two junction files | Every row of v4.1.0 or v5.0.0 whose name or number of crashes changed, and every other name a corner has in the reports, with the row it is counted in now. |
 | `data/california-junctions-v3-to-v4.csv` | 91,448 | v3.2.0 and v4.0.0 of the two junction files | Every v3.2.0 row of both junction files, the v4.0.0 row it became, its crashes, and its rank and county rank in each version. |
 | `data/california-crash-data.csv` | 174 | CCRS retrieved 2026-12-17 (`acs_*` columns: Census ACS 2020-2024 5-year, retrieved 2026-12-13) | One row per county per year. Crashes, killed, injured, pedestrian, bicycle and motorcycle involvement, and crashes involving an injury or a death; then sixteen U.S. Census Bureau commuting and household columns, one estimate per county repeated on each year's row. |
+
+**v6.0.0 corrects the totals, first in San Diego.** A check of San Diego found corners that were missing or short of reports, and the causes were not only there. 3,551 corners are added. Reports that give a house or block number, or the wrong kind of street, now count at the corner they mean, within limits: 3,950 and 405 reports of 2023 to 2025. 680 rows were a second name for a corner with its own row, and are now part of it. The junction table goes from 11,693 to 11,966 rows and the under-10 file from 110,893 to 113,491. `second_source` has one new value, `city`, for 392 San Diego corners. The total of all crashes in a city, a county or the State does not change, and neither does the county table. See [CHANGELOG.md](CHANGELOG.md).
 
 **v5.0.0 counts one corner once, under every name its reports give it.** Police reports write one corner many ways: with or without St or Ave, with the block, with the side of the road, with a route number. Earlier versions counted some of those spellings as corners of their own and left others out. 6,331 rows are now each made from two or more, 140,064 more reports are counted, and one list of spellings covers every year. The junction table goes from 8,661 to 11,693 rows and the under-10 file from 80,877 to 110,893. 1,946 pairs of streets with ten or more crash reports, left out before, were placed on the Census Bureau's street map and confirmed by a second source; the test is at https://theaccidentline.com/california-crash-data/methodology/#second-way. Rows are renamed and taken out, so `data/california-junctions-older-names.csv` says where each changed row of v4.1.0 went. Both files gain a column for each year from 2016 to 2022, people listed with a serious injury, and the street names in one style. People, pedestrian crashes and bicycle crashes are now counted from the report's own list where its totals and codes leave them out, in the county table too. The total of all crashes in a city, a county or the State does not change. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -66,7 +68,7 @@ they do and do not support, is in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## What is included and what is not
 
-The junction table lists surface-street junctions with at least 10 reported crashes in 2023-2025, each at a location confirmed by two independent sources, except 38 in the city of Riverside published under a named exception (v2.8.0; see [METHODOLOGY.md](METHODOLOGY.md)). It leaves out freeways and ramps (by design), junctions with fewer than 10 crashes (too few to rank; see below for the separate file), and junctions whose location could not be confirmed. A crash is counted when its report names the corner's two streets. There is no limit on how far from the corner it happened. Reports that give a street address in place of a street are counted at no corner.
+The junction table lists surface-street junctions with at least 10 reported crashes in 2023-2025, each at a location confirmed by two independent sources, except 38 in the city of Riverside published under a named exception (v2.8.0; see [METHODOLOGY.md](METHODOLOGY.md)). It leaves out freeways and ramps (by design), junctions with fewer than 10 crashes (too few to rank; see below for the separate file), and junctions whose location could not be confirmed. A crash is counted when its report names the corner's two streets. There is no limit on how far from the corner it happened. A report that gives a house or block number, or the wrong kind of street, counts only within 250 feet of the cross street and under the other limits in [METHODOLOGY.md](METHODOLOGY.md) ("v6.0.0").
 
 The under-10 file (v2.6.0, extended in v2.9.0) lists junctions with 1 to 9 reported crashes, unranked, from the same places as the junction table: cities and unincorporated areas statewide. Counts this small are not ranked; read "How precise the counts are" in the website methodology before comparing two rows.
 
@@ -93,7 +95,7 @@ read.
 
 To pin the exact version you used:
 
-> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v5.0.0. Zenodo. https://doi.org/10.5281/zenodo.25608008
+> The Accident Line (2026). *California crash data: surface-street junctions and county totals, 2023-2025*, v5.0.0. Zenodo. https://doi.org/10.5281/zenodo.25608008 (the DOI of v6.0.0 is minted by Zenodo on release)
 
 | | DOI |
 |---|---|
@@ -136,6 +138,12 @@ California. CC BY 4.0 applies to this compilation — the pairing logic, the
 county-code mapping, the verification and the assembled tables — not to the
 State's raw records.
 
+**City of San Diego.** The rows whose `second_source` is `city` were chosen by checking
+the Census point against the City of San Diego's street file (Streets Repair Line
+Segments, https://data.sandiego.gov/datasets/gis-streets-repair-segs/, downloaded
+2026-12-27; Open Data Commons Public Domain Dedication and License). No coordinate of
+the City's is in these files.
+
 **OpenStreetMap.** The rows whose `second_source` is `openstreetmap` were chosen
 by checking the Census point against OpenStreetMap's street map. No
 OpenStreetMap data is in these files. © OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright.
@@ -159,12 +167,13 @@ The human-facing pages built from the same data are at
 
 ## Provenance of this copy
 
-All the tables were built again from their sources for v5.0.0, from the CCRS files
+Both junction files were built again from their sources for v6.0.0, from the CCRS files
 in SOURCE-MANIFEST.md: 2023 to 2026 as retrieved 2026-12-17, and 2016 to 2022 as
 retrieved 2026-12-22. The steps, in order, are in PIPELINE.md; the scripts are in
-`research/dataset-releases/v5.0.0/` in the website repository. The build refuses if a
-city's, a county's or the State's part of the junction files is not v4.1.0's, less the
-rows taken out, plus the reports added. The `acs_*` columns of
+`research/dataset-releases/v6.0.0/` in the website repository. With no change put in,
+the same build gives back v5.0.0's two junction files byte for byte. It refuses if a
+row that did not change would get another figure. The county table is v5.0.0's, byte for
+byte. The `acs_*` columns of
 `data/california-crash-data.csv` are carried unchanged from v2.7.0. Each file is the
 same, byte for byte, as the copy the website serves when the version is published; the
 notes beside the website's copy name the version DOI once it exists.

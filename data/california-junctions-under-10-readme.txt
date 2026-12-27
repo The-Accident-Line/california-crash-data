@@ -5,15 +5,15 @@ The first line of the file has the column names. These notes say what it holds.
 California surface-street junctions with 1 to 9 reported crashes, 2023 to 2025.
 Not ranked: the rows are in order of county, city and road names. Why counts this small are not ranked: "How precise the counts are" in the methodology.
 Source: California Crash Reporting System (CCRS), California Highway Patrol.
-Each location was confirmed against a second independent source.
+Each location was confirmed against a second independent source, except that San Diego's rows marked city in second_source were checked against the City's street file, and the Census Bureau's lines there may come from it.
 Method and limitations: https://theaccidentline.com/california-crash-data/methodology/
 Freeway and ramp pairings are left out.
 Coverage: the same places as california-junctions.csv, cities and unincorporated areas statewide.
 Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribute "The Accident Line".
-Dataset version 5.0.0. 2025 is provisional.
+Dataset version 6.0.0. 2025 is provisional.
 Cite the concept DOI, which always opens the newest version: https://doi.org/10.5281/zenodo.22669152
-Version-specific: https://doi.org/10.5281/zenodo.25557560 pins v4.1.0, not this one. A DOI for 5.0.0 is minted by Zenodo on release.
-Generated 2026-12-24 from the CCRS files retrieved 2026-12-17. A version may rebuild one table and not another, so trust this date over the version number.
+Version-specific: https://doi.org/10.5281/zenodo.25608008 pins v5.0.0, not this one. A DOI for 6.0.0 is minted by Zenodo on release.
+Generated 2026-12-27 from the CCRS files retrieved 2026-12-17. A version may rebuild one table and not another, so trust this date over the version number.
 
 COLUMNS
 city, county: The city on the police report, or "Unincorporated" for a junction outside any city. The county column places it.
@@ -29,7 +29,7 @@ fatal_crashes: Crashes at a junction with someone in the killed column. It count
 injury_or_fatal_crashes: Crashes with someone in the killed or the injured column. It counts crashes, not people.
 crashes_2023, crashes_2024, crashes_2025: The crashes column split by year. They add up to it. 2025 is provisional.
 latitude, longitude: The location the Census Bureau gives for the two streets.
-second_source: What that location was checked against: ccrs (the crash records' own coordinates), google (Google's geocoder, checked for version 1), openstreetmap (OpenStreetMap's street map), ccrs_riverside (crash records' point more than 50 meters away; published under the named exception).
+second_source: What that location was checked against: ccrs (the crash records' own coordinates), google (Google's geocoder, checked for version 1), openstreetmap (OpenStreetMap's street map), city (the City of San Diego's street file), ccrs_riverside (crash records' point more than 50 meters away; published under the named exception).
 suspected_serious_injuries: People the report lists with a serious injury (ExtentOfInjuryCode SuspectSerious, or SevereInactive, the State's older code), 2023 to 2025. They are among the people in the injured column.
 fatal_or_serious_injury_crashes: Crashes with someone killed or listed with a serious injury, 2023 to 2025. It counts crashes, not people.
 crashes_2016, crashes_2017, crashes_2018, crashes_2019, crashes_2020, crashes_2021, crashes_2022: Reported crashes in 2016 to 2022, which no other column includes. Blank: not known. The State's files have almost no local police reports for that year, or some of that year's reports may name the streets in a way the count could not place. A blank is not a zero.

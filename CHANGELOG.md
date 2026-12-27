@@ -1,10 +1,83 @@
 # Changelog
 
 Versions follow the scheme recorded in the project's retrieval strategy.
-v5.0.0 is current. It is v4.1.0 on the same 2023 to 2025 files, with the rows
-that name one corner joined, corners added and taken out, the years 2016 to 2022
-added, and people counted from the report's own list. A version may rebuild one
-table and not the other: check the notes beside each file.
+v6.0.0 is current. It is v5.0.0 on the same files from the State, with corners
+added, rows joined, and reports counted that give a house number or the wrong
+kind of street. A version may rebuild one table and not the other: check the
+notes beside each file.
+
+## 6.0.0 — 2026-12-27: corrected totals, first in San Diego
+
+A check of San Diego found corners that were missing or short of reports. The
+causes were not only in San Diego, so every corner in the State was counted
+again. Published totals change and 680 rows are joined with another, so this is a
+major version. The State's files are the ones v5.0.0 used: 2023 to 2025
+downloaded December 17, 2026, and 2016 to 2022 downloaded December 22, 2026.
+
+| | v5.0.0 | v6.0.0 |
+|---|---|---|
+| `california-junctions.csv`, rows | 11,693 | 11,966 |
+| `california-junctions-under-10.csv`, rows | 110,893 | 113,491 |
+| Reported crashes in the two files, 2023 to 2025 | 473,601 | 487,582 |
+| Fatal crashes in the two files, 2023 to 2025 | 3,737 | 3,863 |
+| San Diego, rows in the two files | 2,320 | 2,897 |
+| San Diego, reported crashes, 2023 to 2025 | 6,123 | 7,418 |
+| San Diego, fatal crashes, 2023 to 2025 | 53 | 88 |
+
+The totals of all reported crashes in a city, in a county and in the State do not
+move.
+
+**1. Reports that give a house or block number.** Some reports write a street with a
+number, such as "3700 Camino del Rio West". Earlier versions counted them at no
+corner. Such a report now counts at the corner its two streets name if it puts the
+crash 250 feet or less from the cross street, or gives no distance. Its own map
+location, if it has one, must be within 150 meters of the corner. If it has none,
+the number must fit the block at the corner or the next one on the Census Bureau's
+street map. Where that map gives no numbers, the report must state a distance. 3,950
+reports of 2023 to 2025 are added this way, at 2,855 corners.
+
+**2. Reports that give the wrong kind of street**, such as Avenue for Boulevard. They
+count under the same distance and location limits, only where the Census Bureau's
+map has no street of the written kind in the county and one kind of that name.
+405 reports of 2023 to 2025 are added this way, at 349 corners.
+
+For example, Camino Del Rio W & Kurtz St in San Diego goes from 3 reported crashes
+and 0 people killed to 5 crashes and 1 person killed.
+
+**3. Corners added.** 3,551 corners are new, 17 of them with 10 or more crashes.
+Another 256 corners of the under-10 file reach 10 and are now ranked.
+
+- 3,150 were placed on the Census Bureau's 2024 street map, and OpenStreetMap puts the
+  same two streets' meeting point within 50 meters. An address service could not
+  find them, and that kept them out before.
+- 392 are in San Diego, where the second map is the City's own street file. The two
+  maps often agree to the meter, and the Census Bureau's lines there may come from
+  the City's. The City of San Diego publishes the file under the Open Data Commons
+  Public Domain Dedication and License.
+- 9 are corners whose two streets meet at two places, where the reports' own
+  locations show which one is meant.
+
+**4. Rows joined and names added.** 680 rows were a second name for a corner that has
+its own row, and are now part of it. For 583 of them, both rows were at one point and
+one street was the same. The other street differed only in its type, its direction, a
+letter or two, or a highway's number in place of its name. Those are joined only where
+the Census Bureau's street map shows one such corner and OpenStreetMap shows no other.
+4,206 more names in the reports, most with one letter wrong or a short form, now
+count at the corner they name: 3,191 reports of 2023 to 2025.
+
+**5. The corner listed first.** In 18 cities, counties and unincorporated areas another corner
+now has the most reported crashes for 2023 to 2025. In Moreno Valley, v5.0.0
+had Alessandro Blvd & Perris Blvd (70) first, and this version has
+Perris Blvd & Sunnymead Blvd (76).
+
+**6. The files.** `second_source` has one new value, `city`: the City of San Diego's
+street file (392 rows). `california-junctions-older-names.csv` follows the rows of
+v4.1.0 and v5.0.0 to this version, and has one new column at the end,
+`older_version`. No column moved. The same rules were run on every year from 2016,
+so `crashes_2016` to `crashes_2022` change too. The county table does not change.
+
+The build and its counts: `research/dataset-releases/v6.0.0/` in the website
+repository.
 
 ## 5.0.0 — 2026-12-24: one row for one corner, every year from 2016, and people counted from the report's own list
 
